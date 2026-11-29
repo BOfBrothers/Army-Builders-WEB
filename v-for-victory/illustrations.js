@@ -545,7 +545,14 @@
   ]
 });
   delete captions["images/USA_V_SHERMAN.webp"];
+  // Deux propositions italiennes validées pour publication 20261129.5.
+  files["PS_ITA_V_SL40"] = "images/PS_ITA_V_SL40-20261129.5.webp";
+  captions["images/PS_ITA_V_SL40-20261129.5.webp"] = ["Armée italienne","Semovente L40 da 47/32"];
+  files["PS_ITA_V_AB41"] = "images/PS_ITA_V_AB41-20261129.5.webp";
+  captions["images/PS_ITA_V_AB41-20261129.5.webp"] = ["Armée italienne","SPA Autoblinda AB 41"];
   const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp","images/USA_V_M3_SCOUT-20261129.4.webp","images/USA_V_M3_75-20261129.4.webp","images/USA_V_STUART-20261129.4.webp","images/USA_V_SHERMAN76-20261129.4.webp","images/USA_V_SHERMAN-20261129.4.webp","images/PS_ITA_V_LANCIA-20261129.4.webp"]);
+  containedFiles.add("images/PS_ITA_V_SL40-20261129.5.webp");
+  containedFiles.add("images/PS_ITA_V_AB41-20261129.5.webp");
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
