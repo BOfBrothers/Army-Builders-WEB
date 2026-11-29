@@ -505,7 +505,47 @@
 });
   delete captions["images/GER_V_HETZER-visuels04.webp"];
   delete captions["images/GER_V_STUH-20261129.1.webp"];
-  const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp"]);
+  // Lot validé par David le 29 novembre : publication 20261129.4.
+  Object.assign(files, {
+  "USA_V_M3_SCOUT": "images/USA_V_M3_SCOUT-20261129.4.webp",
+  "PS_USA_V_M3_SCOUT": "images/USA_V_M3_SCOUT-20261129.4.webp",
+  "USA_V_M3_75": "images/USA_V_M3_75-20261129.4.webp",
+  "PS_USA_V_M3_75": "images/USA_V_M3_75-20261129.4.webp",
+  "USA_V_STUART": "images/USA_V_STUART-20261129.4.webp",
+  "PS_USA_V_STUART": "images/USA_V_STUART-20261129.4.webp",
+  "USA_V_SHERMAN76": "images/USA_V_SHERMAN76-20261129.4.webp",
+  "USA_V_SHERMAN": "images/USA_V_SHERMAN-20261129.4.webp",
+  "PS_USA_V_SHERMAN": "images/USA_V_SHERMAN-20261129.4.webp",
+  "PS_ITA_V_LANCIA": "images/PS_ITA_V_LANCIA-20261129.4.webp"
+});
+  Object.assign(captions, {
+  "images/USA_V_M3_SCOUT-20261129.4.webp": [
+    "Camp Forrest, 1942",
+    "M3A1 White Scout Car"
+  ],
+  "images/USA_V_M3_75-20261129.4.webp": [
+    "Tunisie, 1943",
+    "M3 75 mm Gun Motor Carriage"
+  ],
+  "images/USA_V_STUART-20261129.4.webp": [
+    "2e division blindée américaine",
+    "M5 Stuart"
+  ],
+  "images/USA_V_SHERMAN76-20261129.4.webp": [
+    "1945",
+    "M4A3(76)W Sherman"
+  ],
+  "images/USA_V_SHERMAN-20261129.4.webp": [
+    "Deckenbach, 1945",
+    "M4 Sherman de la 7e division blindée"
+  ],
+  "images/PS_ITA_V_LANCIA-20261129.4.webp": [
+    "Armée italienne",
+    "Lancia 1ZM"
+  ]
+});
+  delete captions["images/USA_V_SHERMAN.webp"];
+  const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp","images/USA_V_M3_SCOUT-20261129.4.webp","images/USA_V_M3_75-20261129.4.webp","images/USA_V_STUART-20261129.4.webp","images/USA_V_SHERMAN76-20261129.4.webp","images/USA_V_SHERMAN-20261129.4.webp","images/PS_ITA_V_LANCIA-20261129.4.webp"]);
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
