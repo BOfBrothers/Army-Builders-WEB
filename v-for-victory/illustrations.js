@@ -463,6 +463,27 @@
   ]
 });
   delete captions["images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261117.2.webp"];
+  Object.assign(files, {
+  "PS_CAPTURE_PRISE018_PS_SOV_V_T70": "images/PS_CAPTURE_PRISE018_PS_SOV_V_T70-20261129.2.webp",
+  "CAPTURE_PRISE018_SOV_V_T70": "images/PS_CAPTURE_PRISE018_PS_SOV_V_T70-20261129.2.webp",
+  "PS_CAPTURE_PRISE017_PS_SOV_V_KV2": "images/PS_CAPTURE_PRISE017_PS_SOV_V_KV2-20261129.2.webp",
+  "CAPTURE_PRISE017_SOV_V_KV2": "images/PS_CAPTURE_PRISE017_PS_SOV_V_KV2-20261129.2.webp",
+  "PS_CAPTURE_PRISE033_PS_SOV_V_T26": "images/PS_CAPTURE_PRISE033_PS_SOV_V_T26-20261129.2.webp"
+});
+  Object.assign(captions, {
+  "images/PS_CAPTURE_PRISE018_PS_SOV_V_T70-20261129.2.webp": [
+    "Front de l’Est, 1943",
+    "T-70 de prise en service allemand"
+  ],
+  "images/PS_CAPTURE_PRISE017_PS_SOV_V_KV2-20261129.2.webp": [
+    "Front de l’Est",
+    "Des soldats allemands examinent un KV-2 capturé"
+  ],
+  "images/PS_CAPTURE_PRISE033_PS_SOV_V_T26-20261129.2.webp": [
+    "Front de l’Est, été–automne 1941",
+    "T-26 capturé"
+  ]
+});
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
