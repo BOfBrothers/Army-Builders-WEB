@@ -484,6 +484,28 @@
     "T-26 capturé"
   ]
 });
+  Object.assign(files, {
+  "GER_V_STURMPZ": "images/GER_V_STURMPZ-20261129.3.webp",
+  "GER_V_HETZER": "images/GER_V_HETZER-20261129.3.webp",
+  "GER_V_STUH": "images/GER_V_STUH-20261129.3.webp"
+});
+  Object.assign(captions, {
+  "images/GER_V_STURMPZ-20261129.3.webp": [
+    "Italie, printemps 1944",
+    "Brummbär de la Sturmpanzer-Abteilung 216"
+  ],
+  "images/GER_V_HETZER-20261129.3.webp": [
+    "Usines Škoda, Plzeň, Tchécoslovaquie",
+    "Jagdpanzer 38(t) Hetzer"
+  ],
+  "images/GER_V_STUH-20261129.3.webp": [
+    "Front de l’Est, septembre 1943",
+    "StuH 42"
+  ]
+});
+  delete captions["images/GER_V_HETZER-visuels04.webp"];
+  delete captions["images/GER_V_STUH-20261129.1.webp"];
+  const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp"]);
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
@@ -494,6 +516,7 @@
     img.alt = 'Illustration : ' + label;
     img.loading = 'lazy';
     img.style.cssText = 'width:100%;max-height:180px;object-fit:contain;aspect-ratio:4/3';
+    if (containedFiles.has(file)) img.style.setProperty("object-fit", "contain", "important");
     const caption = captions[file];
     if (!caption) return img.outerHTML;
     const figure = document.createElement('figure');
