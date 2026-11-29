@@ -437,6 +437,32 @@
 });
   files.GER_V_STUG = "images/GER_V_STUG-20261121.1.webp";
   captions["images/GER_V_STUG-20261121.1.webp"] = ["Nord de la France, 1943","StuG III"];
+  Object.assign(files, {
+  "CAPTURE_PRISE037_BRI_V_FIREFLY": "images/CAPTURE_PRISE037_BRI_V_FIREFLY-20261129.1.webp",
+  "PS_CAPTURE_PRISE019_PS_FR_R35": "images/PS_CAPTURE_PRISE019_PS_FR_R35-20261129.1.webp",
+  "PS_CAPTURE_PRISE012_PS_SOV_V_T34": "images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261129.1.webp",
+  "CAPTURE_PRISE012_SOV_V_T34_76": "images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261129.1.webp",
+  "GER_V_STUH": "images/GER_V_STUH-20261129.1.webp"
+});
+  Object.assign(captions, {
+  "images/CAPTURE_PRISE037_BRI_V_FIREFLY-20261129.1.webp": [
+    "Normandie, 1944",
+    "Sherman Firefly de prise"
+  ],
+  "images/PS_CAPTURE_PRISE019_PS_FR_R35-20261129.1.webp": [
+    "France, 1943",
+    "Renault R35 de prise en service allemand"
+  ],
+  "images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261129.1.webp": [
+    "Front de l’Est, 1943",
+    "T-34/76 de prise en service allemand"
+  ],
+  "images/GER_V_STUH-20261129.1.webp": [
+    "Front de l’Est, septembre 1943",
+    "StuH 42"
+  ]
+});
+  delete captions["images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261117.2.webp"];
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
