@@ -557,12 +557,19 @@
   captions["images/PS_FR_B1-20261130.1.webp"] = ["Beaumont, Belgique, 1940","B1 bis n°332 « Marne », 37e BCC"];
   files["SOV_V_ISU122"] = "images/SOV_V_ISU122-20261130.1.webp";
   captions["images/SOV_V_ISU122-20261130.1.webp"] = ["Camouflage hivernal","ISU-122"];
+  // Deux images fournies et autorisées par David, 30 novembre 2026.
+  files["SOV_V_SU85"] = "images/SOV_V_SU85-20261130.2.webp";
+  captions["images/SOV_V_SU85-20261130.2.webp"] = ["Prusse-Orientale","SU-85"];
+  files["SOV_V_M4_SHERMAN"] = "images/SOV_V_M4_SHERMAN-20261130.2.webp";
+  captions["images/SOV_V_M4_SHERMAN-20261130.2.webp"] = ["Crimée, avril 1944","M4 Sherman de la 63e brigade de chars de la Garde"];
   const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp","images/USA_V_M3_SCOUT-20261129.4.webp","images/USA_V_M3_75-20261129.4.webp","images/USA_V_STUART-20261129.4.webp","images/USA_V_SHERMAN76-20261129.4.webp","images/USA_V_SHERMAN-20261129.4.webp","images/PS_ITA_V_LANCIA-20261129.4.webp"]);
   containedFiles.add("images/PS_ITA_V_SL40-20261129.5.webp");
   containedFiles.add("images/PS_ITA_V_AB41-20261129.5.webp");
   containedFiles.add("images/SOV_V_GAZ67-20261130.1.webp");
   containedFiles.add("images/PS_FR_B1-20261130.1.webp");
   containedFiles.add("images/SOV_V_ISU122-20261130.1.webp");
+  containedFiles.add("images/SOV_V_SU85-20261130.2.webp");
+  containedFiles.add("images/SOV_V_M4_SHERMAN-20261130.2.webp");
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
