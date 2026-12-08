@@ -57,6 +57,18 @@
 .print-options{display:none;font-size:9px;color:var(--muted);margin-top:7px}
 .leader-skill-summary{font-size:9px;color:var(--muted);margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
 .leader-skill-summary strong,.print-options strong{color:var(--ink)}
+.lion-unit-reference{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font-size:11px;line-height:1.35}
+.lion-details:not([hidden]){margin-top:16px}
+.lion-details h2{margin:0 0 6px}
+.lion-unit-reference h3{margin:0 0 4px;font-size:inherit}
+.lion-unit-reference .effect-entry{display:block;margin:2px 0}
+@media print{
+  .lion-details:not([hidden]){margin-top:2mm}
+  .lion-details h2{font-size:10pt;break-after:avoid}
+  .lion-unit-reference{margin-top:1mm;padding:1mm 2mm;font-size:8pt}
+  .lion-unit-reference h3{break-after:avoid}
+  .lion-unit-reference .effect-entry{break-inside:avoid}
+}
 @media(max-width:1100px){.workspace{grid-template-columns:1fr 1.3fr}.summary{grid-column:1/3}.historical-panel,.variant-panel{max-width:620px}}
 @media(max-width:700px){.workspace{display:block}.leader-skills #leaderSkills{grid-template-columns:1fr 1fr}}
 @media print{
@@ -540,6 +552,7 @@
           <div id="modelInventoryList"></div>
           <p>Le commandant, les porte-bannières et les autres personnages indiqués remplacent des figurines de l’unité : ils ne s’ajoutent pas à l’effectif total.</p>
         </section>
+        <section id="lionDetails" class="lion-details" hidden></section>
         <div id="empty" class="empty" aria-live="polite"></div>
       </section>
       <aside class="summary">
@@ -665,7 +678,9 @@
           <summary>Variantes facultatives</summary>
           <label class="switch-line"><input id="variantsEnabled" type="checkbox"> Autoriser les règles optionnelles du chapitre 3</label>
           <div id="variantControls">
-            <label class="switch-line"><input id="reducedModels" type="checkbox"> Unités à effectif réduit / Points de Force</label>
+            <label class="switch-line"><input id="reducedModels" type="checkbox"><span id="strengthPointsLabel"></span></label>
+            <label class="switch-line"><input id="halfModels" type="checkbox"><span id="halfModelsLabel"></span></label>
+            <label class="switch-line"><input id="camelUpgrade" type="checkbox"><span id="camelUpgradeLabel"></span></label>
             <label>Mur de boucliers
               <select id="shieldwall"><option value="off">Non utilisé</option><option value="free">Gratuit — adversaires comparables</option><option value="paid">+2 pts pour toute la bande</option></select>
             </label>
@@ -1757,7 +1772,7 @@ const SENGOKU_LABELS = [['attackOrder','Ordre de charge'],['moveOrder','Ordre de
 const LION_LABELS = [['attackOrder','Attaque'],['moveOrder','Mouvement'],['shootOrder','Tir'],['courage','Courage'],['armour','Armure'],['attackValue','Valeur d’attaque'],['defenceValue','Valeur de défense'],['shootValue','Valeur de tir / portée'],['maxMove','Mouvement maximal'],['specialRules','Règles spéciales']];
 const XENOS_LABELS = [['attackOrder','Ordre d’attaque'],['moveOrder','Ordre de mouvement'],['shootOrder','Ordre de tir'],['courage','Courage'],['armour','Armure'],['attackValue','Valeur d’attaque'],['defenceValue','Valeur de défense'],['shootValue','Valeur de tir / portée'],['maxMove','Mouvement maximal'],['specialRules','Règles spéciales']];
 const BRITANNIA_LABELS = [['attackOrder','Discipline'],['maxMove','Mouvement maximal'],['shootValue','Tir'],['attackValue','Valeur d’attaque'],['defenceValue','Valeur de défense'],['armour','Armure'],['specialRules','Règles spéciales']];
-const defaultVariants = () => ({enabled:false,reducedModels:false,shieldwall:'off',flighty:false,legendary:false});
+const defaultVariants = () => ({enabled:false,reducedModels:false,halfModels:false,camelUpgrade:false,shieldwall:'off',flighty:false,legendary:false});
 const defaultCrusaderState = () => ({factionId:'western',freeChoice:'fervour',bandOptions:[],defensiveScenario:false});
 const defaultVikingState = () => ({factionId:'varangians',bandOptions:[],terrain:{rough:0,obstacle:0,cover:0}});
 const defaultXenosState = () => ({commanderTable:'aggressive',commanderRoll:0,nationalTraitsEnabled:false,nightVisionEnabled:false});
@@ -1831,6 +1846,7 @@ function xenosCourageDiscountWithoutEffect(id,row){
 }
 function optionPoints(item,row){
   if(!item)return 0;
+  if(state.rulesetId==='lion'&&item.id==='camels'&&!state.variants.camelUpgrade)return 0;
   if(state.rulesetId==='crusader'){
     const faction=crusaderFaction();
     if(item.id==='religious-fervour'){
@@ -1861,7 +1877,11 @@ function optionPoints(item,row){
   return item.points;
 }
 function optionCostText(item,row){ return costText(row?optionPoints(item,row):item.points); }
+function lionHalfStrength(row){
+  return state.rulesetId==='lion'&&state.variants.halfModels&&!unit(row).defaultModels;
+}
 function rulesStrength(row){
+  if(lionHalfStrength(row))return unit(row).strength/2;
   const override=row.options.map(option).find(item=>item?.strengthOverride);
   if(override)return override.strengthOverride;
   return unit(row).strength+row.options.reduce((sum,id)=>sum+(activeRules().unitOptionChanges[`${row.unitId}:${id}`]?.strengthDelta??activeRules().optionChanges[id]?.strengthDelta??option(id)?.strengthDelta??0),0);
@@ -1961,7 +1981,11 @@ function validateBandFile(doc){
     return value;
   }
   const result=typed(b,{name:'Bande sans nom',context:'',leaderTitle:defaultLeaderTitle(doc.rulesetId),budget:24,leaderSkills:[],variants:defaultVariants(),crusader:defaultCrusaderState(),viking:defaultVikingState(),xenos:defaultXenosState(),britannia:defaultBritanniaState()},'bande');
+  if(doc.rulesetId==='lion'&&b.variants?.camelUpgrade===undefined){
+    result.variants.camelUpgrade=b.units.some(row=>Array.isArray(row?.options)&&row.options.includes('camels'));
+  }
   if(result.budget<1)fail('Budget invalide.');
+  if(result.variants.halfModels&&result.variants.reducedModels)fail('Choisissez soit le demi-effectif, soit les Points de Force.');
   if(!Object.hasOwn(CRUSADER_FACTIONS,result.crusader.factionId)||!Object.hasOwn(VIKING_FACTIONS,result.viking.factionId))fail('Faction inconnue.');
   if(!['off','paid','free'].includes(result.variants.shieldwall))fail('Variante inconnue.');
   if(!Object.hasOwn(XENOS_CONFIG.commanderTraits,result.xenos.commanderTable)||!Object.hasOwn(BRITANNIA_LEADER_TABLES,result.britannia.leaderTable))fail('Table de commandant inconnue.');
@@ -2048,6 +2072,9 @@ function previewImportNormalization(doc){
 
 function applySavedBand(saved){
   state.variants={...defaultVariants(),...(saved.variants||{})};
+  if(state.rulesetId==='lion'&&saved.variants?.camelUpgrade===undefined){
+    state.variants.camelUpgrade=(saved.units||[]).some(row=>row.options?.includes('camels'));
+  }
   state.crusader={...defaultCrusaderState(),...(saved.crusader||{})};
   state.viking={...defaultVikingState(),...(saved.viking||{}),terrain:{...defaultVikingState().terrain,...(saved.viking?.terrain||{})}};
   state.xenos={...defaultXenosState(),...(saved.xenos||{})};
@@ -2094,6 +2121,11 @@ function syncSidePanels(){
   $('#contextLabel').textContent=uiText(dragon?'Thème ou univers fantastique':xenos?'Univers, faction ou mission':britannia?'Campagne, peuple ou théâtre':'Contexte historique');
   $('#historicalContext').placeholder=uiText(crusader?'ex. Antioche, 1187, escorte de pèlerins':viking?'ex. Sicile, 1038, expédition byzantine':dragon?'ex. Nains des Montagnes grises, escorte d’un thaumaturge':xenos?'ex. Colonie minière, extraction sous feu ennemi':britannia?'ex. Gaule, 52 av. J.-C., campagne de César':'ex. Écorcheurs, France, vers 1440');
   $('#compositionNote').innerHTML=(crusader||viking)?uiChoice('<strong>Liste de faction.</strong> Les disponibilités et restrictions ci-dessous proviennent du supplément et sont contrôlées automatiquement.','<strong>Faction list.</strong> The builder checks the recruitment options and restrictions below against its faction settings.'):dragon?uiChoice('<strong>Composition libre.</strong> Dragon Rampant ne possède ni listes raciales ni listes nationales obligatoires : choisissez les profils qui correspondent à vos figurines, puis ajoutez les améliorations fantastiques.','<strong>Open recruitment.</strong> Choose profiles that suit your models, then add fantastical upgrades. Dragon Rampant has no mandatory race or nation lists.'):xenos?uiChoice('<strong>Composition libre.</strong> Xenos Rampant n’impose aucune liste d’espèce ou de nation : choisissez les profils correspondant au rôle de vos figurines.','<strong>Open recruitment.</strong> Choose profiles that suit the roles of your models. Xenos Rampant has no mandatory species or nation lists.'):britannia?uiChoice('<strong>Adaptation antique.</strong> Les profils sont regroupés entre Romains et Gaulois/Bretons, mais le document ne fournit pas de liste nationale fermée : le builder laisse donc le recrutement libre et conserve les coûts indiqués.','<strong>Ancient adaptation.</strong> Profiles are grouped into Romans and Gauls and Britons. Recruitment is open, using the points costs in the supplement.'):uiChoice('<strong>Composition libre.</strong> Lion Rampant n’impose aucune liste nationale : les bandes historiques du livre sont des exemples. La cohérence de la période, de la région et des troupes reste à convenir entre joueurs.','<strong>Open recruitment.</strong> The historical warbands are examples. Agree on the period, region and appropriate troops with your opponent.');
+  $('#strengthPointsLabel').textContent=uiChoice('Figurines libres / Points de Force (p. 110–111)','Flexible model count / Strength Points (pp. 110–111)');
+  $('#halfModelsLabel').textContent=uiChoice('Unités à demi-effectif (p. 104)','Half-sized units (p. 104)');
+  $('#halfModels').checked=state.variants.halfModels;
+  $('#camelUpgrade').checked=state.variants.camelUpgrade;
+  $('#camelUpgradeLabel').textContent=uiChoice('Variante Chameaux pour toute la bande (p. 116)','Camel upgrade for the whole warband (p. 116)');
   $('#variantsEnabled').checked=state.variants.enabled; $('#reducedModels').checked=state.variants.reducedModels; $('#shieldwall').value=state.variants.shieldwall; $('#flighty').checked=state.variants.flighty; $('#legendary').checked=state.variants.legendary;
   $('#variantControls').classList.toggle('disabled',!state.variants.enabled); $('#variantControls').querySelectorAll('input,select').forEach(control=>control.disabled=!state.variants.enabled);
   if(crusader){$('#crusaderFaction').value=state.crusader.factionId;$('#crusaderFreeChoice').value=state.crusader.freeChoice;}
@@ -2170,7 +2202,17 @@ function bind(){
     else state.variants.enabled=true;
     syncSidePanels();renderFilters();renderCatalogue();render();
   };
-  $('#reducedModels').onchange=e=>{state.variants.reducedModels=e.target.checked;render();};
+  $('#reducedModels').onchange=e=>{
+    state.variants.reducedModels=e.target.checked;
+    if(e.target.checked)state.variants.halfModels=false;
+    syncSidePanels();render();
+  };
+  $('#halfModels').onchange=e=>{
+    state.variants.halfModels=e.target.checked;
+    if(e.target.checked)state.variants.reducedModels=false;
+    syncSidePanels();render();
+  };
+  $('#camelUpgrade').onchange=e=>{state.variants.camelUpgrade=e.target.checked;render();};
   $('#flighty').onchange=e=>{state.variants.flighty=e.target.checked;render();};
   $('#legendary').onchange=e=>{if(!e.target.checked)state.units.forEach(row=>row.options=row.options.filter(id=>!option(id)?.legendary));state.variants.legendary=e.target.checked;render();};
   $('#shieldwall').onchange=e=>{
@@ -2341,6 +2383,21 @@ const SENGOKU_EFFECTS={"aggressive":"Peut se rallier puis effectuer une activati
 const SENGOKU_MIXED_EFFECTS={"bushi-foot":"Attaque 5+ ; ordre de Tir 6+, touche 6+ à 12″.","yamabushi":"Attaque 5+ ; ordre de Tir 7+, touche 6+ à 12″.","sohei":"Attaque 4+ ; ordre de Tir 7+, touche 6+ à 12″.","ikko-ikki":"Attaque 4+ ; ordre de Tir 7+, touche 6+ à 12″.","ronin":"Attaque 5+ ; ordre de Tir 6+, touche 6+ à 12″."};
 function displayRuleLabel(rule){return uiRuleName(state.rulesetId==='sengoku'&&rule==='Tirailleurs'?'Escarmouche':rule);}
 function printOptionEffect(item,row){
+  if(state.rulesetId==='lion'){
+    const effects={
+      terrifying:['−1 supplémentaire au Courage provoqué par une Attaque de cette unité. Aucun effet au Tir. Deux unités Terrifiantes annulent cet effet entre elles.','An additional −1 on Courage tests caused by this unit’s Attacks. Shooting does not trigger it. Fearsome cancels out between two Fearsome units.'],
+      bloodthirsty:['Chaque 6 sur un dé d’Attaque inflige deux touches. Les dés de Défense et de Tir sont exclus.','Each 6 on an Attack die scores two hits. Defence and Shooting dice are excluded.'],
+      'mounted-crossbows':['Perd Contre-charge. Valeur d’Attaque 5+, ordre de Tir 7+, touche sur 5+ à 12″.','Loses Counter-charge. Attack Value 5+, Shoot order 7+, hits on 5+ at 12″.'],
+      'holy-banner':['Remplace une figurine. +1 à tous les tests de Courage de l’unité, cumulable avec le bonus du Chef. Vérifiez sa mort comme pour un Coup chanceux. L’adversaire gagne 1 point de Gloire s’il le tue (p. 72–73).','Replaces one model. +1 to all the unit’s Courage tests, cumulative with the Leader’s bonus. Check for death as for a Lucky Blow. The opponent gains 1 Glory for killing the model (pp. 72–73).'],
+      'veterans-light-cavalry':['Supprime le malus de −1 au Tir d’Escarmouche, y compris si l’Escarmouche est déclenchée par une Esquive (p. 80–81).','Ignores the −1 Skirmish shooting penalty, including when the Skirmish is triggered by Evade (pp. 80–81).']
+    };
+    if(effects[item.id])return uiChoice(...effects[item.id]);
+  }
+  if(state.rulesetId==='lion'&&item.id==='camels'){
+    return state.variants.camelUpgrade
+      ?uiChoice('Terrifiante lors des Attaques contre les unités montées. Les dunes ne sont pas un terrain difficile. Applicable à toutes les unités de chameaux de la bande (p. 116).','Fearsome when Attacking mounted units. Sand dunes do not count as rough terrain. Applies to every camel-mounted unit in the warband (p. 116).')
+      :uiChoice('Monture sur chameaux. Appliquez le profil monté ordinaire (p. 116).','Camel mount. Use the normal mounted profile (p. 116).');
+  }
   if(uiLanguage==='en'){
     const effect=state.rulesetId==='sengoku'&&item.id==='mixed'?UI_EN.sengokuMixed[row.unitId]:UI_EN.optionEffects?.[state.rulesetId]?.[item.id];
     if(effect)return effect;
@@ -2368,13 +2425,73 @@ function printEffectEntries(items,row,isSkill=false){
   }).join('');
 }
 
+function lionUnitReference(row, resolved, selectedOptions){
+  const entries=[];
+  const add=(name,effect)=>entries.push('<span class="effect-entry"><strong>'+escapeHtml(name)+'</strong> — '+escapeHtml(effect)+'</span>');
+  if(resolved.values.rules.includes('Mur de lances')){
+    const armour=Number(resolved.values.armour);
+    add(uiChoice('Mur de lances (p. 84, 86)','Wall of Spears (pp. 84, 86)'),uiChoice(
+      `Formation sur un ordre de Mouvement, à partir de 6 figurines, en deux rangs autour d’une figurine centrale. Impossible à couvert ou en terrain difficile. La formation est immobile, sauf Schiltron mobile. Armure ${armour+1} en mêlée, ${armour} contre les tirs avant autres effets. Si les deux unités restent au contact après le combat, l’ennemi bat en retraite tant que le mur tient. Le mur se rompt si l’unité est Ébranlée, bat en retraite ou tombe sous 6 figurines.`,
+      `Form on a Move order with at least 6 models in two ranks around a central model. Cannot form in cover or rough terrain. The formation cannot move unless it has Mobile Schiltron. Armour ${armour+1} in melee, ${armour} against shooting before other effects. If both units remain in contact after combat, the enemy Retreats while the wall holds. The wall breaks if the unit is Battered, Retreats or falls below 6 models.`));
+  }
+  if(resolved.values.rules.includes('Mur de boucliers')){
+    const armour=Number(resolved.values.armour)+1;
+    const movement=parseInt(resolved.values.maxMove,10)/2;
+    add(uiChoice('Mur de boucliers (p. 112–113)','Shieldwall (pp. 112–113)'),uiChoice(
+      `Formez deux rangs autour d’une figurine centrale sur un ordre de Mouvement avec au moins 6 figurines, hors couvert et terrain difficile. Armure ${armour} contre les Attaques et les Tirs avant autres effets. Déplacement maximal ${movement}″, sans entrer en terrain difficile ni bénéficier du couvert. Si les deux unités restent au contact, l’ennemi bat en retraite si le mur tient. Si les deux murs tiennent, l’attaquant recule. La formation se rompt si l’unité est Ébranlée ou tombe sous 6 figurines. Avec l’option Flancs et arrière, l’unité débordée perd le bonus du Mur. Déplacez-vous dans l’arc avant de 180° ou pivotez sur place sur un ordre de Mouvement.`,
+      `Form two ranks around a central model on a Move order with at least 6 models, outside cover and rough terrain. Armour ${armour} against Attacks and Shooting before other effects. Move up to ${movement}″, without entering rough terrain or benefiting from cover. If both units remain in contact and the wall holds, the enemy Retreats. If both walls hold, the attacker Retreats. The wall breaks if Battered or below 6 models. With Unit Flanks and Rear, a flanked unit loses the Shieldwall bonus. Move within the 180° front arc or pivot in place on a Move order.`));
+  }
+  if(resolved.values.rules.includes('Troupes légères volages')){
+    add(uiChoice('Troupes légères volages (p. 120)','Flighty Light Troops (p. 120)'),uiChoice(
+      'L’ordre de Tir est supprimé. L’Escarmouche s’active sur 6+ et exige tout le demi-Mouvement prévu par cette règle.',
+      'The Shoot order is removed. Skirmish activates on a 6+ and requires the full half move.'));
+  }
+  for(const item of selectedOptions){
+    let effect=printOptionEffect(item,row);
+    if(item.id==='pavises-handgunners'){
+      effect=uiChoice('Armure 4 contre les Tirs et 3 contre les Attaques. Le bonus cesse en terrain difficile ou à couvert (p. 96, 119).','Armour 4 against Shooting and 3 against Attacks. The bonus does not apply in rough terrain or cover (pp. 96, 119).');
+    }
+    if(item.id==='schiltron-half'||item.id==='schiltron-full'){
+      effect+=' '+uiChoice('Si la règle des flancs et de l’arrière est utilisée, appliquer les restrictions de Mouvement du Mur de boucliers (p. 111, 117).','If using the Unit Flanks and Rear rule, apply Shieldwall movement restrictions (pp. 111, 117).');
+    }
+    add(uiOptionName(item)+' ('+optionCostText(item,row)+')',effect);
+  }
+  if(row.leader&&state.leaderSkills.length){
+    for(const id of state.leaderSkills){
+      const skill=leaderSkill(id);
+      let effect=uiSkillEffect(skill);
+      if(id==='the-great')effect+=' '+uiChoice('Les Charges impétueuses, Contre-charges et Esquives restent soumises à leurs tests habituels.','Wild Charges, Counter-charges and Evades are tested as normal.');
+      if(id==='blessed')effect=uiChoice('Une fois par partie, relancez un ensemble complet de dés lancé par n’importe quel joueur.','Once per game, reroll an entire set of dice rolled by any player.');
+      if(id==='bow-legged')effect=uiChoice('Lorsque l’unité du Chef effectue une Retraite, elle parcourt son Mouvement complet.','When the Leader’s unit Retreats, it moves its full distance.');
+      if(id==='lionheart')effect=uiChoice('Lors des Attaques, l’unité du Chef peut relancer jusqu’à deux dés qui n’ont pas touché.','During Attacks, the Leader’s unit may reroll up to two dice that failed to hit.');
+      add(uiSkillName(skill)+' ('+optionCostText(skill)+')',effect);
+    }
+    add(uiChoice('Compétences du Chef (p. 68–71)','Leader skills (pp. 68–71)'),uiChoice(
+      'Mesurez depuis la figurine du Chef. Ses compétences sont inactives si son unité est Ébranlée ou s’il est hors jeu.',
+      'Measure from the Leader model. Skills are inactive if the Leader’s unit is Battered or the Leader is out of play.'));
+  }
+  return entries.join('');
+}
+
+function renderLionDetails(){
+  const panel=$('#lionDetails');
+  const details=state.rulesetId==='lion'?state.units.map((row,index)=>{
+    const reference=lionUnitReference(row,profile(row),row.options.map(option).filter(Boolean));
+    if(!reference)return '';
+    const label=uiUnitName(unit(row))+customUnitSuffix(row)+(row.leader?' · '+leaderTitle():'');
+    return `<section class="lion-unit-reference"><h3>${index+1}. ${escapeHtml(label)}</h3>${reference}</section>`;
+  }).join(''):'';
+  panel.hidden=!details;
+  panel.innerHTML=details?`<h2>${uiChoice('Effets des options et compétences','Option and skill effects')}</h2>${details}`:'';
+}
+
 function profile(row){
   const cfg=activeRules(); const source=cfg.profiles[row.unitId]||{}; const base={attackOrder:'-',moveOrder:'-',shootOrder:'-',courage:'-',armour:'-',attackValue:'-',defenceValue:'-',shootValue:'-',maxMove:'-',...source,rules:[...(source.rules||[])]}; const changed=new Set();
   if(state.rulesetId==='lion'&&state.variants.shieldwall!=='off'&&['heavy-infantry','light-infantry'].includes(row.unitId)){base.rules=base.rules.filter(rule=>rule!=='Mur de lances');base.rules.push('Mur de boucliers');changed.add('specialRules');}
   if(state.rulesetId==='lion'&&state.variants.flighty&&['light-cavalry','skirmishers'].includes(row.unitId)){base.shootOrder='-';base.rules=base.rules.filter(rule=>rule!=='Escarmouche');base.rules.push('Escarmouche 6+ - demi-mouvement complet obligatoire','Troupes légères volages');changed.add('shootOrder');changed.add('specialRules');}
   // Xenos : options du profil avant règles Xeno, dans l'ordre du catalogue.
   const profileOptions=['xenos','crusader'].includes(state.rulesetId)?[...row.options].sort((a,b)=>unit(row).optionIds.indexOf(a)-unit(row).optionIds.indexOf(b)):row.options;
-  for(const id of profileOptions){const change=cfg.unitOptionChanges[`${row.unitId}:${id}`]||cfg.optionChanges[id]||{rules:[option(id)?.name||id]};applyChange(base,changed,change);}
+  for(const id of profileOptions){if(state.rulesetId==='lion'&&id==='camels'&&!state.variants.camelUpgrade)continue;const change=cfg.unitOptionChanges[`${row.unitId}:${id}`]||cfg.optionChanges[id]||{rules:[option(id)?.name||id]};applyChange(base,changed,change);}
   if(state.rulesetId==='britannia'&&row.leader&&britanniaLeaderTrait()){const trait=britanniaLeaderTrait();base.rules.push(`Chef — ${trait.name} : ${trait.effect}`);if(state.britannia.leaderTable==='roman'&&trait.roll===5&&!base.rules.includes('Charge impétueuse'))base.rules.push('Charge impétueuse');changed.add('specialRules');}
   if(state.rulesetId==='xenos'){
     // XR p.29 : malus relatif de 1, après les améliorations fixant la valeur.
@@ -2891,7 +3008,7 @@ function renderModelInventory(){
 
 function render(inlineEdit=false){
   $('#printBandName').textContent=$('#warbandName').value.trim()||uiChoice('Bande sans nom','Unnamed warband');
-  const total=totalPoints(),target=targetBudget(); const leaders=state.units.filter(row=>row.leader).length; const optionalInUse=state.rulesetId==='lion'&&(state.variants.shieldwall!=='off'||state.variants.flighty||state.variants.reducedModels||state.units.some(row=>unit(row).optionalRule||row.options.some(id=>option(id)?.optionalRule)));
+  const total=totalPoints(),target=targetBudget(); const leaders=state.units.filter(row=>row.leader).length; const optionalInUse=state.rulesetId==='lion'&&(state.variants.shieldwall!=='off'||state.variants.flighty||state.variants.reducedModels||state.variants.halfModels||state.variants.camelUpgrade||state.units.some(row=>unit(row).optionalRule||row.options.some(id=>option(id)?.optionalRule)));
   $('#appEyebrow').textContent=`${uiText(activeRules().name)} · ${uiChoice('Recrutement','Recruitment')} V1.1.0`;
   $('#points').textContent=total;$('#summaryPoints').textContent=`${total} pts`;$('#budget').textContent=target;$('#meter').style.width=`${Math.min(100,total/target*100)}%`;$('#models').textContent=state.units.reduce((sum,row)=>sum+representedModels(row),0);$('#modelsLabel').textContent=uiLanguage==='en'?(state.variants.reducedModels?'Models on table':'Models'):state.rulesetId==='xenos'?'Modèles':state.variants.reducedModels?'Figurines sur table':'Figurines';
   $('#unitCount').textContent=uiLanguage==='en'?state.units.length+' unit'+(state.units.length===1?'':'s'):`${state.units.length} unité${state.units.length>1?'s':''}`;$('#leaderSummaryLabel').textContent=leaderTitle();$('#leaderStatus').textContent=uiLanguage==='en'?(leaders===1?'Assigned':leaders?'Multiple':'Unassigned'):leaders===1?'Affecté':leaders?'Plusieurs':'Non affecté';
@@ -2902,7 +3019,7 @@ function render(inlineEdit=false){
   renderXenosPanel();
   renderBritanniaPanel();}
   $('#globalCost').hidden=!globalPoints();$('#globalCostValue').textContent=`+${globalPoints()} pts`;$('#globalCostLabel').textContent=uiText(state.rulesetId==='crusader'?'Options de bande':state.rulesetId==='viking'?'Options et terrain':'Ajustement de bande');
-  const activeVariantLabels=[];if(state.rulesetId==='lion'){if(state.variants.shieldwall==='free')activeVariantLabels.push('Mur de boucliers (gratuit)');if(state.variants.shieldwall==='paid')activeVariantLabels.push('Mur de boucliers (+2 pts pour la bande)');if(state.variants.flighty)activeVariantLabels.push('Troupes légères volages');if(state.variants.reducedModels)activeVariantLabels.push('Unités à effectif réduit');if(state.units.some(row=>row.options.some(id=>option(id)?.legendary)))activeVariantLabels.push('Exceptions légendaires');}
+  const activeVariantLabels=[];if(state.rulesetId==='lion'){if(state.variants.shieldwall==='free')activeVariantLabels.push('Mur de boucliers (gratuit)');if(state.variants.shieldwall==='paid')activeVariantLabels.push('Mur de boucliers (+2 pts pour la bande)');if(state.variants.flighty)activeVariantLabels.push('Troupes légères volages');if(state.variants.reducedModels)activeVariantLabels.push(uiChoice('Figurines libres / Points de Force','Flexible model count / Strength Points'));if(state.variants.halfModels)activeVariantLabels.push(uiChoice('Unités à demi-effectif','Half-sized units'));if(state.units.some(row=>row.options.some(id=>option(id)?.legendary)))activeVariantLabels.push('Exceptions légendaires');}
   if(state.rulesetId==='crusader'){const faction=crusaderFaction();activeVariantLabels.push(`Faction : ${uiFactionName(faction)}`,...faction.traits.map(uiCrusaderTrait));if(crusaderDefensiveActive())activeVariantLabels.push('Scénario défensif — remplacement de la Cavalerie d’élite autorisé');for(const id of state.crusader.bandOptions){const item=bandOption(id);activeVariantLabels.push(`${uiCrusaderBandName(item)} (${costText(bandOptionPoints(item))})`);}}
   if(state.rulesetId==='viking'){const faction=vikingFaction();activeVariantLabels.push(uiChoice(`Force : ${faction.name}`,`Force: ${uiFactionName(faction)}`),...faction.traits.map(uiVikingTrait));for(const id of state.viking.bandOptions){const item=bandOption(id);activeVariantLabels.push(`${uiVikingName(item)} (${costText(item.points)})`);}for(const item of VIKING_TERRAIN_UPGRADES){const count=state.viking.terrain[item.id]||0;if(count)activeVariantLabels.push(`${uiVikingName(item)} × ${count} (${count*item.points} pt${count*item.points>1?'s':''})`);}}
   if(state.rulesetId==='dragon')activeVariantLabels.push(uiChoice(`Format : ${state.budget} points`,`Format: ${state.budget} points`),uiChoice(`${DRAGON_FANTASY_OPTIONS.length} améliorations fantastiques disponibles`,`${DRAGON_FANTASY_OPTIONS.length} fantastical upgrades available`),uiChoice(`${DRAGON_MAGIC_SCHOOLS.length} couleurs de magie`,`${DRAGON_MAGIC_SCHOOLS.length} colours of magic`));
@@ -2932,8 +3049,8 @@ function render(inlineEdit=false){
       ${state.rulesetId==='xenos'?renderXenosPowers(row):''}
       ${state.rulesetId==='xenos'?renderXenosExtra(row):''}
       ${printSpecialSelections(row)}
-      ${selectedOptions.length?`<div class="print-options"><strong>Options :</strong> <span class="screen-only">${selectedOptions.map(item=>`${escapeHtml(uiOptionName(item))} (${optionCostText(item,row)})`).join(' · ')}</span><span class="print-only print-effect-details">${printEffectEntries(selectedOptions,row)}</span></div>`:''}
-      ${row.leader&&state.leaderSkills.length?`<div class="leader-skill-summary"><strong>${uiText('Compétences')} - ${escapeHtml(leaderTitle())} :</strong> <span class="screen-only">${state.leaderSkills.map(id=>`${escapeHtml(uiSkillName(leaderSkill(id)))} (${optionCostText(leaderSkill(id))})`).join(' · ')}</span><span class="print-only print-effect-details">${printEffectEntries(state.leaderSkills.map(leaderSkill),row,true)}</span></div>`:''}`;
+      ${state.rulesetId==='lion'?'':selectedOptions.length?`<div class="print-options"><strong>Options :</strong> <span class="screen-only">${selectedOptions.map(item=>`${escapeHtml(uiOptionName(item))} (${optionCostText(item,row)})`).join(' · ')}</span><span class="print-only print-effect-details">${printEffectEntries(selectedOptions,row)}</span></div>`:''}
+      ${state.rulesetId==='lion'?'':row.leader&&state.leaderSkills.length?`<div class="leader-skill-summary"><strong>${uiText('Compétences')} - ${escapeHtml(leaderTitle())} :</strong> <span class="screen-only">${state.leaderSkills.map(id=>`${escapeHtml(uiSkillName(leaderSkill(id)))} (${optionCostText(leaderSkill(id))})`).join(' · ')}</span><span class="print-only print-effect-details">${printEffectEntries(state.leaderSkills.map(leaderSkill),row,true)}</span></div>`:''}`;
     article.querySelector('.del').onclick=()=>{if(row.leader)state.leaderSkills=[];state.units=state.units.filter(item=>item.key!==row.key);if(state.rulesetId==='crusader'&&row.unitId==='holy-character')renderCatalogue();render();};
     article.querySelector('.lead').onclick=()=>{state.units.forEach(item=>{item.leader=item.key===row.key;item.options=item.options.filter(id=>item.leader?!option(id)?.forbidLeader:!option(id)?.leaderOnly);if(item.leader)item.summoned=false;});sanitizeState();const leader=state.units.find(item=>item.leader);state.leaderSkills=state.leaderSkills.filter(id=>!skillBlockReason(leaderSkill(id),leader,true));render();};
     const modelField=article.querySelector('.model-adjust input');
@@ -2944,8 +3061,9 @@ function render(inlineEdit=false){
       row.customName=e.target.value.slice(0,60);
       article.querySelector('.unit-custom-name').textContent=customUnitSuffix(row);
       renderModelInventory();
+      renderLionDetails();
     });
-    article.querySelector('[data-custom-unit-name]')?.addEventListener('change',e=>{row.customName=normalizeCustomUnitName(e.target.value);e.target.value=row.customName;article.querySelector('.unit-custom-name').textContent=customUnitSuffix(row);renderModelInventory();});
+    article.querySelector('[data-custom-unit-name]')?.addEventListener('change',e=>{row.customName=normalizeCustomUnitName(e.target.value);e.target.value=row.customName;article.querySelector('.unit-custom-name').textContent=customUnitSuffix(row);renderModelInventory();renderLionDetails();});
     article.querySelectorAll('[data-o]').forEach(control=>control.onchange=e=>toggleOption(row,e.target.dataset.o,e.target.checked));
     article.querySelectorAll('[data-magic-color]').forEach(control=>control.onchange=e=>{const id=e.target.dataset.magicColor,level=dragonSpellcasterLevel(row);row.magicColors=row.magicColors||[];if(e.target.checked&&row.magicColors.length<level)row.magicColors.push(id);else if(!e.target.checked)row.magicColors=row.magicColors.filter(value=>value!==id);row.magicColors=[...new Set(row.magicColors)].slice(0,level);render();});
     article.querySelectorAll('[data-psychic-power]').forEach(control=>control.onchange=e=>{const id=e.target.dataset.psychicPower,slots=xenosPsychicSlots(row);row.psychicPowers=row.psychicPowers||[];if(e.target.checked&&row.psychicPowers.length<slots)row.psychicPowers.push(id);else if(!e.target.checked)row.psychicPowers=row.psychicPowers.filter(value=>value!==id);row.psychicPowers=[...new Set(row.psychicPowers)].slice(0,slots);render();});
@@ -2967,6 +3085,7 @@ function render(inlineEdit=false){
     }else $('#roster').append(article);
   }
   renderModelInventory();
+  renderLionDetails();
   if(!inlineEdit)renderLeaderSkills();
   const issues=[],warnings=[];
   const formation=state.rulesetId==='dragon'?(state.budget>=36?{minimum:6,maximum:18}:{minimum:4,maximum:12}):state.rulesetId==='xenos'?{minimum:3,maximum:10}:{minimum:4,maximum:10};
@@ -3149,7 +3268,7 @@ function uiRuleName(rule){
  }
  return UI_EN.opusRules?.[state.rulesetId]?.[rule]||UI_EN.rules[rule]||rule;
 }
-function uiOptionName(item){return uiLanguage==='en'?(UI_EN.optionNames?.[state.rulesetId]?.[item.id]||item.name):item.name;}
+function uiOptionName(item){if(state.rulesetId==='lion'&&item.id==='camels')return uiChoice('Montée sur chameaux','Camel-mounted');return uiLanguage==='en'?(UI_EN.optionNames?.[state.rulesetId]?.[item.id]||item.name):item.name;}
 function uiSkillEffect(skill){return uiLanguage==='en'?(UI_EN.skillEffects[skill.id]||skill.effect):skill.effect;}
 function uiBritanniaTable(table){return uiLanguage==='en'?(UI_EN.britannia.tables[state.britannia.leaderTable]||table.name):table.name;}
 function uiBritanniaName(trait){return uiLanguage==='en'&&state.britannia.leaderTable==='gallic'?(UI_EN.britannia.gallicNames[trait.roll]||trait.name):trait.name;}
