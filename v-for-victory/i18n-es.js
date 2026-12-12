@@ -415,7 +415,46 @@ function localizeDocument(doc,isEs){if(!doc||!doc.body)return;doc.documentElemen
 const observed=new WeakSet(),frameHooks=new WeakSet(),wrappedWindows=new WeakSet();
 function wrapDialogs(win){if(!win||wrappedWindows.has(win))return;wrappedWindows.add(win);const a=win.alert.bind(win),c=win.confirm.bind(win),p=win.prompt.bind(win);win.alert=(m)=>a(selector.value==='es'?translate(String(m)):m);win.confirm=(m)=>c(selector.value==='es'?translate(String(m)):m);win.prompt=(m,v)=>p(selector.value==='es'?translate(String(m)):m,v);}
 function localize(){const isEs=selector.value==='es',docs=[],seen=new Set();function collect(doc){if(!doc||seen.has(doc))return;seen.add(doc);docs.push(doc);for(const frame of doc.querySelectorAll('iframe')){if(!frameHooks.has(frame)){frame.addEventListener('load',localize);frameHooks.add(frame);}try{collect(frame.contentDocument);}catch(_){}}}collect(document);for(const doc of docs){localizeDocument(doc,isEs);wrapDialogs(doc.defaultView);if(doc.body&&!observed.has(doc.body)){new MutationObserver(()=>{if(selector.value==='es')localize();}).observe(doc.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});observed.add(doc.body);}}}
-const initialLanguage=new URLSearchParams(location.search).get('lang');selector.value=initialLanguage==='es'?'es':'fr';function applySelectedLanguage(){const language=selector.value==='es'?'es':'fr';try{localStorage.setItem('vfv-lang',language);}catch(_){}const currentUrl=new URL(location.href);currentUrl.searchParams.set('lang',language);try{history.replaceState(null,'',currentUrl);}catch(_){}localize();}selector.addEventListener('input',applySelectedLanguage);selector.addEventListener('change',applySelectedLanguage);localize();window.addEventListener('load',()=>setTimeout(localize,0),{once:true});window.addEventListener('pageshow',localize);setTimeout(localize,250);setTimeout(localize,1000);window.addEventListener('beforeprint',localize);
+function updateLanguageAwareLinks(language){
+  const keepLanguage=link=>{
+    if(!link)return;
+    const target=new URL(link.getAttribute('href')||link.href,location.href);
+    target.searchParams.set('lang',language);
+    link.href=target.href;
+  };
+  keepLanguage(document.getElementById('vfvHomeLink'));
+  keepLanguage(document.getElementById('vfv-feedback-link'));
+  keepLanguage(document.querySelector('a[href*="essai-legendes.html"]'));
+}
+const initialLanguage=new URLSearchParams(location.search).get('lang');
+selector.value=initialLanguage==='es'?'es':'fr';
+function applySelectedLanguage(){
+  const language=selector.value==='es'?'es':'fr';
+  try{localStorage.setItem('vfv-lang',language);}catch(_){}
+  const currentUrl=new URL(location.href);
+  currentUrl.searchParams.set('lang',language);
+  try{history.replaceState(null,'',currentUrl);}catch(_){}
+  updateLanguageAwareLinks(language);
+  localize();
+}
+function syncLanguageToggle(){
+  if(!languageToggle)return;
+  const language=selector.value==='es'?'es':'fr';
+  languageToggle.setAttribute('aria-label',language==='es'?'Elegir idioma':'Choix de la langue');
+  languageToggle.querySelectorAll('button[data-vfv-lang]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.vfvLang===language));
+  });
+}
+selector.addEventListener('input',applySelectedLanguage);
+selector.addEventListener('change',applySelectedLanguage);
+selector.addEventListener('change',syncLanguageToggle);
+selector.addEventListener('input',syncLanguageToggle);
+localize();
+window.addEventListener('load',()=>setTimeout(localize,0),{once:true});
+window.addEventListener('pageshow',localize);
+setTimeout(localize,250);
+setTimeout(localize,1000);
+window.addEventListener('beforeprint',localize);
 
 function fixLanguageHeader(){
 const header=document.querySelector('body>header');
@@ -427,6 +466,32 @@ style.textContent='body>header.vfv-language-header{display:flex!important;align-
 document.head.appendChild(style);
 }
 fixLanguageHeader();
+const languageToggle=document.createElement('div');
+languageToggle.className='vfv-language-toggle';
+languageToggle.setAttribute('role','group');
+languageToggle.setAttribute('aria-label','Choix de la langue');
+for(const [language,label,name] of [['fr','FR','Français'],['es','ES','Español']]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.vfvLang=language;
+  button.textContent=label;
+  button.title=name;
+  button.setAttribute('aria-label',name);
+  button.addEventListener('click',()=>{
+    selector.value=language;
+    selector.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  languageToggle.appendChild(button);
+}
+selector.hidden=true;
+selector.setAttribute('aria-hidden','true');
+selector.tabIndex=-1;
+selector.style.setProperty('display','none','important');
+selector.insertAdjacentElement('afterend',languageToggle);
+const languageToggleStyle=document.createElement('style');
+languageToggleStyle.textContent='body>header.vfv-language-header>.vfv-language-toggle{display:inline-flex!important;align-items:stretch;flex:0 0 auto;overflow:hidden;border:1px solid #87978d;border-radius:8px;background:#fff;color:#26382f}body>header.vfv-language-header>.vfv-language-toggle button{appearance:none;border:0;background:#fff;color:#26382f;padding:7px 11px;font:700 13px system-ui,sans-serif;cursor:pointer}body>header.vfv-language-header>.vfv-language-toggle button+button{border-left:1px solid #c5cec8}body>header.vfv-language-header>.vfv-language-toggle button[aria-pressed="true"]{background:#365b4b;color:#fff}body>header.vfv-language-header>.vfv-language-toggle button:focus-visible{outline:3px solid #e8bd73;outline-offset:-3px}@media(max-width:640px){body>header.vfv-language-header>.vfv-language-toggle{margin-left:auto}}';
+document.head.appendChild(languageToggleStyle);
+syncLanguageToggle();
 
 function addFeedbackLink(){
 const header=document.querySelector('body>header');
@@ -445,6 +510,8 @@ function update(){const es=selector.value==='es';const lang=es?'es':'fr';link.te
 update();selector.addEventListener('change',update);selector.addEventListener('input',update);
 }
 addFeedbackLink();
+updateLanguageAwareLinks(selector.value);
+syncLanguageToggle();
 
 
 })();
