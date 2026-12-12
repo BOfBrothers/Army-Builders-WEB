@@ -2,7 +2,9 @@
 const selector=document.getElementById('es-language');
 if(!selector)return;
 const exact={
-'Français':'Français','Español':'Español','Idioma':'Idioma',
+'Français':'Francés','Español':'Español','Idioma':'Idioma',
+'Chargement des listes…':'Cargando las listas…',
+'Appliquer l’équilibrage prévu par la liste':'Aplicar el equilibrio previsto por la lista',
 'Recrutement assisté pour':'Reclutamiento asistido para',
 'Règle d’escarmouche de la Seconde Guerre mondiale créée par Studio Tomahawk':'Reglamento de escaramuzas de la Segunda Guerra Mundial creado por Studio Tomahawk',
 'V for Victory — dev.20j-es · cinq photos · développement — Scénarios des deux ouvrages':'V for Victory — dev.20j-es · traducción al español en desarrollo',
