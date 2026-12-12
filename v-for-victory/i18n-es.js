@@ -339,7 +339,42 @@ Object.assign(exact,{
   "Scénario personnel · gratuit et indépendant.":"Escenario personal · gratuito e independiente.",
   "Les listes bêta et leurs adaptations conservent leur statut non officiel.":"Las listas beta y sus adaptaciones mantienen su carácter no oficial."
 });
-Object.assign(exact,{"complémentaire":"complementaria","divisionnaires":"divisionales"});Object.assign(exact,{"Force libre · liste complémentaire bêta, sans supports divisionnaires.":"Fuerza libre · lista complementaria beta, sin apoyos divisionales.","Fuerza libre · lista complémentaire bêta, sin apoyos divisionales.":"Fuerza libre · lista complementaria beta, sin apoyos divisionales."});Object.assign(exact,{"Version 2 · réponses de l’auteur":"Versión 2 · respuestas del autor","Ex. Automne 1942":"Ej.: otoño de 1942","Ex. Afrique du Nord":"Ej.: África del Norte","Ex. Six tours":"Ej.: seis turnos","Outil de suivi indépendant · règles de campagne dans le supplément p.64–67.":"Herramienta de seguimiento independiente · reglas de campaña en el suplemento, pp.64–67."});Object.assign(exact,{"Aucun fichier n’a été sélectionné":"No se ha seleccionado ningún archivo","Aucun fichier n'a été sélectionné":"No se ha seleccionado ningún archivo","Ex. La route de la victoire":"Ej.: El camino a la victoria"});const entries=Object.entries(exact).sort((a,b)=>b[0].length-a[0].length);
+Object.assign(exact,{"complémentaire":"complementaria","divisionnaires":"divisionales"});Object.assign(exact,{"Force libre · liste complémentaire bêta, sans supports divisionnaires.":"Fuerza libre · lista complementaria beta, sin apoyos divisionales.","Fuerza libre · lista complémentaire bêta, sin apoyos divisionales.":"Fuerza libre · lista complementaria beta, sin apoyos divisionales."});Object.assign(exact,{"Version 2 · réponses de l’auteur":"Versión 2 · respuestas del autor","Ex. Automne 1942":"Ej.: otoño de 1942","Ex. Afrique du Nord":"Ej.: África del Norte","Ex. Six tours":"Ej.: seis turnos","Outil de suivi indépendant · règles de campagne dans le supplément p.64–67.":"Herramienta de seguimiento independiente · reglas de campaña en el suplemento, pp.64–67."});Object.assign(exact,{"Aucun fichier n’a été sélectionné":"No se ha seleccionado ningún archivo","Aucun fichier n'a été sélectionné":"No se ha seleccionado ningún archivo","Ex. La route de la victoire":"Ej.: El camino a la victoria"});Object.assign(exact,{
+"Scénario 1 · Première rencontre":"Escenario 1 · Primer encuentro",
+"Scénario 2 · Chaque objectif compte":"Escenario 2 · Cada objetivo cuenta",
+"Scénario 3 · Une question d’équilibre":"Escenario 3 · Una cuestión de equilibrio",
+"Scénario 4 · Les faubourgs":"Escenario 4 · Los arrabales",
+"Scénario 5 · La croisée de chemins":"Escenario 5 · El cruce de caminos",
+"Scénario 6 · Le chemin de l’enfer":"Escenario 6 · El camino del infierno",
+"Scénario 7 · Les lignes bougent":"Escenario 7 · Las líneas se mueven",
+"Scénario 8 · Échappatoire":"Escenario 8 · Escapatoria",
+"Scénario 9 · La tenaille":"Escenario 9 · La tenaza",
+"Scénario 10 · Il faut tenir":"Escenario 10 · Hay que resistir",
+"Scénario 11 · Mieux vaut un bon plan":"Escenario 11 · Mejor un buen plan",
+"Scénario 12 · Les cartes vont parler...":"Escenario 12 · Las cartas hablarán...",
+"Scénario 12 · Les cartes vont parler…":"Escenario 12 · Las cartas hablarán…",
+"Scénario 13 · Face au chaos":"Escenario 13 · Frente al caos",
+"Scénario C1 · Face à face":"Escenario C1 · Cara a cara",
+"Scénario C2 · Récupération":"Escenario C2 · Recuperación",
+"Scénario C3 · Points d’intérêt":"Escenario C3 · Puntos de interés",
+"Scenario 1 · Première rencontre":"Escenario 1 · Primer encuentro",
+"Scenario 2 · Chaque objectif compte":"Escenario 2 · Cada objetivo cuenta",
+"Scenario 3 · Une question d’équilibre":"Escenario 3 · Una cuestión de equilibrio",
+"Scenario 4 · Les faubourgs":"Escenario 4 · Los arrabales",
+"Scenario 5 · La croisée de chemins":"Escenario 5 · El cruce de caminos",
+"Scenario 6 · Le chemin de l’enfer":"Escenario 6 · El camino del infierno",
+"Scenario 7 · Les lignes bougent":"Escenario 7 · Las líneas se mueven",
+"Scenario 8 · Échappatoire":"Escenario 8 · Escapatoria",
+"Scenario 9 · La tenaille":"Escenario 9 · La tenaza",
+"Scenario 10 · Il faut tenir":"Escenario 10 · Hay que resistir",
+"Scenario 11 · Mieux vaut un bon plan":"Escenario 11 · Mejor un buen plan",
+"Scenario 12 · Les cartes vont parler...":"Escenario 12 · Las cartas hablarán...",
+"Scenario 13 · Face au chaos":"Escenario 13 · Frente al caos",
+"Scénario 3 · Una question d’équilibre":"Escenario 3 · Una cuestión de equilibrio",
+"Scénario 10 · Hay que tenir":"Escenario 10 · Hay que resistir",
+"Scénario C1 · Face a face":"Escenario C1 · Cara a cara"
+});
+const entries=Object.entries(exact).sort((a,b)=>b[0].length-a[0].length);
 const phrases=entries.filter(([fr])=>!(/^[\p{L}]+$/u.test(fr)));
 const words=entries.filter(([fr])=>/^[\p{L}]+$/u.test(fr));
 const states=new WeakMap(),attrStates=new WeakMap();
