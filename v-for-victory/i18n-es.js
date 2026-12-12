@@ -374,6 +374,20 @@ Object.assign(exact,{"complémentaire":"complementaria","divisionnaires":"divisi
 "Scénario 10 · Hay que tenir":"Escenario 10 · Hay que resistir",
 "Scénario C1 · Face a face":"Escenario C1 · Cara a cara"
 });
+Object.assign(exact,{
+"Livre principal":"Libro principal",
+"De la Pologne à la Sicile":"De Polonia a Sicilia",
+"Scénarios complémentaires · Cédric Elchacal":"Escenarios complementarios · Cédric Elchacal",
+"Année 1943 · choix entre les ouvrages":"Año 1943 · selección entre los libros",
+"Infantería d’asalto (P.95)":"Infantería de asalto (p.95)",
+"Infantería d’assaut (P.95)":"Infantería de asalto (p.95)",
+"Infantería d'assalto (P.95)":"Infantería de asalto (p.95)",
+"Infanterie d’assaut (P.95)":"Infantería de asalto (p.95)",
+"Infanterie d'assaut (P.95)":"Infantería de asalto (p.95)",
+"Infantería de asalto (P.95)":"Infantería de asalto (p.95)",
+"Recrutement corrigé · réponses de l’auteur":"Reclutamiento corregido · respuestas del autor",
+"V for Victory — v.20i · photographies des figurines — Scénarios des deux ouvrages":"V for Victory — v.20i · fotografías de miniaturas — Escenarios de los dos libros"
+});
 const entries=Object.entries(exact).sort((a,b)=>b[0].length-a[0].length);
 const phrases=entries.filter(([fr])=>!(/^[\p{L}]+$/u.test(fr)));
 const words=entries.filter(([fr])=>/^[\p{L}]+$/u.test(fr));
@@ -384,7 +398,7 @@ function localizeDocument(doc,isEs){if(!doc||!doc.body)return;doc.documentElemen
  for(const el of doc.querySelectorAll('body *')){if(el.children.length||el.closest('script,style,noscript'))continue;let st=states.get(el);if(!st){st={source:el.textContent,translated:null};states.set(el,st);}if(!isEs){if(st.translated!==null&&el.textContent===st.translated)el.textContent=st.source;else st.source=el.textContent;st.translated=null;continue;}if(st.translated!==null&&el.textContent!==st.translated)st.source=el.textContent;const out=translate(st.source);if(el.textContent!==out)el.textContent=out;st.translated=out;}
  const walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(!node.nodeValue.trim()||!node.parentElement||node.parentElement.children.length===0||node.parentElement.closest('script,style,noscript'))continue;let st=states.get(node);if(!st){st={source:node.nodeValue,translated:null};states.set(node,st);}if(!isEs){if(st.translated!==null&&node.nodeValue===st.translated)node.nodeValue=st.source;else st.source=node.nodeValue;st.translated=null;continue;}if(st.translated!==null&&node.nodeValue!==st.translated)st.source=node.nodeValue;const out=translate(st.source);if(node.nodeValue!==out)node.nodeValue=out;st.translated=out;}
  const title=doc.querySelector('title');if(title){let st=states.get(title);if(!st){st={source:title.textContent,translated:null};states.set(title,st);}if(!isEs){if(st.translated!==null&&title.textContent===st.translated)title.textContent=st.source;st.translated=null;}else{const out=translate(st.source);title.textContent=out;st.translated=out;}}
- for(const el of doc.querySelectorAll('[aria-label],[title],[placeholder]')){let st=attrStates.get(el);if(!st){st={};for(const key of ['aria-label','title','placeholder'])st[key]={source:el.getAttribute(key),translated:null};attrStates.set(el,st);}for(const key of ['aria-label','title','placeholder']){const a=st[key];if(a.source===null)continue;if(!isEs){if(a.translated!==null&&el.getAttribute(key)===a.translated)el.setAttribute(key,a.source);else a.source=el.getAttribute(key);a.translated=null;continue;}if(a.translated!==null&&el.getAttribute(key)!==a.translated)a.source=el.getAttribute(key);const out=translate(a.source);if(el.getAttribute(key)!==out)el.setAttribute(key,out);a.translated=out;}}
+ for(const el of doc.querySelectorAll('[aria-label],[title],[placeholder],[label]')){let st=attrStates.get(el);if(!st){st={};for(const key of ['aria-label','title','placeholder','label'])st[key]={source:el.getAttribute(key),translated:null};attrStates.set(el,st);}for(const key of ['aria-label','title','placeholder']){const a=st[key];if(a.source===null)continue;if(!isEs){if(a.translated!==null&&el.getAttribute(key)===a.translated)el.setAttribute(key,a.source);else a.source=el.getAttribute(key);a.translated=null;continue;}if(a.translated!==null&&el.getAttribute(key)!==a.translated)a.source=el.getAttribute(key);const out=translate(a.source);if(el.getAttribute(key)!==out)el.setAttribute(key,out);a.translated=out;}}
 }
 const observed=new WeakSet(),frameHooks=new WeakSet(),wrappedWindows=new WeakSet();
 function wrapDialogs(win){if(!win||wrappedWindows.has(win))return;wrappedWindows.add(win);const a=win.alert.bind(win),c=win.confirm.bind(win),p=win.prompt.bind(win);win.alert=(m)=>a(selector.value==='es'?translate(String(m)):m);win.confirm=(m)=>c(selector.value==='es'?translate(String(m)):m);win.prompt=(m,v)=>p(selector.value==='es'?translate(String(m)):m,v);}
