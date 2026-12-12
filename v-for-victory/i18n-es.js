@@ -132,6 +132,10 @@ const exact={
 "Récupération":"Recuperación",
 "Points d’intérêt":"Puntos de interés",
 "Puntos d’intérêt":"Puntos de interés",
+"Les lignes bougent":"Las líneas se mueven",
+"Los lignes bougent":"Las líneas se mueven",
+"Face a face":"Cara a cara",
+"Los faubourgs":"Los arrabales",
 };
 Object.assign(exact,{
   '6 · Supports':'6 · Apoyos divisionales',
