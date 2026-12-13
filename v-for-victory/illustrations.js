@@ -925,6 +925,10 @@
     "images/SOV_V_SU85-20261130.2.webp": ["Prusia Oriental", "SU-85"],
     "images/SOV_V_M4_SHERMAN-20261130.2.webp": ["Crimea, abril de 1944", "M4 Sherman de la 63.ª Brigada de Tanques de la Guardia"]
   });
+  delete captionsEs["images/USA_V_SHERMAN.webp"];
+  delete captionsEs["images/GER_V_HETZER-visuels04.webp"];
+  delete captionsEs["images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261117.2.webp"];
+  delete captionsEs["images/GER_V_STUH-20261129.1.webp"];
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
