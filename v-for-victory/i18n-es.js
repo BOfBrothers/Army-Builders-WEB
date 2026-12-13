@@ -3,6 +3,13 @@ const selector=document.getElementById('es-language');
 if(!selector)return;
 const exact={
 'Français':'Francés','Español':'Español','Idioma':'Idioma',
+'Galerie de illustrations':'Galería de ilustraciones','Galerie des illustrations':'Galería de ilustraciones',
+'Galerie de illustrations · 20261130.2':'Galería de ilustraciones · 20261130.2','Galerie des illustrations · 20261130.2':'Galería de ilustraciones · 20261130.2',
+'Infantería d’asalto':'Infantería de asalto','Infantería d\'asalto':'Infantería de asalto',
+'Infantería d’asalto (P.77)':'Infantería de asalto (p.77)','Infantería d\'asalto (P.77)':'Infantería de asalto (p.77)',
+'Fusiliers motorisés':'Fusileros motorizados','Soviéticos · Fusiliers motorisés':'Soviéticos · Fusileros motorizados',
+'Parachutistes':'Paracaidistas','Soviéticos · Parachutistes':'Soviéticos · Paracaidistas',
+'Infantería Guerre de Continuation':'Infantería de la Guerra de Continuación','Guerre de Continuation':'Guerra de Continuación',
 'Chargement des listes…':'Cargando las listas…',
 'Appliquer l’équilibrage prévu par la liste':'Aplicar el equilibrio previsto por la lista',
 'Recrutement assisté pour':'Reclutamiento asistido para',
