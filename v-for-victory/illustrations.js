@@ -590,6 +590,9 @@
   files["PS_POL_V_7TP_JW"] = "images/PS_POL_V_7TP_JW-20261213.2.webp";
   captions["images/PS_POL_V_7TP_JW-20261213.2.webp"] = ["Armée polonaise","7TP jw à tourelle unique"];
   captureSources.PRISE043 = {"url":"https://zbrojownia.cbw.wp.mil.pl/Content/5355/Przywracanie-pamieci-zbrojownia2.pdf#page=40","title":"Bibliothèque militaire centrale polonaise — TKS capturés en 1939"};
+  // Correction : le profil polonais Vicker Mark E Type B existe p.53.
+  files.PS_POL_V_VICKERS = "images/GALERIE_VICKERS_E_B-20261213.2.webp";
+  files.PS_CAPTURE_PRISE044_PS_POL_V_VICKERS = "images/GALERIE_VICKERS_E_B-20261213.2.webp";
   const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp","images/USA_V_M3_SCOUT-20261129.4.webp","images/USA_V_M3_75-20261129.4.webp","images/USA_V_STUART-20261129.4.webp","images/USA_V_SHERMAN76-20261129.4.webp","images/USA_V_SHERMAN-20261129.4.webp","images/PS_ITA_V_LANCIA-20261129.4.webp"]);
   containedFiles.add("images/PS_ITA_V_SL40-20261129.5.webp");
   containedFiles.add("images/PS_ITA_V_AB41-20261129.5.webp");

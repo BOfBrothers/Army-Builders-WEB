@@ -12180,6 +12180,15 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
       "cases": [
         "PRISE043"
       ]
+    },
+    {
+      "id": "GER_POLOGNE_1939_VICKERS",
+      "nation": "GER",
+      "year": 1939,
+      "label": "Pologne · Vickers de prise allemand · 1939",
+      "cases": [
+        "PRISE044"
+      ]
     }
   ],
   "cases": [
@@ -13532,13 +13541,65 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
           "title": "Michał Derela — TKS à canon de 20 mm capturés"
         }
       ]
+    },
+    {
+      "id": "PRISE044",
+      "name": "Vickers Mark E Type B de prise",
+      "context": {
+        "date": "1939",
+        "theatre": "Pologne"
+      },
+      "reserve": "Prise de Vickers polonais documentée pendant la campagne de 1939. Profil polonais du supplément repris sans changement. Les sources attestent capture et inspection, pas un engagement allemand précis ; aucun combat, réarmement ou unité allemande ne sont attribués au visuel fourni.",
+      "profiles": [
+        {
+          "book": "supplement",
+          "vehicle": {
+            "id": "PS_POL_V_VICKERS",
+            "nation": "Pologne",
+            "nom_source": "Vicker Mark E Type B",
+            "page_imprimee": 53,
+            "source": "p 53.jpg",
+            "cout_base_etoiles": 2,
+            "blindage": 1,
+            "roulement": "Chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "A/C Léger",
+                "montage": "T",
+                "optionnelle": false
+              },
+              {
+                "code_generique": "MMG",
+                "montage": "T",
+                "optionnelle": false,
+                "coaxiale": true
+              }
+            ],
+            "armes_secondaires": [],
+            "regles_speciales": [],
+            "transport_capacite": null,
+            "periodes": []
+          },
+          "category": "Blindés de combat"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://derela.pl/vickersg.htm",
+          "title": "Michał Derela — Vickers polonais capturés en septembre 1939"
+        },
+        {
+          "url": "https://tanks-encyclopedia.com/ww2/poland/vickers-mark-e-type-b-in-polish-service/",
+          "title": "Tank Encyclopedia — capture des Vickers polonais"
+        }
+      ]
     }
   ]
 }
 </script><script>/* Optional captured vehicles. Native recruitment and profiles remain authoritative. */
 (()=>{'use strict';
  const cfg=JSON.parse($$('captures-source').textContent),records=new Map(cfg.cases.map(c=>[c.id,c])),clones=new Map();
- for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE043')v.nom_source=c.name;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
+ for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE044')v.nom_source=c.name;if(c.id==='PRISE043')v.nom_source=c.name;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
  S.captures={enabled:false,context:''};const isCaptured=id=>clones.has(id),captured=()=>S.vehicles.some(x=>isCaptured(x.id)),enabled=()=>S.captures?.enabled===true;
  const book=id=>clones.get(id)?.capture.book;
  function lastYear(id=S.formation){if(window.VFV1943?.enabled())return 1943;if(!id.startsWith('PS_'))return 1945;if(id.startsWith('PS_FR_')||id.startsWith('PS_BEL_'))return 1940;if(id.startsWith('PS_POL_'))return 1939;if(id==='PS_SOV_AEROPORTEE_1941_1942')return 1942;return 1943;}
@@ -14413,5 +14474,5 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
 })();
 
 </script><script src="recruitment-costs.js?v=20261107"></script>
-<script src="illustrations.js?v=20261213.2"></script>
+<script src="illustrations.js?v=20261213.3"></script>
 </body></html>

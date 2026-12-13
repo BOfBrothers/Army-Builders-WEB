@@ -2,6 +2,9 @@
 const selector=document.getElementById('es-language');
 if(!selector)return;
 const exact={
+'Vickers Mark E Type B de prise':'Vickers Mark E Tipo B capturado',
+'Pologne · Vickers de prise allemand · 1939':'Polonia · Vickers capturado en servicio alemán · 1939',
+'Galerie des illustrations · 20261213.3':'Galería de ilustraciones · 20261213.3',
 'TKS de prise':'TKS capturado',
 'Pologne · TKS de prise allemand · 1939':'Polonia · TKS capturado en servicio alemán · 1939',
 'Bibliothèque militaire centrale polonaise — TKS capturés en 1939':'Biblioteca Militar Central polaca — TKS capturados en 1939',
