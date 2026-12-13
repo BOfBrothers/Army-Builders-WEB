@@ -595,7 +595,7 @@ code { padding: .1rem .25rem; background: rgba(0, 0, 0, .06); border-radius: 4px
 .header-actions #importJsonFile{display:none!important}
 @media (max-width:1350px){.header-actions #exportJsonBtn,.header-actions #importJsonBtn{flex:0 0 auto}}
 </style>
-<style id="saga-header-navigation">.app-header .header-actions{flex-wrap:wrap}.app-header .builders-home-nav.builders-home-header{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;flex-wrap:wrap;max-width:100%;padding:0;margin:0;border:0;background:transparent}.app-header .builders-home-header #buildersHomeLink,.app-header #saga-feedback-link{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;position:static;min-height:34px;max-width:290px;padding:7px 10px;border:1px solid #aa7766;border-radius:5px;background:transparent;color:var(--ink,#211c18);font:700 12px/1.35 system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:none}.app-header .builders-home-header #buildersHomeLink:hover,.app-header #saga-feedback-link:hover{background:#62304f0b}.app-header #saga-feedback-link:focus-visible{outline:3px solid #8ab4d0;outline-offset:3px}@media(max-width:700px){.app-header .builders-home-nav.builders-home-header{justify-content:flex-start;flex-basis:100%}.app-header #saga-feedback-link{flex:1;min-width:160px;max-width:none}}@media print{.app-header .builders-home-nav{display:none!important}}</style><style id="saga-header-single-line">@media(min-width:1450px){.app-header{grid-template-columns:minmax(230px,.75fr) minmax(300px,1fr) auto}.app-header .header-actions{flex-wrap:nowrap}.app-header .builders-home-nav.builders-home-header{flex-wrap:nowrap}.app-header #saga-feedback-link{white-space:nowrap;max-width:none}}</style></head>
+<style id="saga-header-navigation">.app-header .header-actions{flex-wrap:wrap}.app-header .builders-home-nav.builders-home-header{display:flex;align-items:center;justify-content:flex-end;gap:.4rem;flex-wrap:wrap;max-width:100%;padding:0;margin:0;border:0;background:transparent}.app-header .builders-home-header #buildersHomeLink,.app-header #saga-feedback-link{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;position:static;min-height:34px;max-width:290px;padding:7px 10px;border:1px solid #aa7766;border-radius:5px;background:transparent;color:var(--ink,#211c18);font:700 12px/1.35 system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:none}.app-header .builders-home-header #buildersHomeLink:hover,.app-header #saga-feedback-link:hover{background:#62304f0b}.app-header #saga-feedback-link:focus-visible{outline:3px solid #8ab4d0;outline-offset:3px}@media(max-width:700px){.app-header .builders-home-nav.builders-home-header{justify-content:flex-start;flex-basis:100%}.app-header #saga-feedback-link{flex:1;min-width:160px;max-width:none}}@media print{.app-header .builders-home-nav{display:none!important}}</style><style id="saga-header-single-line">@media(min-width:1450px){.app-header{grid-template-columns:minmax(230px,.75fr) minmax(300px,1fr) auto}.app-header .header-actions{flex-wrap:nowrap}.app-header .builders-home-nav.builders-home-header{flex-wrap:nowrap}.app-header #saga-feedback-link{white-space:nowrap;max-width:none}}</style><link rel="stylesheet" href="../welcome-illustrations.css?v=20261213.5"><script src="../welcome-illustrations.js?v=20261213.5"></script></head>
 <body>
   <header class="app-header no-print">
     <div class="header-brand">
@@ -779,7 +779,7 @@ code { padding: .1rem .25rem; background: rgba(0, 0, 0, .06); border-radius: 4px
         <button type="button" data-view="faith" class="is-hidden">Actes de foi</button>
       </div>
 
-      <div id="recruitmentView">
+      <div id="recruitmentView"><div id="saga-welcome"></div>
         <div id="epicInspiration" class="notes epic-inspiration is-hidden"></div>
         <div id="factionNotes" class="notes recruitment-notes"></div>
         <div class="tabs" id="categoryTabs"></div>
@@ -8431,6 +8431,11 @@ function renderDeploymentDeclaration() {
 }
 
 function renderRoster() {
+  const welcome=$("saga-welcome");
+  const showWelcome=activeBand().units.length===0;
+  welcome.hidden=!showWelcome;
+  const artId=showWelcome?state.ageId:"";
+  if(welcome.dataset.age!==artId){welcome.dataset.age=artId;welcome.innerHTML=showWelcome?window.BuilderWelcome.render("saga",state.ageId):"";}
   const bands = allBands();
   const allAlerts = [...validateEpicArmy(), ...bands.flatMap(validateBand)];
   $("printTitle").textContent = state.armyName || (state.mode === "epic" ? "Armée épique" : bandFactionLabel(activeBand()));
@@ -8734,6 +8739,7 @@ function clearArmy() {
 
 function changeAge(ageId) {
   state.ageId = AGE_DATASETS[ageId] ? ageId : "HAN";
+  try{const entry=new URL(location.href);entry.searchParams.set("age",state.ageId);history.replaceState(null,"",entry);if(parent!==window)parent.postMessage({type:"army-builders:saga-navigation",age:state.ageId},location.origin==="null"?"*":location.origin);}catch(_){}
   if (state.mode === "epic") state.epicGroupId = defaultEpicGroupForAge(state.ageId);
   setCurrentContext();
   state.armyName = "";
@@ -8758,6 +8764,8 @@ function changeEpicGroup(groupId) {
 }
 
 function init() {
+  const requestedAge=new URLSearchParams(location.search).get("age");
+  if(Object.hasOwn(AGE_DATASETS,requestedAge)) changeAge(requestedAge);
   $("ageSelect").addEventListener("change", event => changeAge(event.target.value));
   $("epicGroupSelect").addEventListener("change", event => changeEpicGroup(event.target.value));
   $("armyName").addEventListener("input", event => { state.armyName = event.target.value; renderRoster(); });
@@ -8849,6 +8857,7 @@ document.addEventListener("DOMContentLoaded", init);
   const LSKEY='saga-builder-ui-language';
   let lang='fr';
   try { const stored=localStorage.getItem(LSKEY); if(LANGS[stored]) lang=stored; }catch(_){ }
+  const requestedLanguage=new URLSearchParams(location.search).get("lang"); if(Object.hasOwn(LANGS,requestedLanguage)) lang=requestedLanguage;
   const exact=Object.fromEntries(Object.entries(TRANSLATIONS).map(([l,obj])=>[l,new Map(Object.entries(obj))]));
   const terms={};
   for (const l of ['en','de','es']) {

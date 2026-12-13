@@ -1,122 +1,6 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Army Builders gratuits pour jeux de figurines historiques : SAGA, Lion Rampant, V for Victory et The Men Who Would Be Kings.">
-  <meta name="color-scheme" content="light">
-  <title>Army Builders — Jeux de figurines historiques</title>
-  <style>
-    :root{--bg:#f3f0e8;--panel:#fffdfa;--ink:#27332f;--muted:#586760;--accent:#3d6251;--border:#d8ded6;--highlight:#e6ede7}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-    .top{position:relative;z-index:2;background:linear-gradient(145deg,#243c33,#395d4b);color:#fff;padding:12px 24px 48px;text-align:center}
-    .inner{max-width:1050px;margin:auto}
-    .header-controls{position:relative;z-index:4;display:flex;justify-content:flex-end;margin-bottom:8px;pointer-events:auto}
-    .language-switcher{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;background:#ffffff1d;border:1px solid #ffffff50;border-radius:14px;padding:5px;pointer-events:auto}
-    .flag{position:relative;z-index:6;touch-action:manipulation;pointer-events:auto;appearance:none;background:transparent;border:2px solid transparent;border-radius:9px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:45px;padding:5px 6px;font-weight:700;font-size:.7rem;line-height:1.15;font-family:inherit}
-    .flag .emoji{font-size:1.48rem;line-height:1.2}
-    .flag:hover{background:#ffffff24}
-    .flag:focus-visible{outline:3px solid #ffe0a6;outline-offset:2px}
-    .flag[aria-pressed="true"]{background:#ffffff2b;border-color:#fff}
-    .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;font-weight:700;opacity:.85}
-    h1{font-size:clamp(2.35rem,6vw,4.25rem);line-height:1.08;margin:8px 0 8px;letter-spacing:-.04em}
-    .top p{max-width:700px;margin:0 auto;color:#e9f0e9;font-size:1.02rem}
-    main{z-index:1;max-width:1420px;margin:-28px auto 0;padding:0 24px 24px;position:relative}
-    .notice{background:var(--highlight);border:1px solid #c3d1c6;border-radius:12px;padding:10px 14px;margin-bottom:14px;color:#334c3d}
-    .notice strong{font-weight:700}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    article{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 5px 20px #1b35200b;display:flex;flex-direction:column;min-height:270px}
-    .illustration{font-size:2rem;line-height:1;margin-bottom:14px}
-    h2{font-size:1.42rem;letter-spacing:-.02em;margin:0 0 7px}
-    article p{color:var(--muted);margin:0 0 12px;flex:1}
-    .tag{display:inline-flex;align-self:flex-start;background:#eef1eb;color:#3e5e4b;border-radius:6px;font-size:.78rem;font-weight:700;padding:5px 9px;margin-bottom:8px}
-    .pending{display:inline-block;width:100%;text-align:center;background:#e6e9e4;color:#52665b;border-radius:9px;padding:9px 10px;font-weight:700;font-size:.91rem;cursor:default}
-    .launch{display:inline-block;width:100%;text-align:center;background:var(--accent);color:#fff;text-decoration:none;border-radius:9px;padding:11px 12px;font-weight:700;font-size:.93rem}
-    .vfv-tools{display:grid;gap:6px}.launch:hover{filter:brightness(1.12)}.launch:focus-visible{outline:3px solid #ffe0a6;outline-offset:3px}
-    .publisher-credit{display:flex;flex-direction:column;gap:5px;margin:0 0 10px;color:var(--muted);font-size:.8rem;line-height:1.45}
-    .publisher-credit a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:650}
-    .publisher-credit a:hover{text-decoration-thickness:2px}
-    .publisher-credit a:focus-visible{outline:3px solid #ffe0a6;outline-offset:2px}
-    .language{color:var(--muted);font-size:.81rem;margin:8px 0 0;line-height:1.45}
-    .community{background:#fffdfa;border:1px solid var(--border);border-radius:18px;padding:clamp(14px,1.5vw,22px);margin:0 0 16px;text-align:left;box-shadow:0 5px 20px #1b35200b}.community h2{font-size:clamp(1.2rem,2vw,1.5rem);margin:0 0 4px}.community p{color:var(--muted);max-width:950px;margin:5px 0;font-size:.94rem}.community blockquote{margin:8px 0 2px;max-width:1050px;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.3;font-weight:650;color:var(--ink)}.community cite{display:block;color:var(--muted);font-size:.82rem;font-style:normal}.community cite a{color:var(--accent);text-decoration:underline}.feedback-cta{display:inline-flex;width:100%;justify-content:center;align-items:center;margin-top:8px;padding:9px 12px;font-size:.92rem;text-align:center;border:2px solid #b42318;border-radius:9px;background:#b42318;color:#fff;text-decoration:none;font-weight:800;line-height:1.35}.feedback-cta:hover{background:#8f1d14;border-color:#8f1d14}.feedback-cta:focus-visible{outline:3px solid #f7bd78;outline-offset:3px}
-    section.info{padding:20px 10px 0;max-width:800px;margin:auto;text-align:center}
-    section.info h2{font-size:1.2rem;margin-bottom:8px}
-    section.info p{color:var(--muted);margin:0}
-    footer{max-width:1100px;margin:auto;padding:14px 24px;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;text-align:center}
-    @media(min-width:1201px){main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"notice notice" "builders community" "info community";gap:16px;align-items:start}.notice{grid-area:notice;margin:0}.grid{grid-area:builders}.community{grid-area:community;margin:0}section.info{grid-area:info;padding:12px 10px 0}}@media(max-width:1200px){main{display:flex;flex-direction:column;gap:14px}main>.notice{order:0;margin:0}main>.grid{order:1}main>.community{order:2;width:100%;margin:0}main>section.info{order:3}}@media(max-width:840px){.grid{grid-template-columns:1fr;max-width:570px;margin:auto}article{min-height:0}.top{padding:12px 22px 44px}.header-controls{margin-bottom:10px}}
-  </style>
-
-<link rel="icon" href="favicon.ico?v=20261024" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261024">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261024">
-</head>
-<body>
-  <header class="top">
-    <div class="inner">
-      <div class="header-controls">
-        <nav class="language-switcher" aria-label="Choix de la langue" id="language-switcher">
-          <button class="flag" type="button" data-locale="fr" aria-label="Français" aria-pressed="true" title="Français"><span class="emoji" aria-hidden="true">🇫🇷</span><span>FR</span></button>
-          <button class="flag" type="button" data-locale="en" aria-label="English" aria-pressed="false" title="English"><span class="emoji" aria-hidden="true">🇬🇧</span><span>EN</span></button>
-          <button class="flag" type="button" data-locale="es" aria-label="Español" aria-pressed="false" title="Español"><span class="emoji" aria-hidden="true">🇪🇸</span><span>ES</span></button>
-          <button class="flag" type="button" data-locale="de" aria-label="Deutsch" aria-pressed="false" title="Deutsch"><span class="emoji" aria-hidden="true">🇩🇪</span><span>DE</span></button>
-        </nav>
-      </div>
-      <div class="eyebrow" data-i18n="eyebrow">Outils pour jeux de figurines</div>
-      <h1>Army Builders</h1>
-      <p data-i18n="intro">Des outils gratuits pour composer vos armées et bandes dans les jeux de figurines historiques.</p>
-    </div>
-  </header>
-  <main>
-    <div class="notice" role="status"><strong data-i18n="noticeTitle">Site en préparation.</strong> <span data-i18n="noticeBody">SAGA, Lion Rampant et les builders V for Victory sont disponibles.</span></div>
-    <section class="community" aria-labelledby="community-title"><h2 id="community-title" data-i18n="communityTitle">Vos retours font progresser les builders</h2><p data-i18n="communityIntro">Les builders sont conçus en français. Certaines interfaces sont aussi disponibles dans d’autres langues, à la demande de joueurs ; les langues proposées sont indiquées sous chaque builder.</p><blockquote data-i18n="communityQuote">« Seuls, nous pouvons faire si peu ; ensemble, nous pouvons faire tant. »</blockquote><cite><span data-i18n="quoteAttribution">Helen Keller —</span> <a href="https://www.afb.org/about-afb/history/helen-keller/helen-keller-quotes/helen-keller-quotes-progress" target="_blank" rel="noopener noreferrer" data-i18n="quoteSource">source : American Foundation for the Blind</a></cite><a id="home-feedback" class="feedback-cta" href="retour.html?builder=all&lang=fr" data-i18n="feedbackCta">Signaler un problème ou proposer une amélioration</a></section>
-    <div class="grid">
-      <article>
-        <div class="illustration" aria-hidden="true">⚔️</div>
-        <h2>SAGA</h2>
-        <span class="tag" data-i18n="multilingual">Multilingue</span>
-        <p data-i18n="sagaDescription">Composition de bandes pour SAGA. Sauvegarde et importation des listes au format JSON.</p>
-        <div class="publisher-credit"><span data-i18n="sagaCredit">Outil indépendant de composition de bandes pour SAGA, un jeu édité par Studio Tomahawk.</span><a href="https://www.studio-tomahawk.com/saga/" target="_blank" rel="noopener noreferrer" data-i18n="sagaOfficial">Découvrir SAGA chez Studio Tomahawk ↗</a></div>
-        <a class="launch" href="Saga/" data-i18n="openSaga" data-i18n-aria="sagaOpenLabel" aria-label="Ouvrir le constructeur SAGA">Ouvrir SAGA</a>
-        <div class="language"><span data-i18n="sagaLanguages">Interfaces disponibles : français, anglais, espagnol et allemand.</span><br><span data-i18n="translationCheck">Traductions en cours de vérification.</span></div>
-      </article>
-      <article>
-        <div class="illustration" aria-hidden="true">🛡️</div>
-        <h2>Lion Rampant</h2>
-        <span class="tag">Army Builder</span>
-        <p data-i18n="lionDescription">Un espace dédié à la préparation des forces pour Lion Rampant.</p>
-        <a class="launch" href="lion-rampant/" data-i18n="openLion" data-i18n-aria="lionOpenLabel" aria-label="Ouvrir le constructeur Lion Rampant">Ouvrir Lion Rampant</a>
-        <div class="language" data-i18n="lionLanguages">Interface disponible : français et anglais.</div>
-      </article>
-      <article>
-        <div class="illustration" aria-hidden="true">🎖️</div>
-        <h2>V for Victory</h2>
-        <span class="tag" data-i18n="inDevelopment">En développement</span>
-        <p data-i18n="vfvDescription">Construction des formations de la Seconde Guerre mondiale, avec leurs options et supports.</p>
-        <div class="publisher-credit"><span data-i18n="vfvCredit">Outil indépendant de composition de forces pour V for Victory, un jeu édité par Studio Tomahawk.</span><a href="https://www.studio-tomahawk.com/v-for-victory/" target="_blank" rel="noopener noreferrer" data-i18n="vfvOfficial">Découvrir V for Victory chez Studio Tomahawk ↗</a></div>
-        <div class="vfv-tools"><a class="launch" href="v-for-victory/" data-i18n="openVfv" data-i18n-aria="vfvOpenLabel" aria-label="Ouvrir le constructeur V for Victory">Ouvrir V for Victory</a><a class="launch" href="v-for-victory/xl/" data-i18n="openVfvXl" data-i18n-aria="vfvXlLabel" aria-label="Ouvrir le builder du scénario XL">Builder scénario XL</a><a class="launch" href="v-for-victory/campagne/" data-i18n="vfvCampaignSoon" data-i18n-aria="vfvCampaignLabel" aria-label="Ouvrir le builder campagne">Builder campagne</a><a class="launch" href="v-for-victory/beta/" data-i18n="openVfvBeta" data-i18n-aria="openVfvBeta" aria-label="Ouvrir les listes bêta à tester">Listes bêta à tester</a><a class="launch" href="v-for-victory/scenarios/" data-i18n="openVfvScenarios">Créateur de scénarios</a></div>
-        <div class="language" data-i18n="vfvLanguages">Interfaces disponibles en français et en espagnol : classique, XL, campagnes, listes bêta et scénarios.</div>
-      </article>
-      <article>
-        <div class="illustration" aria-hidden="true">🏇</div>
-        <h2>The Men Who Would Be Kings</h2>
-        <span class="tag" data-i18n="menWhoTag">Français / anglais</span>
-        <p data-i18n="menWhoDescription">Préparez vos forces, choisissez les profils et options de chaque unité, puis consultez les figurines à réunir.</p>
-        <div class="publisher-credit"><span data-i18n="menWhoCredit">Outil indépendant de composition de forces pour The Men Who Would Be Kings, jeu publié par Osprey Games.</span></div>
-        <a class="launch menwho-launch" href="the-men-who-would-be-kings/?lang=fr" data-i18n="openMenWho" data-i18n-aria="menWhoOpenLabel" aria-label="Ouvrir le builder The Men Who Would Be Kings">Ouvrir le builder</a>
-        <div class="language" data-i18n="menWhoLanguages">Interfaces disponibles en français et en anglais.</div>
-      </article>
-    </div>
-    <section class="info">
-      <h2 data-i18n="freeTitle">Libres d'accès pour les joueurs</h2>
-      <p data-i18n="freeDescription">Ces outils sont proposés gratuitement à la communauté. Les fichiers de développement et les documents de référence ne font pas partie du site public.</p>
-    </section>
-  </main>
-  <footer data-i18n="footer">Projet indépendant, non affilié aux éditeurs des jeux mentionnés.</footer>
-  <script>
-    'use strict';
-    // Les traductions de cette page sont indépendantes de celles des Army Builders.
-    const translations = {
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Des outils gratuits pour composer vos armées et bandes."><title>Army Builders — Jeux de figurines</title><style>
+:root{--bg:#f4f2ec;--panel:#fffdfa;--ink:#24332b;--muted:#606d65;--green:#244b39;--line:#d8ddd5}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}.top{background:linear-gradient(120deg,#193c2d,#345c48);color:white;text-align:center;padding:22px 28px 30px}.head{max-width:1450px;margin:auto;position:relative}.languages{display:flex;position:absolute;right:0;top:0;gap:3px;padding:4px;background:#ffffff14;border:1px solid #ffffff3b;border-radius:10px}.languages button{font:700 11px system-ui;color:white;background:transparent;padding:7px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}.languages button[aria-pressed=true]{border-color:white;background:#ffffff24}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding-top:18px}h1{font-size:44px;line-height:1.15;margin:7px 0 8px;letter-spacing:-.03em}.top p{margin:0;color:#e3eae4;font-size:13px}main{max-width:1500px;margin:22px auto;padding:0 26px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}.builders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card,.community{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 3px 14px #253b2510}.card{display:flex;flex-direction:column;min-width:0}h2{font-size:20px;line-height:1.25;margin:0 0 3px;letter-spacing:-.02em}.publisher{font-size:11px;color:var(--muted);margin:0 0 8px}.description{font-size:12px;margin:0 0 13px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;margin-bottom:15px}.lion .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{display:block;color:var(--ink);text-decoration:none;min-width:0}.picture{display:block;aspect-ratio:1.65;overflow:hidden;border-radius:7px;background:#deded2}.picture img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.tile:hover img{transform:scale(1.045)}.tile-title{display:block;text-align:center;font-size:11px;line-height:1.25;margin-top:6px;font-weight:600}.viking{background-image:url('assets/welcome/maquette-reference.jpg');background-size:988.24% 1145.45%;background-position:6.79% 47.54%}.launch{display:block;background:var(--green);color:white;border-radius:6px;padding:8px 10px;text-align:center;text-decoration:none;font-size:12px;font-weight:600}.card>.launch{margin-top:auto}.launch:hover{background:#356449}a:focus-visible,button:focus-visible{outline:3px solid #be9047;outline-offset:3px}.bottom-content{display:grid;grid-template-columns:1fr 1.05fr;gap:13px;align-items:start;margin-top:2px}.feature{color:inherit;text-decoration:none;min-width:0}.feature img{width:100%;aspect-ratio:1.7;object-fit:cover;display:block;border-radius:7px}.feature span{display:block;text-align:center;font-size:11px;margin-top:5px;font-weight:600}.tools{display:grid;gap:7px}.community h2{font-size:21px;line-height:1.3;margin-bottom:12px}.community p{font-size:12px;color:var(--muted);margin:0 0 17px}.community blockquote{font-size:15px;font-weight:650;font-style:italic;line-height:1.45;margin:22px 0 8px;border-left:3px solid #b7c9b9;padding-left:13px}.community cite{font-size:11px;font-style:normal;color:var(--muted)}.feedback{display:block;border:1px solid #688171;border-radius:6px;padding:10px;margin-top:22px;color:var(--green);font-size:12px;font-weight:750;text-align:center;text-decoration:none}.feedback:hover{background:#edf1e9}footer{text-align:center;color:var(--muted);font-size:11px;padding:0 24px 24px}footer p{margin:4px 0}.official{color:inherit;text-decoration:none}.official:hover{text-decoration:underline}@media(min-width:1650px){main{margin-top:28px}.picture{aspect-ratio:1.6}}@media(max-width:1150px){main{grid-template-columns:1fr}.community{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}.community blockquote{margin:0;grid-column:2;grid-row:1/3}.community cite{grid-column:2}.community .feedback{margin:0;align-self:start}.community p{margin:0}.lion .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:750px){.top{padding:16px 18px 24px}.languages{position:static;justify-content:center;width:max-content;margin:0 auto 15px}.eyebrow{padding:0}h1{font-size:36px}.top p{font-size:12px}.builders{grid-template-columns:1fr}main{padding:0 14px;gap:15px;margin-top:15px}.card{padding:15px}.community{display:block}.community blockquote{margin:18px 0 8px}.community .feedback{margin-top:18px}.lion .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.picture{aspect-ratio:1.5}}@media(prefers-reduced-motion:reduce){.picture img{transition:none}}
+.community .feedback{background:#b42318;border:1px solid #b42318;color:#fff;padding:12px 10px;margin:18px 0 0;font-weight:800;box-shadow:0 2px 6px #831c1620}.community .feedback:hover{background:#941c14;border-color:#941c14}.community .quotation{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.community .quotation blockquote{margin:0 0 8px;font-size:14px;line-height:1.55}.community .quotation cite{display:block;font-size:11px;line-height:1.5}@media(max-width:1150px){.community{display:block}.community .quotation{display:inline-block;width:calc(50% - 14px);vertical-align:top;margin-right:20px}.community .quotation:last-child{margin-right:0}.community .feedback{max-width:380px}}@media(max-width:750px){.community .quotation{display:block;width:100%;margin-right:0}.community .feedback{max-width:none}}</style></head><body><header class="top"><div class="head"><nav class="languages" id="language-switcher" aria-label="Choix de la langue"><button data-locale="fr" aria-pressed="true">FR</button><button data-locale="en" aria-pressed="false">EN</button><button data-locale="es" aria-pressed="false">ES</button><button data-locale="de" aria-pressed="false">DE</button></nav><div class="eyebrow" data-i18n="eyebrow">Outils pour jeux de figurines</div><h1>Army Builders</h1><p data-i18n="intro">Des outils gratuits pour composer vos armées et bandes dans les jeux de figurines historiques.</p></div></header><main><div class="builders"><article class="card saga"><h2>⚔ SAGA</h2><p class="publisher"><a class="official" href="https://www.studio-tomahawk.com/saga/">Studio Tomahawk ↗</a></p><p class="description" data-i18n="sagaDescription">Composition de bandes pour SAGA. Sauvegarde et importation des listes au format JSON.</p><div class="tiles"><a class="tile" href="Saga/?age=ALX&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/saga-alexandre-fourni.webp" alt="Âge d’Alexandre" loading="eager"></span><span class="tile-title" data-title="1">Âge d’Alexandre</span></a><a class="tile" href="Saga/?age=HAN&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/saga-hannibal-fourni.webp" alt="Âge d’Hannibal" loading="eager"></span><span class="tile-title" data-title="2">Âge d’Hannibal</span></a><a class="tile" href="Saga/?age=INV&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/03-saga-invasions.webp" alt="Âge des Invasions" loading="eager"></span><span class="tile-title" data-title="3">Âge des Invasions</span></a><a class="tile" href="Saga/?age=VIK&lang=fr" data-destination><span class="picture viking" role="img" aria-label="Guerriers vikings — vignette de la maquette fournie"></span><span class="tile-title" data-title="4">Âge des Vikings</span></a><a class="tile" href="Saga/?age=CRU&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/05-saga-croisades-v2.webp" alt="Âge des Croisades" loading="eager"></span><span class="tile-title" data-title="5">Âge des Croisades</span></a><a class="tile" href="Saga/?age=CHV&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/06-saga-chevalerie.webp" alt="Âge de la Chevalerie" loading="eager"></span><span class="tile-title" data-title="6">Âge de la Chevalerie</span></a></div><a class="launch" data-destination href="Saga/" data-i18n="openSaga">Ouvrir SAGA</a></article><article class="card lion"><h2>Lion Rampant &amp; Variantes</h2><p class="publisher">Osprey Wargames</p><p class="description" data-i18n="lionOverview">Un espace dédié à la préparation des forces pour Lion Rampant et ses variantes.</p><div class="tiles"><a class="tile" href="lion-rampant/?ruleset=britannia&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/07-britannia.webp" alt="Britannia" loading="eager"></span><span class="tile-title" data-title="7">Britannia</span></a><a class="tile" href="lion-rampant/?ruleset=lion&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/08-lion-rampant.webp" alt="Lion Rampant" loading="eager"></span><span class="tile-title" data-title="8">Lion Rampant</span></a><a class="tile" href="lion-rampant/?ruleset=crusader&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/09-etats-croises.webp" alt="Les États Croisés" loading="eager"></span><span class="tile-title" data-title="9">Les États Croisés</span></a><a class="tile" href="lion-rampant/?ruleset=viking&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/10-viking-au-soleil.webp" alt="Un Viking au Soleil" loading="eager"></span><span class="tile-title" data-title="10">Un Viking au Soleil</span></a><a class="tile" href="lion-rampant/?ruleset=sengoku&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/11-sengoku.webp" alt="Sengoku Rampant" loading="eager"></span><span class="tile-title" data-title="11">Sengoku Rampant</span></a><a class="tile" href="lion-rampant/?ruleset=dragon&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/12-dragon-rampant.webp" alt="Dragon Rampant" loading="eager"></span><span class="tile-title" data-title="12">Dragon Rampant</span></a><a class="tile" href="lion-rampant/?ruleset=xenos&lang=fr" data-destination><span class="picture " ><img src="assets/welcome/13-xenos-rampant.webp" alt="Xenos Rampant" loading="eager"></span><span class="tile-title" data-title="13">Xenos Rampant</span></a></div><a class="launch" data-destination href="lion-rampant/" data-i18n="openLion">Ouvrir Lion Rampant</a></article><article class="card"><h2>V for Victory</h2><p class="publisher"><a class="official" href="https://www.studio-tomahawk.com/v-for-victory/">Studio Tomahawk ↗</a> · <span data-i18n="ww2">Seconde Guerre mondiale</span></p><p class="description" data-i18n="vfvDescription">Construction des formations de la Seconde Guerre mondiale, avec leurs options et supports.</p><div class="bottom-content"><a class="feature" data-destination href="v-for-victory/"><img src="assets/welcome/14-v-for-victory.webp" alt="Infanterie et Sherman dans un village européen"><span data-i18n="ww2">Seconde Guerre mondiale</span></a><div class="tools"><a class="launch" data-destination href="v-for-victory/" data-i18n="openVfv">Ouvrir V for Victory</a><a class="launch" data-destination href="v-for-victory/xl/" data-i18n="openVfvXl">Builder scénario XL</a><a class="launch" data-destination href="v-for-victory/campagne/" data-i18n="vfvCampaignSoon">Builder campagne</a><a class="launch" data-destination href="v-for-victory/beta/" data-i18n="openVfvBeta">Listes bêta à tester</a><a class="launch" data-destination href="v-for-victory/scenarios/" data-i18n="openVfvScenarios">Créateur de scénarios</a></div></div></article><article class="card"><h2>The Men Who Would Be Kings</h2><p class="publisher">Osprey Wargames · <span data-i18n="colonialPeriod">Guerres coloniales (XIXe s.)</span></p><p class="description" data-i18n="colonialDescription">Outils pour le jeu de combats d’escarmouches coloniales à l’époque victorienne.</p><div class="bottom-content"><a class="feature" href="the-men-who-would-be-kings/" data-destination><img src="assets/welcome/15-tmwwbk-v2.webp" alt="Carré britannique face à un assaut zoulou"><span data-i18n="colonialPeriod">Guerres coloniales (XIXe s.)</span></a><a class="launch" href="the-men-who-would-be-kings/" data-destination data-i18n="openColonial">Ouvrir The Men Who Would Be Kings</a></div></article></div><aside class="community"><h2 data-i18n="communityTitle">Vos retours font progresser les builders</h2><p data-i18n="communityBody">Les builders sont conçus en français. À la demande de joueurs, certaines interfaces ont été adaptées dans d’autres langues. Les langues proposées varient selon le builder et les demandes formulées par la communauté.</p><a class="feedback" id="home-feedback" data-destination href="retour.html?builder=all&lang=fr" data-i18n="feedbackCta">Signaler un problème ou proposer une amélioration</a><div class="quotation"><blockquote data-i18n="togetherQuote">« Seul on va plus vite, ensemble on va plus loin. »</blockquote><cite data-i18n="togetherCredit">— Proverbe africain</cite></div><div class="quotation"><blockquote data-i18n="strategyQuote">« La victoire appartient à celui qui sait tirer parti des conseils et s’adapter avant même la bataille. »</blockquote><cite data-i18n="strategyCredit">— Inspiré de Sun Tzu, L’Art de la guerre</cite></div></aside></main><footer><p data-i18n="freeFooter">Libres d’accès pour les joueurs · Ces outils sont proposés gratuitement à la communauté.</p><p data-i18n="independentFooter">Projet indépendant, non affilié aux éditeurs des jeux mentionnés.</p></footer><dialog id="colonial-preview"><p>Le builder colonial est en cours de préparation dans un autre chantier. Son adresse définitive sera reliée lors de la publication.</p><form method="dialog"><button>Fermer</button></form></dialog><script>const translations = {
       fr: {
         openVfvXl:"Builder scénario XL",
         vfvXlLabel:"Ouvrir le builder du scénario XL pour une équipe de deux joueurs",
@@ -126,12 +10,12 @@
         vfvCampaignLabel:"Ouvrir le builder campagne",
 
         pageTitle:'Army Builders — Jeux de figurines historiques',
-        pageDescription:'Army Builders gratuits pour jeux de figurines historiques : SAGA, Lion Rampant, V for Victory et The Men Who Would Be Kings.',
+        pageDescription:'Army Builders gratuits pour jeux de figurines historiques : SAGA, Lion Rampant et V for Victory.',
         switcher:'Choix de la langue',
         eyebrow:'Outils pour jeux de figurines',
         intro:'Des outils gratuits pour composer vos armées et bandes dans les jeux de figurines historiques.',
         noticeTitle:'Site en préparation.',
-        noticeBody:'SAGA, Lion Rampant, V for Victory et The Men Who Would Be Kings sont disponibles.',
+        noticeBody:'SAGA, Lion Rampant et les builders V for Victory sont disponibles.',
         multilingual:'Multilingue',
         sagaDescription:'Composition de bandes pour SAGA. Sauvegarde et importation des listes au format JSON.',
         sagaCredit:'Outil indépendant de composition de bandes pour SAGA, un jeu édité par Studio Tomahawk.',
@@ -163,7 +47,6 @@
         sagaLanguages:"Interfaces disponibles : français, anglais, espagnol et allemand.",
         lionLanguages:"Interface disponible : français et anglais.",
         vfvLanguages:"Interfaces disponibles en français et en espagnol : classique, XL, campagnes, listes bêta et scénarios.",
-        menWhoTag:"Français / anglais",menWhoDescription:"Préparez vos forces, choisissez les profils et options de chaque unité, puis consultez les figurines à réunir.",menWhoCredit:"Outil indépendant de composition de forces pour The Men Who Would Be Kings, jeu publié par Osprey Games.",openMenWho:"Ouvrir le builder",menWhoOpenLabel:"Ouvrir le builder The Men Who Would Be Kings",menWhoLanguages:"Interfaces disponibles en français et en anglais.",
       },
       en: {
         openVfvXl:"XL scenario builder",
@@ -174,12 +57,12 @@
         vfvCampaignLabel:"Open the campaign builder",
 
         pageTitle:'Army Builders — Historical tabletop wargames',
-        pageDescription:'Free army builders for historical tabletop wargames: SAGA, Lion Rampant, V for Victory and The Men Who Would Be Kings.',
+        pageDescription:'Free army builders for historical tabletop wargames: SAGA, Lion Rampant and V for Victory.',
         switcher:'Choose language',
         eyebrow:'Tabletop wargaming tools',
         intro:'Free tools to build your armies and warbands for historical tabletop wargames.',
         noticeTitle:'Website under construction.',
-        noticeBody:'SAGA, Lion Rampant, V for Victory and The Men Who Would Be Kings are available.',
+        noticeBody:'SAGA, Lion Rampant and the V for Victory builders are available.',
         multilingual:'Multilingual',
         sagaDescription:'Build your SAGA warbands. Save and import army lists as JSON files.',
         sagaCredit:'Independent warband-building tool for SAGA, a game published by Studio Tomahawk.',
@@ -211,7 +94,6 @@
         sagaLanguages:"Interfaces available in French, English, Spanish and German.",
         lionLanguages:"Interface available in French and English.",
         vfvLanguages:"Interfaces available in French and Spanish: classic, XL, campaigns, beta lists and scenarios.",
-        menWhoTag:"French / English",menWhoDescription:"Build a Field Force, set each unit’s profile and options, and see which miniatures to prepare.",menWhoCredit:"Independent Field Force Builder for The Men Who Would Be Kings, published by Osprey Games.",openMenWho:"Open the builder",menWhoOpenLabel:"Open The Men Who Would Be Kings Field Force Builder",menWhoLanguages:"Interfaces available in French and English.",
       },
       es: {
         openVfvXl:"Constructor del escenario XL",
@@ -222,12 +104,12 @@
         vfvCampaignLabel:"Abrir el constructor de campaña",
 
         pageTitle:'Army Builders — Juegos de miniaturas históricos',
-        pageDescription:'Creadores de ejércitos gratuitos para juegos de miniaturas históricos: SAGA, Lion Rampant, V for Victory y The Men Who Would Be Kings.',
+        pageDescription:'Creadores de ejércitos gratuitos para juegos de miniaturas históricos: SAGA, Lion Rampant y V for Victory.',
         switcher:'Elegir idioma',
         eyebrow:'Herramientas para juegos de miniaturas',
         intro:'Herramientas gratuitas para crear tus ejércitos y bandas en juegos de miniaturas históricos.',
         noticeTitle:'Sitio web en preparación.',
-        noticeBody:'SAGA, Lion Rampant, V for Victory y The Men Who Would Be Kings están disponibles.',
+        noticeBody:'SAGA, Lion Rampant y los constructores de V for Victory están disponibles.',
         multilingual:'Multilingüe',
         sagaDescription:'Crea tus bandas de SAGA. Guarda e importa tus listas en formato JSON.',
         sagaCredit:'Herramienta independiente para crear bandas de SAGA, un juego publicado por Studio Tomahawk.',
@@ -259,7 +141,6 @@
         sagaLanguages:"Interfaces disponibles en francés, inglés, español y alemán.",
         lionLanguages:"Interfaz disponible en francés e inglés.",
         vfvLanguages:"Interfaces disponibles en francés y español: clásico, XL, campañas, listas beta y escenarios.",
-        menWhoTag:"Francés / inglés",menWhoDescription:"Prepara tus fuerzas, elige el perfil y las opciones de cada unidad y consulta las miniaturas necesarias.",menWhoCredit:"Herramienta independiente para crear fuerzas de The Men Who Would Be Kings, juego publicado por Osprey Games.",openMenWho:"Abrir el constructor",menWhoOpenLabel:"Abrir el constructor de fuerzas The Men Who Would Be Kings",menWhoLanguages:"Interfaces disponibles en francés e inglés.",
       },
       de: {
         openVfvXl:"XL-Szenario-Planer",
@@ -270,12 +151,12 @@
         vfvCampaignLabel:"Kampagnenplaner öffnen",
 
         pageTitle:'Army Builders — Historische Tabletop-Spiele',
-        pageDescription:'Kostenlose Armeeplaner für historische Tabletop-Spiele: SAGA, Lion Rampant, V for Victory und The Men Who Would Be Kings.',
+        pageDescription:'Kostenlose Armeeplaner für historische Tabletop-Spiele: SAGA, Lion Rampant und V for Victory.',
         switcher:'Sprache wählen',
         eyebrow:'Werkzeuge für Tabletop-Spiele',
         intro:'Kostenlose Werkzeuge zum Zusammenstellen deiner Armeen und Kriegerbanden für historische Tabletop-Spiele.',
         noticeTitle:'Website im Aufbau.',
-        noticeBody:'SAGA, Lion Rampant, V for Victory und The Men Who Would Be Kings sind verfügbar.',
+        noticeBody:'SAGA, Lion Rampant und die V-for-Victory-Planer sind verfügbar.',
         multilingual:'Mehrsprachig',
         sagaDescription:'Stelle deine SAGA-Kriegerbanden zusammen. Speichere und importiere Armeelisten im JSON-Format.',
         sagaCredit:'Unabhängiges Werkzeug zum Zusammenstellen von Kriegerbanden für SAGA, ein von Studio Tomahawk veröffentlichtes Spiel.',
@@ -307,64 +188,12 @@
         sagaLanguages:"Oberflächen auf Französisch, Englisch, Spanisch und Deutsch verfügbar.",
         lionLanguages:"Oberfläche auf Französisch und Englisch verfügbar.",
         vfvLanguages:"Oberflächen auf Französisch und Spanisch: klassisch, XL, Kampagnen, Beta-Listen und Szenarien.",
-        menWhoTag:"Französisch / Englisch",menWhoDescription:"Stelle deine Streitkräfte zusammen, wähle Profile und Optionen jeder Einheit und sieh nach, welche Miniaturen du brauchst.",menWhoCredit:"Unabhängiger Armeeplaner für The Men Who Would Be Kings, veröffentlicht von Osprey Games.",openMenWho:"Builder öffnen",menWhoOpenLabel:"Den Armeeplaner The Men Who Would Be Kings öffnen",menWhoLanguages:"Oberflächen auf Französisch und Englisch verfügbar.",
       }
     };
-    const storageKey='army-builders-site-lang';
-    const locales=Object.keys(translations);
-    function readSavedLanguage(){
-      try { return localStorage.getItem(storageKey); }
-      catch (_) { return null; } // Le mode fichier local peut bloquer le stockage.
-    }
-    function saveLanguage(lang){
-      try { localStorage.setItem(storageKey,lang); }
-      catch (_) { /* Le choix reste actif pour la session courante. */ }
-    }
-    function browserLanguage(){
-      const preferred=navigator.languages || [navigator.language || 'fr'];
-      for (const candidate of preferred) {
-        const short=String(candidate).toLowerCase().split('-')[0];
-        if (locales.includes(short)) return short;
-      }
-      return 'fr';
-    }
-    function setLanguage(lang,save=false){
-      if (!translations[lang]) lang='fr';
-      const tr=translations[lang];
-      document.documentElement.lang=lang;
-      document.title=tr.pageTitle;
-      document.querySelector('meta[name="description"]').content=tr.pageDescription;
-      document.getElementById('language-switcher').setAttribute('aria-label',tr.switcher);
-      document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr[el.dataset.i18n];});
-      document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',tr[el.dataset.i18nAria]);});
-      document.querySelectorAll('[data-locale]').forEach(el=>{el.setAttribute('aria-pressed',String(el.dataset.locale===lang));});
-      const feedback=document.getElementById('home-feedback');
-      if(feedback) feedback.href='retour.html?builder=all&lang='+lang;
-      document.querySelectorAll('.vfv-tools a.launch').forEach(anchor=>{
-        const target=new URL(anchor.getAttribute('href'),location.href);
-        target.searchParams.set('lang',lang);
-        anchor.href=target.href;
-      });
-      document.querySelectorAll('.menwho-launch').forEach(anchor=>{
-        const target=new URL(anchor.getAttribute('href'),location.href);
-        target.searchParams.set('lang',lang==='fr'?'fr':'en');
-        anchor.href=target.href;
-      });
-      if(save){
-        const current=new URL(location.href);
-        current.searchParams.set('lang',lang);
-        history.replaceState(null,'',current);
-      }
-      if (save) saveLanguage(lang);
-    }
-    document.querySelectorAll('[data-locale]').forEach(el=>{
-      el.addEventListener('click',()=>setLanguage(el.dataset.locale,true));
-    });
-    const requested=new URLSearchParams(location.search).get('lang');
-    const saved=readSavedLanguage();
-    setLanguage(locales.includes(requested) ? requested : (locales.includes(saved) ? saved : browserLanguage()));
-  </script>
-</body>
-</html>
-
-
+    
+const extra={fr:{lionOverview:'Un espace dédié à la préparation des forces pour Lion Rampant et ses variantes.',ww2:'Seconde Guerre mondiale',colonialPeriod:'Guerres coloniales (XIXe s.)',colonialDescription:'Outils pour le jeu de combats d’escarmouches coloniales à l’époque victorienne.',openColonial:'Ouvrir The Men Who Would Be Kings',freeFooter:'Libres d’accès pour les joueurs · Ces outils sont proposés gratuitement à la communauté.',independentFooter:'Projet indépendant, non affilié aux éditeurs des jeux mentionnés.'},en:{lionOverview:'Prepare forces for Lion Rampant and its variants.',ww2:'Second World War',colonialPeriod:'Colonial wars (19th century)',colonialDescription:'Tools for colonial skirmish games in the Victorian era.',openColonial:'Open The Men Who Would Be Kings',freeFooter:'Free for players · These tools are offered freely to the community.',independentFooter:'Independent project, not affiliated with the game publishers.'},es:{lionOverview:'Prepara fuerzas para Lion Rampant y sus variantes.',ww2:'Segunda Guerra Mundial',colonialPeriod:'Guerras coloniales (siglo XIX)',colonialDescription:'Herramientas para escaramuzas coloniales en la época victoriana.',openColonial:'Abrir The Men Who Would Be Kings',freeFooter:'Acceso gratuito para jugadores · Herramientas gratuitas para la comunidad.',independentFooter:'Proyecto independiente, sin afiliación con los editores de los juegos.'},de:{lionOverview:'Streitkräfte für Lion Rampant und seine Varianten zusammenstellen.',ww2:'Zweiter Weltkrieg',colonialPeriod:'Kolonialkriege (19. Jahrhundert)',colonialDescription:'Werkzeuge für koloniale Gefechte im viktorianischen Zeitalter.',openColonial:'The Men Who Would Be Kings öffnen',freeFooter:'Kostenlos für Spieler · Diese Werkzeuge stehen der Gemeinschaft kostenlos zur Verfügung.',independentFooter:'Unabhängiges Projekt, nicht mit den Spieleverlagen verbunden.'}};
+const ageTitles={fr:['Âge d’Alexandre','Âge d’Hannibal','Âge des Invasions','Âge des Vikings','Âge des Croisades','Âge de la Chevalerie'],en:['Age of Alexander','Age of Hannibal','Age of Invasions','Age of Vikings','Age of Crusades','Age of Chivalry'],es:['Edad de Alejandro','Edad de Aníbal','Edad de las Invasiones','Edad de los Vikingos','Edad de las Cruzadas','Edad de la Caballería'],de:['Zeitalter Alexanders','Zeitalter Hannibals','Zeitalter der Invasionen','Zeitalter der Wikinger','Zeitalter der Kreuzzüge','Zeitalter des Rittertums']};
+for(const [locale,values] of Object.entries({"fr":{"communityBody":"Les builders sont conçus en français. À la demande de joueurs, certaines interfaces ont été adaptées dans d’autres langues. Les langues proposées varient selon le builder et les demandes formulées par la communauté.","togetherQuote":"« Seul on va plus vite, ensemble on va plus loin. »","togetherCredit":"— Proverbe africain","strategyQuote":"« La victoire appartient à celui qui sait tirer parti des conseils et s’adapter avant même la bataille. »","strategyCredit":"— Inspiré de Sun Tzu, L’Art de la guerre"},"en":{"communityBody":"The builders are designed in French. At players’ request, some interfaces have been adapted into other languages. Available languages vary by builder and requests from the community.","togetherQuote":"“If you want to go fast, go alone; if you want to go far, go together.”","togetherCredit":"— African proverb","strategyQuote":"“Victory belongs to those who make good use of advice and adapt before the battle even begins.”","strategyCredit":"— Inspired by Sun Tzu, The Art of War"},"es":{"communityBody":"Los builders están concebidos en francés. A petición de los jugadores, algunas interfaces se han adaptado a otros idiomas. Los idiomas disponibles varían según el builder y las solicitudes de la comunidad.","togetherQuote":"« Si quieres ir rápido, ve solo; si quieres llegar lejos, ve acompañado. »","togetherCredit":"— Proverbio africano","strategyQuote":"« La victoria pertenece a quien sabe aprovechar los consejos y adaptarse antes incluso de la batalla. »","strategyCredit":"— Inspirado en Sun Tzu, El arte de la guerra"},"de":{"communityBody":"Die Builder werden auf Französisch entwickelt. Auf Wunsch von Spielern wurden einige Oberflächen in weitere Sprachen übertragen. Die verfügbaren Sprachen hängen vom Builder und den Wünschen der Gemeinschaft ab.","togetherQuote":"„Allein kommt man schneller voran, gemeinsam kommt man weiter.“","togetherCredit":"— Afrikanisches Sprichwort","strategyQuote":"„Der Sieg gehört dem, der Ratschläge zu nutzen weiß und sich schon vor der Schlacht anpasst.“","strategyCredit":"— Inspiriert von Sun Tzu, Die Kunst des Krieges"}})) Object.assign(extra[locale],values);
+function setLanguage(lang){if(!translations[lang])lang='fr';const dict={...translations[lang],...extra[lang]};document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(e=>{if(dict[e.dataset.i18n])e.textContent=dict[e.dataset.i18n]});document.querySelectorAll('[data-title]').forEach(e=>{const n=Number(e.dataset.title);if(n<=6)e.textContent=ageTitles[lang][n-1]});document.querySelectorAll('[data-locale]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.locale===lang)));document.querySelectorAll('[data-destination]').forEach(e=>{const u=new URL(e.href);u.searchParams.set('lang',lang);e.href=u.href});}
+document.querySelectorAll('[data-locale]').forEach(e=>e.addEventListener('click',()=>setLanguage(e.dataset.locale)));document.querySelectorAll('[data-colonial]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();document.getElementById('colonial-preview').showModal()}));setLanguage(new URLSearchParams(location.search).get('lang')||'fr');
+</script></body></html>

@@ -529,7 +529,7 @@
 .language-switch button[aria-pressed="true"]{background:#faf7ed;color:#1d211e;border-color:#faf7ed}
 #languagePreview{font-size:11px;color:#514b40;padding:7px 12px;background:#fff3d4;border-bottom:1px solid #d5c6a2}
 @media print{.language-switch,#languagePreview{display:none!important}}
-</style><style id="lion-header-navigation">.topbar{height:auto;min-height:88px;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}.topbar>div:first-child{margin-right:auto}.topbar .builders-home-nav.builders-home-header{padding:0;margin:0;border:0;background:transparent;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:100%}.topbar .builders-home-header #buildersHomeLink{border:1px solid #aeb8af;background:transparent;color:#fff4e9;font-weight:700;font-size:12px;min-height:34px;padding:7px 10px}.topbar .builders-home-header #buildersHomeLink:hover{background:#ffffff12}@media(max-width:700px){.topbar{padding:14px 16px;gap:12px}.topbar>div:first-child{flex-basis:100%}.topbar .builders-home-nav.builders-home-header{flex-basis:100%;justify-content:flex-start}.topbar .ruleset{flex:1;min-width:0}.topbar .ruleset select{max-width:100%;min-width:0}.topbar .builders-home-header #lion-feedback-link{flex:1;min-width:160px;max-width:none}}@media print{.topbar .builders-home-nav{display:none!important}}</style></head>
+</style><style id="lion-header-navigation">.topbar{height:auto;min-height:88px;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}.topbar>div:first-child{margin-right:auto}.topbar .builders-home-nav.builders-home-header{padding:0;margin:0;border:0;background:transparent;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;max-width:100%}.topbar .builders-home-header #buildersHomeLink{border:1px solid #aeb8af;background:transparent;color:#fff4e9;font-weight:700;font-size:12px;min-height:34px;padding:7px 10px}.topbar .builders-home-header #buildersHomeLink:hover{background:#ffffff12}@media(max-width:700px){.topbar{padding:14px 16px;gap:12px}.topbar>div:first-child{flex-basis:100%}.topbar .builders-home-nav.builders-home-header{flex-basis:100%;justify-content:flex-start}.topbar .ruleset{flex:1;min-width:0}.topbar .ruleset select{max-width:100%;min-width:0}.topbar .builders-home-header #lion-feedback-link{flex:1;min-width:160px;max-width:none}}@media print{.topbar .builders-home-nav{display:none!important}}</style><link rel="stylesheet" href="../welcome-illustrations.css?v=20261213.5"><script src="../welcome-illustrations.js?v=20261213.5"></script></head>
 <body>
   <header class="topbar">
     <div><span id="appEyebrow" class="eyebrow">Lion Rampant · Recrutement V1.1.0</span><h1>Quartier-maître</h1></div>
@@ -2096,6 +2096,7 @@ function switchRuleset(id){
   const budget=rules.data.ruleset?.defaultBudget||24;
   state.rulesetId=id; state.data=rules.data; state.units=[]; state.leaderSkills=[]; state.leaderTitle=defaultLeaderTitle(id); state.filter='Tous'; state.budget=budget; state.variants=defaultVariants(); state.crusader=defaultCrusaderState(); state.viking=defaultVikingState(); state.xenos=defaultXenosState(); state.britannia=defaultBritanniaState();
   $('#ruleset').value=id;
+  try{const entry=new URL(location.href);entry.searchParams.set('ruleset',id);history.replaceState(null,'',entry);}catch(_){}
   $('#budgetInput').value=budget; $('#leaderTitle').value=leaderTitle(); $('#warbandName').value=id==='lion'?'Nouvelle bande médiévale':id==='crusader'?'Nouvelle mesnie d’Outremer':id==='viking'?'Compagnons de Harald':id==='dragon'?'Nouvelle bande fantastique':id==='xenos'?'Nouveau Détachement':id==='britannia'?'Nouvelle bande de Britannia':'Bande de Tokugawa'; $('#historicalContext').value=''; $('#printContext').textContent='';
   applyNewBandLocale();syncSidePanels(); renderSavedWarbands(); renderFilters(); renderCatalogue(); render();
 }
@@ -3012,7 +3013,7 @@ function render(inlineEdit=false){
   $('#appEyebrow').textContent=`${uiText(activeRules().name)} · ${uiChoice('Recrutement','Recruitment')} V1.1.0`;
   $('#points').textContent=total;$('#summaryPoints').textContent=`${total} pts`;$('#budget').textContent=target;$('#meter').style.width=`${Math.min(100,total/target*100)}%`;$('#models').textContent=state.units.reduce((sum,row)=>sum+representedModels(row),0);$('#modelsLabel').textContent=uiLanguage==='en'?(state.variants.reducedModels?'Models on table':'Models'):state.rulesetId==='xenos'?'Modèles':state.variants.reducedModels?'Figurines sur table':'Figurines';
   $('#unitCount').textContent=uiLanguage==='en'?state.units.length+' unit'+(state.units.length===1?'':'s'):`${state.units.length} unité${state.units.length>1?'s':''}`;$('#leaderSummaryLabel').textContent=leaderTitle();$('#leaderStatus').textContent=uiLanguage==='en'?(leaders===1?'Assigned':leaders?'Multiple':'Unassigned'):leaders===1?'Affecté':leaders?'Plusieurs':'Non affecté';
-  const emptyState=uiLanguage==='en'?{...EMPTY_STATES[state.rulesetId],...UI_EN.empty[state.rulesetId]}:EMPTY_STATES[state.rulesetId];const emptyLanguage=state.rulesetId==='sengoku'?' lang="ja"':state.rulesetId==='viking'?' lang="non"':'';$('#empty').innerHTML=`<span class="empty-mark">${emptyState.mark}</span><h3${emptyLanguage}>${emptyState.title}</h3><p class="empty-translation">${emptyState.translation}</p><p class="empty-prompt">${emptyState.prompt}</p>`;$('#empty').hidden=state.units.length>0;if(!inlineEdit)$('#roster').innerHTML='';
+  const emptyState=uiLanguage==='en'?{...EMPTY_STATES[state.rulesetId],...UI_EN.empty[state.rulesetId]}:EMPTY_STATES[state.rulesetId];const emptyLanguage=state.rulesetId==='sengoku'?' lang="ja"':state.rulesetId==='viking'?' lang="non"':'';$('#empty').innerHTML=`<span class="empty-mark">${emptyState.mark}</span><h3${emptyLanguage}>${emptyState.title}</h3><p class="empty-translation">${emptyState.translation}</p>${state.units.length?'':window.BuilderWelcome.render('lion',state.rulesetId)}<p class="empty-prompt">${emptyState.prompt}</p>`;$('#empty').hidden=state.units.length>0;if(!inlineEdit)$('#roster').innerHTML='';
   if(!inlineEdit){renderCrusaderPanel();
   renderVikingPanel();
   renderDragonPanel();
@@ -3341,7 +3342,8 @@ function init(){
   captureStaticUI();applyStaticUI();
   $('#langFR').onclick=()=>setUILanguage('fr',true);$('#langEN').onclick=()=>setUILanguage('en',true);
   bind();
-  const selected=$('#ruleset').value;
+  const requested=new URLSearchParams(location.search).get('ruleset');
+  const selected=Object.hasOwn(RULESETS,requested)?requested:$('#ruleset').value;
   switchRuleset(RULESETS[selected]?selected:'lion');
   window.addEventListener('pageshow',syncRulesetFromControl);
 }
