@@ -10,6 +10,7 @@ const exact={
 'Fusiliers motorisés':'Fusileros motorizados','Soviéticos · Fusiliers motorisés':'Soviéticos · Fusileros motorizados',
 'Parachutistes':'Paracaidistas','Soviéticos · Parachutistes':'Soviéticos · Paracaidistas',
 'Infantería Guerre de Continuation':'Infantería de la Guerra de Continuación','Guerre de Continuation':'Guerra de Continuación',
+'Livre principal · Infanterie d’assaut':'Libro principal · Infantería de asalto','Source : organigramme':'Fuente: organigrama','Base imposée :':'Base obligatoria:','Équipe unique':'Equipo único','Assaut par vagues':'Asalto por oleadas',
 'Chargement des listes…':'Cargando las listas…',
 'Appliquer l’équilibrage prévu par la liste':'Aplicar el equilibrio previsto por la lista',
 'Recrutement assisté pour':'Reclutamiento asistido para',
