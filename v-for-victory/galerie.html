@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galerie des illustrations — V for Victory</title>
+<style>
+:root{color-scheme:light;--bg:#eeede8;--ink:#202820;--green:#243c33;--paper:#fffefb;--line:#d5d9d2}
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+header{background:var(--green);color:#fff;padding:22px max(20px,calc((100vw - 1200px)/2))}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font:normal clamp(24px,4vw,34px) Georgia,serif;margin:0}
+header p{margin:8px 0 0;color:#e4ebe5}
+.lang{display:inline-flex;border:1px solid #87978d;border-radius:8px;overflow:hidden;background:#fff}
+.lang a{padding:7px 12px;color:#26382f;text-decoration:none;font-weight:700}
+.lang a+a{border-left:1px solid #c5cec8}
+.lang a[aria-current=page]{background:#365b4b;color:#fff}
+main{max-width:1240px;margin:20px auto;padding:0 16px}
+.back{display:inline-flex;margin:0 0 18px;padding:8px 12px;border:1px solid #aeb8af;border-radius:6px;background:var(--paper);color:#315642;font-weight:650;text-decoration:none}
+.back:hover{background:#e8efe8}
+.version{color:#59645b;font-size:14px;margin:0 0 16px}
+.vfv-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.vfv-illustration{aspect-ratio:4/3}
+@media(max-width:500px){header{padding:18px 14px}main{margin-top:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <h1 id="galleryTitle">Galerie des illustrations — V for Victory</h1>
+    <nav class="lang" aria-label="Langue">
+      <a id="galleryFr" href="?lang=fr">FR</a>
+      <a id="galleryEs" href="?lang=es">ES</a>
+    </nav>
+  </div>
+  <p id="galleryDescription">Reconstitutions historiques réalisées par IA.</p>
+</header>
+<main>
+  <a id="galleryBuilderLink" class="back" href="./?lang=fr">Retour au builder V for Victory</a>
+  <p class="version" id="galleryVersion">Version 20261213.1</p>
+  <div class="vfv-gallery"></div>
+</main>
+<script>
+(() => {
+  const language = new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'fr';
+  const es = language === 'es';
+  window.VFV_GALLERY_LANG = language;
+  document.documentElement.lang = language;
+  document.querySelector('.lang').setAttribute('aria-label', es ? 'Idioma' : 'Langue');
+  document.title = es ? 'Galería de ilustraciones — V for Victory' : 'Galerie des illustrations — V for Victory';
+  document.getElementById('galleryTitle').textContent = document.title;
+  document.getElementById('galleryDescription').textContent = es
+    ? 'Reconstrucciones históricas generadas por IA.'
+    : 'Reconstitutions historiques réalisées par IA.';
+  document.getElementById('galleryVersion').textContent = (es ? 'Versión ' : 'Version ') + document.getElementById('galleryVersion').textContent.split(' ').pop();
+  const back = document.getElementById('galleryBuilderLink');
+  back.href = './?lang=' + language;
+  back.textContent = es ? 'Volver al builder V for Victory' : 'Retour au builder V for Victory';
+  document.getElementById('galleryFr').setAttribute('aria-current',es?'false':'page');
+  document.getElementById('galleryEs').setAttribute('aria-current',es?'page':'false');
+})();
+</script>
+<script src="illustrations.js?v=20261213.1"></script>
+</body>
+</html>
