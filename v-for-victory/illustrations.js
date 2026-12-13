@@ -572,6 +572,18 @@
   containedFiles.add("images/SOV_V_M4_SHERMAN-20261130.2.webp");
   const galleryLang = window.VFV_GALLERY_LANG || (new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'fr');
   const gallerySpanish = galleryLang === 'es';
+  const captureSourceTitlesEs = new Map([
+    ["AWM 005042 — chars italiens réemployés à Tobrouk", "AWM 005042 — carros italianos reutilizados en Tobruk"],
+    ["Char B1 bis — service allemand et retour en France", "Carro B1 bis — servicio alemán y regreso a Francia"],
+    ["Bundesarchiv — Somua S35 allemand au front nord", "Bundesarchiv — Somua S35 alemán en el frente norte"],
+    ["IWM — Cuckoo à Geijsteren", "IWM — Cuckoo en Geijsteren"],
+    ["Bundesarchiv — T34/76 de prise près de Kharkiv", "Bundesarchiv — T34/76 capturado cerca de Járkov"],
+    ["AWM — équipage allemand d’un Matilda repris par les Néo-Zélandais", "AWM — tripulación alemana de un Matilda recuperado por los neozelandeses"],
+    ["IWM — Kübelwagen capturée utilisée par des aéroportés britanniques", "IWM — Kübelwagen capturado utilizado por paracaidistas británicos"],
+    ["Maurizio Parri — Tracce di cingolo, histoire des carristes", "Maurizio Parri — Tracce di cingolo, historia de los carristas"],
+    ["Osprey — Beutepanzers, tableau juin 1943", "Osprey — Beutepanzers, lámina de junio de 1943"],
+    ["National Army Museum — Firefly repris près de Trun", "National Army Museum — Firefly capturado cerca de Trun"]
+  ]);
   const captionsEs = {
   "images/GER_V_MOTO.webp": [
     "Italia, otoño de 1943",
@@ -954,7 +966,8 @@
     if (reference) {
       const link = document.createElement('a');
       link.href = reference.url;
-      link.title = reference.title;
+      link.title = gallerySpanish ? (captureSourceTitlesEs.get(reference.title) || reference.title) : reference.title;
+      link.setAttribute('aria-label',link.title);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.style.color = 'inherit';
