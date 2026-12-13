@@ -570,6 +570,351 @@
   containedFiles.add("images/SOV_V_ISU122-20261130.1.webp");
   containedFiles.add("images/SOV_V_SU85-20261130.2.webp");
   containedFiles.add("images/SOV_V_M4_SHERMAN-20261130.2.webp");
+  const galleryLang = window.VFV_GALLERY_LANG || (new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'fr');
+  const gallerySpanish = galleryLang === 'es';
+  const captionsEs = {
+  "images/GER_V_MOTO.webp": [
+    "Italia, otoño de 1943",
+    "Sidecar alemán"
+  ],
+  "images/GER_V_PANTHER.webp": [
+    "Cerca de Saint-Lô, julio de 1944",
+    "Panther en combate"
+  ],
+  "images/USA_V_SHERMAN.webp": [
+    "Normandía, verano de 1944",
+    "Sherman"
+  ],
+  "images/GER_V_221.webp": [
+    "Norte de África, 1941",
+    "Vehículo blindado Sd.Kfz. 221"
+  ],
+  "images/GER_V_222.webp": [
+    "Desierto occidental, 1942",
+    "Vehículo blindado Sd.Kfz. 222"
+  ],
+  "images/GER_V_251_1.webp": [
+    "Ardenas, invierno de 1944–1945",
+    "Sd.Kfz. 251/1"
+  ],
+  "images/PS_FR_S35-20261118.1.webp": [
+    "En algún lugar de Francia, primavera de 1940",
+    "Somua S35"
+  ],
+  "images/SOV_V_KV1.webp": [
+    "Frente Oriental, 1942",
+    "KV-1"
+  ],
+  "images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139.webp": [
+    "Cerca de Tobruk, 1941",
+    "Fiat M11/39 capturado por los australianos"
+  ],
+  "images/BRI_V_CHURCHILL.webp": [
+    "Normandía, verano de 1944",
+    "Churchill"
+  ],
+  "images/USA_V_M8.webp": [
+    "Normandía, verano de 1944",
+    "M8 Greyhound"
+  ],
+  "images/PS_BEL_INF_1940_MMG.webp": [
+    "Bélgica, mayo de 1940",
+    "Equipo belga de ametralladora en posición"
+  ],
+  "images/PS_FR_AMD.webp": [
+    "En algún lugar de Francia, mayo de 1940",
+    "Un vehículo blindado Panhard 178 bloquea el paso en un puente"
+  ],
+  "images/SOV_V_T34_76.webp": [
+    "Frente Oriental, verano de 1943",
+    "T-34/76"
+  ],
+  "images/GER_V_PZ_III.webp": [
+    "Frente Oriental, 1943",
+    "Panzer III"
+  ],
+  "images/PS_BRI_V_MATILDA_II.webp": [
+    "Norte de África, 1941",
+    "Matilda II"
+  ],
+  "images/PS_SOV_V_T26.webp": [
+    "Frente Oriental, 1941",
+    "T-26"
+  ],
+  "images/PS_FIN_V_T26-20261114.2.webp": [
+    "Frente finlandés, invierno de 1942–1943",
+    "La tripulación descubre un T-26 capturado"
+  ],
+  "images/BRI_APPUI_VICKERS.webp": [
+    "Europa occidental, 1944",
+    "Tres servidores británicos descansan junto a su Vickers"
+  ],
+  "images/SOV_APPUI_SNIPER.webp": [
+    "Stalingrado, invierno de 1942–1943",
+    "Equipo de francotiradores soviéticos"
+  ],
+  "images/GER_V_231-v2.webp": [
+    "Francia, 1940",
+    "Sd.Kfz. 231 8-Rad"
+  ],
+  "images/GER_V_234_1-v2.webp": [
+    "Europa occidental, 1944",
+    "Sd.Kfz. 234/1"
+  ],
+  "images/GER_V_234_4-v2.webp": [
+    "Europa occidental, 1945",
+    "Sd.Kfz. 234/4"
+  ],
+  "images/GER_V_251_10-v2.webp": [
+    "Europa occidental, 1944",
+    "Sd.Kfz. 251/10"
+  ],
+  "images/GER_V_LUCHS-visuels03.webp": [
+    "Normandía, verano de 1944",
+    "Panzer II Ausf. L Luchs"
+  ],
+  "images/GER_V_KUBEL-visuels04.webp": [
+    "Norte de África, 1942",
+    "Kübelwagen"
+  ],
+  "images/GER_V_MARDER-20261117.5.webp": [
+    "Frente Oriental, invierno de 1943–1944",
+    "Marder III"
+  ],
+  "images/GER_V_HETZER-visuels04.webp": [
+    "Europa, invierno de 1944–1945",
+    "Jagdpanzer 38(t) Hetzer"
+  ],
+  "images/PS_BEL_V_CARDEN_LOYD-20261115.webp": [
+    "Bélgica, 1940",
+    "Carden-Loyd Mark VI de 47 mm en el taller"
+  ],
+  "images/USA_V_M7-20261115.webp": [
+    "Francia, otoño de 1944",
+    "M7 Priest estadounidense"
+  ],
+  "images/USA_V_JUMBO-20261115.webp": [
+    "Cerca de Bastogne, diciembre de 1944",
+    "La tripulación del Sherman Jumbo «First in Bastogne»"
+  ],
+  "images/USA_V_WOLVERINE-20261115.webp": [
+    "Europa occidental, invierno de 1944–1945",
+    "Cazacarros M10"
+  ],
+  "images/USA_APPUI_BAZOOKA-20261115.webp": [
+    "Francia, 1944",
+    "Un equipo estadounidense de bazuca descansa"
+  ],
+  "images/CAPTURE_PRISE022_GER_V_PANTHER-20261115.2.webp": [
+    "Sector de Traby–Lida, julio de 1944",
+    "Panther capturado por los soviéticos"
+  ],
+  "images/GRE_APPUI_MORTIER_81-20261115.2.webp": [
+    "Alrededores de Konitsa, octubre de 1940",
+    "Un equipo griego carga su mortero de 81 mm"
+  ],
+  "images/GER_V_7-20261116.webp": [
+    "Europa, 1943",
+    "Semiorugas tractores Sd.Kfz. 7"
+  ],
+  "images/GER_V_10_5-20261116.webp": [
+    "Europa, primavera de 1944",
+    "Sd.Kfz. 10/5 y su tripulación"
+  ],
+  "images/GER_V_JAGDPZ_IV-20261116.webp": [
+    "Europa occidental, 1944",
+    "La tripulación se reúne junto a su Jagdpanzer IV"
+  ],
+  "images/GER_APPUI_PANZERSCHRECK-20261116.2.webp": [
+    "Europa occidental, otoño de 1944",
+    "Equipo de Panzerschreck en posición"
+  ],
+  "images/GER_APPUI_SNIPER-20261116.webp": [
+    "Europa occidental, 1944",
+    "Francotirador alemán en un taller ferroviario"
+  ],
+  "images/GER_APPUI_PAK38-20261116.webp": [
+    "Europa, 1944",
+    "Los servidores del Pak 38 descansan"
+  ],
+  "images/PS_CAPTURE_PRISE002_PS_FR_B1-20261116.3.webp": [
+    "Jersey, 1942",
+    "B1 bis capturado por los alemanes"
+  ],
+  "images/PS_CAPTURE_PRISE003_PS_FR_S35-20261116.3.webp": [
+    "Norte de la Unión Soviética, septiembre de 1941",
+    "Somua S35 capturado por los alemanes"
+  ],
+  "images/PS_CAPTURE_PRISE013_PS_BRI_V_MATILDA_II-20261116.3.webp": [
+    "Desierto occidental, 1941",
+    "La tripulación alemana del Matilda II se rinde"
+  ],
+  "images/GER_V_TIGER_I-20261116.3.webp": [
+    "Normandía, verano de 1944",
+    "Tiger I"
+  ],
+  "images/GER_V_234_2-20261116.3.webp": [
+    "Europa occidental, 1944",
+    "Puma frente a un Greyhound en llamas"
+  ],
+  "images/GER_APPUI_MG42-20261116.4.webp": [
+    "Europa occidental, 1944",
+    "Equipo de MG 42"
+  ],
+  "images/GER_V_CAMION-20261116.4.webp": [
+    "Sicilia, verano de 1943",
+    "Opel Blitz transportando infantes"
+  ],
+  "images/GER_APPUI_LEFH-20261116.4.webp": [
+    "Europa, verano de 1944",
+    "Los servidores trabajan alrededor del leFH 18(M)"
+  ],
+  "images/GER_APPUI_PAK40-20261116.4.webp": [
+    "Normandía, verano de 1944",
+    "Equipo de Pak 40 en posición"
+  ],
+  "images/GER_APPUI_LF-20261116.4.webp": [
+    "Europa occidental, 1944",
+    "Equipo alemán de lanzallamas"
+  ],
+  "images/GER_V_250-20261117.1.webp": [
+    "Norte de África",
+    "Sd.Kfz. 250 de mando, escena inspirada en una fotografía de Rommel"
+  ],
+  "images/GER_APPUI_MORTIER-20261117.1.webp": [
+    "Monte Cassino, 1944",
+    "Equipo de mortero de los paracaidistas alemanes"
+  ],
+  "images/GER_V_HUMMEL-20261117.2.webp": [
+    "Frente Oriental, 1943",
+    "Hummel n.º 161"
+  ],
+  "images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261117.2.webp": [
+    "Cerca de Járkov, abril de 1943",
+    "T-34/76 capturado en servicio alemán"
+  ],
+  "images/PS_FR_P16-20261117.3.webp": [
+    "Francia, 1940",
+    "La tripulación del Panhard-Schneider P16"
+  ],
+  "images/PS_FR_AMR33-20261117.3.webp": [
+    "Francia, 1940",
+    "AMR 33"
+  ],
+  "images/PS_FR_FCM36-20261117.3.webp": [
+    "Francia, antes de la guerra",
+    "FCM 36 en desfile"
+  ],
+  "images/PS_FR_AMC35-20261117.4.webp": [
+    "Francia, 1940",
+    "AMC 35"
+  ],
+  "images/PS_FR_H35-20261117.4.webp": [
+    "Francia, 1940",
+    "Hotchkiss H35/H39"
+  ],
+  "images/GER_V_250_9-20261120.1.webp": [
+    "Frente Oriental, 1944",
+    "Sd.Kfz. 250/9"
+  ],
+  "images/GER_V_250_10_11-20261120.1.webp": [
+    "Frente Oriental, 1942",
+    "Sd.Kfz. 250/11"
+  ],
+  "images/GER_V_PZ_IV-20261120.1.webp": [
+    "Frente Oriental, verano de 1943",
+    "Panzer IV al ataque"
+  ],
+  "images/GER_V_TIGRE_II-20261120.1.webp": [
+    "Alemania, 1944",
+    "Tiger II"
+  ],
+  "images/PS_FIN_V_STUG-20261120.1.webp": [
+    "Finlandia, verano de 1944",
+    "Columna de StuG III finlandeses"
+  ],
+  "images/GER_V_NASHORM-20261120.2.webp": [
+    "Frente Oriental, 1943",
+    "Nashorn"
+  ],
+  "images/GER_V_WESPE-20261120.2.webp": [
+    "Frente Oriental, 1944",
+    "Wespe n.º 262"
+  ],
+  "images/GER_V_STUMMEL-20261120.2.webp": [
+    "Europa occidental, 1944",
+    "Sd.Kfz. 250/8 n.º 425"
+  ],
+  "images/GER_V_JAGDTIGER-20261120.2.webp": [
+    "Alemania, primavera de 1945",
+    "Jagdtiger"
+  ],
+  "images/CAPTURE_PRISE037_BRI_V_FIREFLY-20261129.1.webp": [
+    "Normandía, 1944",
+    "Sherman Firefly capturado"
+  ],
+  "images/PS_CAPTURE_PRISE019_PS_FR_R35-20261129.1.webp": [
+    "Francia, 1943",
+    "Renault R35 capturado en servicio alemán"
+  ],
+  "images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261129.1.webp": [
+    "Frente Oriental, 1943",
+    "T-34/76 capturado en servicio alemán"
+  ],
+  "images/GER_V_STUH-20261129.1.webp": [
+    "Frente Oriental, septiembre de 1943",
+    "StuH 42"
+  ],
+  "images/PS_CAPTURE_PRISE018_PS_SOV_V_T70-20261129.2.webp": [
+    "Frente Oriental, 1943",
+    "T-70 capturado en servicio alemán"
+  ],
+  "images/PS_CAPTURE_PRISE017_PS_SOV_V_KV2-20261129.2.webp": [
+    "Frente Oriental",
+    "Soldados alemanes examinan un KV-2 capturado"
+  ],
+  "images/PS_CAPTURE_PRISE033_PS_SOV_V_T26-20261129.2.webp": [
+    "Frente Oriental, verano–otoño de 1941",
+    "T-26 capturado"
+  ],
+  "images/GER_V_STURMPZ-20261129.3.webp": [
+    "Italia, primavera de 1944",
+    "Brummbär del Sturmpanzer-Abteilung 216"
+  ],
+  "images/GER_V_HETZER-20261129.3.webp": [
+    "Fábricas Škoda, Plzeň, Checoslovaquia",
+    "Jagdpanzer 38(t) Hetzer"
+  ],
+  "images/GER_V_STUH-20261129.3.webp": [
+    "Frente Oriental, septiembre de 1943",
+    "StuH 42"
+  ],
+  "images/USA_V_M3_SCOUT-20261129.4.webp": [
+    "Camp Forrest, 1942",
+    "M3A1 White Scout Car"
+  ],
+  "images/USA_V_M3_75-20261129.4.webp": [
+    "Túnez, 1943",
+    "M3 75 mm Gun Motor Carriage"
+  ],
+  "images/USA_V_STUART-20261129.4.webp": [
+    "2.ª División Blindada estadounidense",
+    "M5 Stuart"
+  ],
+  "images/USA_V_SHERMAN76-20261129.4.webp": [
+    "1945",
+    "M4A3(76)W Sherman"
+  ],
+  "images/USA_V_SHERMAN-20261129.4.webp": [
+    "Deckenbach, 1945",
+    "M4 Sherman de la 7.ª División Blindada"
+  ],
+  "images/PS_ITA_V_LANCIA-20261129.4.webp": [
+    "Ejército italiano",
+    "Lancia 1ZM"
+  ]
+};
+  if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
     return file ? renderFile(file,label) : '';
@@ -577,7 +922,7 @@
   function renderFile(file,label) {
     const img = document.createElement('img');
     img.src = new URL(file,base);
-    img.alt = 'Illustration : ' + label;
+    img.alt = (gallerySpanish ? 'Ilustración: ' : 'Illustration : ') + label;
     img.loading = 'lazy';
     img.style.cssText = 'width:100%;max-height:180px;object-fit:contain;aspect-ratio:4/3';
     if (containedFiles.has(file)) img.style.setProperty("object-fit", "contain", "important");
@@ -588,7 +933,7 @@
     const band = document.createElement('figcaption');
     const place = document.createElement('strong');
     place.textContent = caption[0];
-    figure.title = 'Reconstitution historique réalisée par IA';
+    figure.title = gallerySpanish ? 'Recreación histórica generada por IA' : 'Reconstitution historique réalisée par IA';
     band.append(place, ' · ', caption[1]);
     const reference = captureSources[file.match(/CAPTURE_(PRISE\d+)_/)?.[1]];
     if (reference) {
@@ -598,7 +943,7 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.style.color = 'inherit';
-      link.textContent = 'Source historique';
+      link.textContent = gallerySpanish ? 'Fuente histórica' : 'Source historique';
       band.append(' · ', link);
     }
     figure.append(img, band);
