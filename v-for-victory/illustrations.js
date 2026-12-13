@@ -914,6 +914,17 @@
     "Lancia 1ZM"
   ]
 };
+  Object.assign(captionsEs, {
+    "images/GER_APPUI_HOTCHKISS1914.webp": ["Francia, 1940", "Equipo de ametralladora Hotchkiss modelo 1914"],
+    "images/GER_V_STUG-20261129.3.webp": ["Norte de Francia, 1943", "StuG III"],
+    "images/PS_ITA_V_SL40-20261129.5.webp": ["Ejército italiano", "Semovente L40 da 47/32"],
+    "images/PS_ITA_V_AB41-20261129.5.webp": ["Ejército italiano", "SPA Autoblinda AB 41"],
+    "images/SOV_V_GAZ67-20261130.1.webp": ["Ejército soviético", "GAZ-67"],
+    "images/PS_FR_B1-20261130.1.webp": ["Beaumont, Bélgica, 1940", "B1 bis n.º 332 « Marne », 37.º BCC"],
+    "images/SOV_V_ISU122-20261130.1.webp": ["Camuflaje invernal", "ISU-122"],
+    "images/SOV_V_SU85-20261130.2.webp": ["Prusia Oriental", "SU-85"],
+    "images/SOV_V_M4_SHERMAN-20261130.2.webp": ["Crimea, abril de 1944", "M4 Sherman de la 63.ª Brigada de Tanques de la Guardia"]
+  });
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
