@@ -2,9 +2,10 @@
 const selector=document.getElementById('es-language');
 if(!selector)return;
 const exact={
+'Galerie des illustrations · 20261213.1':'Galería de ilustraciones · 20261213.1',
 'Français':'Francés','Español':'Español','Idioma':'Idioma',
 'Galerie de illustrations':'Galería de ilustraciones','Galerie des illustrations':'Galería de ilustraciones',
-'Galerie de illustrations · 20261130.2':'Galería de ilustraciones · 20261130.2','Galerie des illustrations · 20261130.2':'Galería de ilustraciones · 20261130.2',
+'Galerie de illustrations · 20261130.2':'Galería de ilustraciones · 20261213.1','Galerie des illustrations · 20261130.2':'Galería de ilustraciones · 20261213.1',
 'Infantería d’asalto':'Infantería de asalto','Infantería d\'asalto':'Infantería de asalto',
 'Infantería d’asalto (P.77)':'Infantería de asalto (p.77)','Infantería d\'asalto (P.77)':'Infantería de asalto (p.77)',
 'Fusiliers motorisés':'Fusileros motorizados','Soviéticos · Fusiliers motorisés':'Soviéticos · Fusileros motorizados',
@@ -409,6 +410,7 @@ Object.assign(exact,{
 "Recrutement corrigé · réponses de l’auteur":"Reclutamiento corregido · respuestas del autor",
 "V for Victory — v.20i · photographies des figurines — Scénarios des deux ouvrages":"V for Victory — v.20i · fotografías de miniaturas — Escenarios de los dos libros"
 });
+exact['bêta']='beta';
 const entries=Object.entries(exact).sort((a,b)=>b[0].length-a[0].length);
 const phrases=entries.filter(([fr])=>!(/^[\p{L}]+$/u.test(fr)));
 const words=entries.filter(([fr])=>/^[\p{L}]+$/u.test(fr));

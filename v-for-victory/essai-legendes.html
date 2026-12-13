@@ -47,12 +47,13 @@ main{max-width:1240px;margin:20px auto;padding:0 16px}
   const es = language === 'es';
   window.VFV_GALLERY_LANG = language;
   document.documentElement.lang = language;
+  document.querySelector('.lang').setAttribute('aria-label', es ? 'Idioma' : 'Langue');
   document.title = es ? 'Galería de ilustraciones — V for Victory' : 'Galerie des illustrations — V for Victory';
   document.getElementById('galleryTitle').textContent = document.title;
   document.getElementById('galleryDescription').textContent = es
     ? 'Reconstrucciones históricas generadas por IA.'
     : 'Reconstitutions historiques réalisées par IA.';
-  document.getElementById('galleryVersion').textContent = es ? 'Versión 20261130.2' : 'Version 20261213.1';
+  document.getElementById('galleryVersion').textContent = (es ? 'Versión ' : 'Version ') + document.getElementById('galleryVersion').textContent.split(' ').pop();
   const back = document.getElementById('galleryBuilderLink');
   back.href = './?lang=' + language;
   back.textContent = es ? 'Volver al builder V for Victory' : 'Retour au builder V for Victory';
