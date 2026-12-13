@@ -44,7 +44,55 @@ header{padding:1rem clamp(12px,1vw,28px)}
 .metric{padding:.5rem}.metric strong{font-size:1.05rem}.metric input{margin:.15rem 0;padding:.4rem}
 @media(max-width:1450px){.builder-left,.builder-right{position:static;max-height:none;overflow:visible}}
 @media(max-width:760px){.summary{grid-template-columns:1fr;gap:.35rem;padding:.55rem}.metric input{width:100%}.builder-left,.builder-right{position:static;max-height:none;overflow:visible}}
-</style>
+
+/* GAME_REFERENCE_PRINT_V1 — compact roster for the table */
+.game-stats{display:none;width:100%;border-collapse:collapse}
+@page{size:A4 portrait;margin:8mm}
+@media print{
+ html,body{width:auto!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important;color:#20251f!important;font-size:9pt!important}
+ body{-webkit-print-color-adjust:economy;print-color-adjust:economy}
+ header{display:block!important;background:#fff!important;color:#20251f!important;padding:0 0 2mm!important;border-bottom:1px solid #888}
+ header h1{font:600 10pt/1.1 system-ui,sans-serif!important;margin:0!important;color:#444!important}
+ header p{display:none!important}.language{display:none!important}
+ main{display:block!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+ .toolbar{display:block!important;margin:0 0 2mm!important;padding:0!important;border:0!important;background:#fff!important}
+ .force-name{min-width:0!important;width:100%!important}.force-name label{display:none!important}
+ #forceName{display:block!important;width:100%!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#111!important;font:600 17pt/1.15 Georgia,serif!important}
+ .toolbar-actions,.examples,.campaign-card,.notes,.row,.upgrades,.unit-stats{display:none!important}
+ .builder-layout{display:flex!important;flex-direction:column!important;gap:0!important}
+ .builder-right{display:contents!important;position:static!important;max-height:none!important;overflow:visible!important}
+ .summary{order:0!important;position:static!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2mm!important;margin:0 0 2mm!important;padding:0!important;border:0!important;background:#fff!important;break-after:avoid-page}
+ .metric{padding:1.2mm 1.8mm!important;background:#f3f3f3!important;border-radius:1mm!important}
+ .metric span,.metric label{font-size:7.5pt!important;margin:0!important}
+ .metric strong{font-size:11pt!important;line-height:1.1!important}
+ .metric input{display:none!important}
+ .builder-center{order:1!important;display:block!important}
+ #warnings{margin:0 0 1.5mm!important}
+ #warnings .notice{font-size:7.5pt!important;line-height:1.15!important;padding:1mm 1.5mm!important;margin:1mm 0!important;break-inside:avoid}
+ #warnings .ok{display:none!important}
+ #units{display:block!important}
+ .unit{display:block!important;width:100%!important;margin:0 0 1.5mm!important;padding:1.5mm 2mm!important;border:1px solid #aaa!important;border-left:2px solid #315f52!important;border-radius:1mm!important;background:#fff!important;box-shadow:none!important;break-inside:avoid-page;page-break-inside:avoid}
+ .unit-head{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:3mm!important;margin:0!important}
+ .unit-head h2{font:600 10.5pt/1.15 Georgia,serif!important;margin:0!important}
+ .unit-head strong{font:700 8pt/1.1 system-ui,sans-serif!important;white-space:nowrap!important}
+ .game-stats{display:table!important;table-layout:fixed!important;margin:1mm 0!important}
+ .game-stats th,.game-stats td{border:.5pt solid #bbb!important;text-align:center!important;padding:.7mm .5mm!important}
+ .game-stats th{font:700 6.5pt/1.05 system-ui,sans-serif!important;background:#f2f2f2!important;color:#333!important}
+ .game-stats td{font:600 8.5pt/1.1 system-ui,sans-serif!important;color:#111!important}
+ .game-stats th:last-child,.game-stats td:last-child{width:28%!important}.game-stats td:last-child{font-size:7pt!important;overflow-wrap:anywhere!important}
+ .selected-option-details{display:block!important;margin:1mm 0 0!important;padding:1mm 1.5mm!important;border:0!important;border-top:.5pt dashed #aaa!important;border-left:2px solid #9a7441!important;background:#fff!important;font-size:7.5pt!important;line-height:1.15!important;break-inside:avoid}
+ .selected-option-details>strong{font-size:7pt!important}
+ .selected-option-details ul{display:flex!important;flex-wrap:wrap!important;gap:.5mm 4mm!important;margin:.5mm 0 0!important;padding-left:4mm!important}
+ .selected-option-details li{margin:0!important}
+ .builder-left{order:2!important;display:block!important;position:static!important;max-height:none!important;overflow:visible!important;margin-top:1mm!important}
+ .miniature-summary{display:block!important;margin:0!important;padding:1.5mm 2mm!important;border:1px solid #aaa!important;border-radius:1mm!important;background:#fff!important;break-inside:avoid-page}
+ .miniature-summary h2{font:600 9pt/1.1 system-ui,sans-serif!important;margin:0 0 1mm!important}
+ .miniature-summary>p{font-size:6.5pt!important;line-height:1.1!important;margin:.5mm 0!important}
+ .miniature-summary table{width:100%!important;border-collapse:collapse!important}
+ .miniature-summary th,.miniature-summary td{font-size:7pt!important;padding:.6mm 1mm!important;border-bottom:.5pt solid #bbb!important}
+ .miniature-summary tfoot{font-weight:700!important}
+ .builder-left,.builder-right{scrollbar-gutter:auto!important;overflow:visible!important}
+}</style>
 </head>
 <body>
 <header><div><h1 data-i18n="title">The Men Who Would Be Kings</h1><p data-i18n="subtitle">Field Force Builder</p></div><div class="language"><label for="language" data-i18n="languageLabel">Language</label><select id="language"><option value="en">English</option><option value="fr">Français</option></select></div></header>
@@ -136,6 +184,13 @@ function effectFor(profileId,name){
  var k=profileId+"|"+name;return lang==="fr"?(EFFECT_FR[k]||map[k]||""):(map[k]||"");
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function printStatsTable(p){
+ var textStats=lang==="fr"?(STATS_FR[p.id]||p.stats):p.stats,parts=textStats.split(" · ");
+ var labels=lang==="fr"?["Vitesse","Tir","Combat","Discipline","Armement"]:["Speed","Firing","Fighting","Discipline","Armament"];
+ var headings=labels.map(function(label){return "<th>"+label+"</th>"}).join("");
+ var values=labels.map(function(label,i){var value=i<4?(parts[i]||"").replace(/^[^ ]+\s/,""):(parts.slice(4).join(" · ")||"—");return "<td>"+escapeHtml(value)+"</td>"}).join("");
+ return '<table class="game-stats"><thead><tr>'+headings+'</tr></thead><tbody><tr>'+values+'</tr></tbody></table>';
+}
 function renderMiniatureSummary(){
  var groups={},leaders=0,totalFigures=0,totalWeapons=0;
  rows.forEach(function(r){
@@ -160,7 +215,7 @@ function render(){
   var groups=p.groups.map(function(g){var choices='<option value="">'+tr("noOption")+'</option>'+g[1].map(function(o){var current=r.options[g[0]]===o.n;return '<option value="'+escapeHtml(o.n)+'" '+(current?'selected':'')+'>'+escapeHtml(optionLabel(p.id,o.n))+(effectFor(p.id,o.n)?' — '+escapeHtml(effectFor(p.id,o.n)):'')+(o.d>0?' (+'+o.d+')':o.d<0?' ('+o.d+')':'')+'</option>'}).join("");return '<div class="upgrade"><label>'+escapeHtml(groupLabel(g[0]))+'</label><select data-group="'+escapeHtml(g[0])+'" data-row="'+i+'">'+choices+'</select></div>'}).join("");
   var selected=[];p.groups.forEach(function(g){var name=r.options[g[0]];if(!name)return;var option=g[1].find(function(o){return o.n===name});if(!option)return;var delta=option.d>0?" (+"+option.d+" pts)":option.d<0?" ("+option.d+" pts)":"";var effect=effectFor(p.id,name);selected.push("<li><strong>"+escapeHtml(groupLabel(g[0]))+" — "+escapeHtml(optionLabel(p.id,name))+"</strong>"+delta+(effect?": "+escapeHtml(effect):"")+"</li>")});
   var details=selected.length?'<div class="selected-option-details"><strong>'+tr("selectedOptions")+'</strong><ul>'+selected.join("")+'</ul></div>':'';
-  card.innerHTML='<div class="unit-head"><h2>'+tr('unit')+' '+(i+1)+' · '+escapeHtml(profileLabel(p))+'</h2><strong>'+tr("baseCost")+': '+p.base+' pts · '+tr("unitCost")+': '+rowCost(r)+' pts</strong></div><div class="row"><div class="field profile"><label>'+tr('profile')+'</label><select class="profileSelect" data-row="'+i+'">'+opts+'</select></div><div class="field"><label>'+tr("baseCost")+'</label><input value="'+p.base+' pts" disabled></div><div class="remove"><button class="danger removeUnit" data-row="'+i+'">'+tr('remove')+'</button></div></div><p class="unit-stats">'+escapeHtml(lang==="fr"?(STATS_FR[p.id]||p.stats):p.stats)+'</p><div class="upgrades">'+groups+'</div>'+details;
+  card.innerHTML='<div class="unit-head"><h2>'+tr('unit')+' '+(i+1)+' · '+escapeHtml(profileLabel(p))+'</h2><strong>'+tr("baseCost")+': '+p.base+' pts · '+tr("unitCost")+': '+rowCost(r)+' pts</strong></div><div class="row"><div class="field profile"><label>'+tr('profile')+'</label><select class="profileSelect" data-row="'+i+'">'+opts+'</select></div><div class="field"><label>'+tr("baseCost")+'</label><input value="'+p.base+' pts" disabled></div><div class="remove"><button class="danger removeUnit" data-row="'+i+'">'+tr('remove')+'</button></div></div><p class="unit-stats">'+escapeHtml(lang==="fr"?(STATS_FR[p.id]||p.stats):p.stats)+'</p>'+printStatsTable(p)+'<div class="upgrades">'+groups+'</div>'+details;
   host.appendChild(card);
  });
  host.querySelectorAll(".profileSelect").forEach(function(el){el.onchange=function(){var r=rows[+el.dataset.row];r.profile=el.value;r.options={};render();persist()}});
