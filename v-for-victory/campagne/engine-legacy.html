@@ -12171,6 +12171,15 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
       "cases": [
         "PRISE042"
       ]
+    },
+    {
+      "id": "GER_POLOGNE_1939_TKS",
+      "nation": "GER",
+      "year": 1939,
+      "label": "Pologne · TKS de prise allemand · 1939",
+      "cases": [
+        "PRISE043"
+      ]
     }
   ],
   "cases": [
@@ -13477,13 +13486,59 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
           "title": "Osprey — Humber Mk II capturé, Afrique du Nord, 1942"
         }
       ]
+    },
+    {
+      "id": "PRISE043",
+      "name": "TKS de prise",
+      "context": {
+        "date": "1939",
+        "theatre": "Pologne"
+      },
+      "reserve": "Prise allemande documentée après la campagne de 1939. Le profil polonais publié à autocanon est conservé sans changement. La source spécialisée montre un TKS à canon capturé ; aucun combat allemand, réarmement, unité ou date précise du visuel fourni ne sont déduits.",
+      "profiles": [
+        {
+          "book": "supplement",
+          "vehicle": {
+            "id": "PS_POL_V_TKS",
+            "nation": "Pologne",
+            "nom_source": "TKS",
+            "page_imprimee": 53,
+            "source": "p 53.jpg",
+            "cout_base_etoiles": 2,
+            "blindage": 1,
+            "roulement": "Chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "Autocanon",
+                "montage": "C",
+                "optionnelle": false
+              }
+            ],
+            "armes_secondaires": [],
+            "regles_speciales": [],
+            "transport_capacite": null,
+            "periodes": []
+          },
+          "category": "Blindés de combat"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://zbrojownia.cbw.wp.mil.pl/Content/5355/Przywracanie-pamieci-zbrojownia2.pdf#page=40",
+          "title": "Bibliothèque militaire centrale polonaise — TKS capturés en 1939"
+        },
+        {
+          "url": "https://derela.pl/tks20.htm",
+          "title": "Michał Derela — TKS à canon de 20 mm capturés"
+        }
+      ]
     }
   ]
 }
 </script><script>/* Optional captured vehicles. Native recruitment and profiles remain authoritative. */
 (()=>{'use strict';
  const cfg=JSON.parse($$('captures-source').textContent),records=new Map(cfg.cases.map(c=>[c.id,c])),clones=new Map();
- for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
+ for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE043')v.nom_source=c.name;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
  S.captures={enabled:false,context:''};const isCaptured=id=>clones.has(id),captured=()=>S.vehicles.some(x=>isCaptured(x.id)),enabled=()=>S.captures?.enabled===true;
  const book=id=>clones.get(id)?.capture.book;
  function lastYear(id=S.formation){if(window.VFV1943?.enabled())return 1943;if(!id.startsWith('PS_'))return 1945;if(id.startsWith('PS_FR_')||id.startsWith('PS_BEL_'))return 1940;if(id.startsWith('PS_POL_'))return 1939;if(id==='PS_SOV_AEROPORTEE_1941_1942')return 1942;return 1943;}
@@ -14281,5 +14336,5 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
  };parent.postMessage({type:'vfv-campaign-ready'},location.origin);
 })();
 </script><script src="recruitment-costs.js?v=20261107"></script>
-<script src="illustrations.js?v=20261213.1"></script>
+<script src="illustrations.js?v=20261213.2"></script>
 </body></html>

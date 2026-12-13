@@ -2,6 +2,11 @@
 const selector=document.getElementById('es-language');
 if(!selector)return;
 const exact={
+'TKS de prise':'TKS capturado',
+'Pologne · TKS de prise allemand · 1939':'Polonia · TKS capturado en servicio alemán · 1939',
+'Bibliothèque militaire centrale polonaise — TKS capturés en 1939':'Biblioteca Militar Central polaca — TKS capturados en 1939',
+'Michał Derela — TKS à canon de 20 mm capturés':'Michał Derela — TKS capturados con cañón de 20 mm',
+'Galerie des illustrations · 20261213.2':'Galería de ilustraciones · 20261213.2',
 'Galerie des illustrations · 20261213.1':'Galería de ilustraciones · 20261213.1',
 'Français':'Francés','Español':'Español','Idioma':'Idioma',
 'Galerie de illustrations':'Galería de ilustraciones','Galerie des illustrations':'Galería de ilustraciones',

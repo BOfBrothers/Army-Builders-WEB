@@ -576,6 +576,20 @@
   files["BRI_V_ACHILLE"] = "images/BRI_V_ACHILLE-20261213.1.webp";
   captions["images/BRI_V_ACHILLE-20261213.1.webp"] = ["Armée britannique","M10 Achilles"];
   captureSources.PRISE042 = {"url":"https://www.polska-zbrojna.pl/home/articleshow/30983?t=Humber-z-armii-Andersa-wroci-do-Polski","title":"Polska Zbrojna — Humber capturés par l’Afrika Korps"};
+  // Six véhicules fournis et validés, 13 décembre 2026.
+  files["PS_BRI_V_STUART"] = "images/PS_BRI_V_STUART-20261213.2.webp";
+  captions["images/PS_BRI_V_STUART-20261213.2.webp"] = ["Armée britannique","M3A1 Stuart « Honey »"];
+  files["PS_CAPTURE_PRISE043_PS_POL_V_TKS"] = "images/PS_CAPTURE_PRISE043_PS_POL_V_TKS-20261213.2.webp";
+  captions["images/PS_CAPTURE_PRISE043_PS_POL_V_TKS-20261213.2.webp"] = ["TKS de prise","Service allemand"];
+  files["GALERIE_VICKERS_E_B"] = "images/GALERIE_VICKERS_E_B-20261213.2.webp";
+  captions["images/GALERIE_VICKERS_E_B-20261213.2.webp"] = ["Vickers Mark E","Type B à tourelle unique"];
+  files["PS_POL_V_WZ34"] = "images/PS_POL_V_WZ34-20261213.2.webp";
+  captions["images/PS_POL_V_WZ34-20261213.2.webp"] = ["Armée polonaise","Automitrailleuse wz.34"];
+  files["PS_POL_V_7TP_DW"] = "images/PS_POL_V_7TP_DW-20261213.2.webp";
+  captions["images/PS_POL_V_7TP_DW-20261213.2.webp"] = ["Armée polonaise","7TP dw à deux tourelles"];
+  files["PS_POL_V_7TP_JW"] = "images/PS_POL_V_7TP_JW-20261213.2.webp";
+  captions["images/PS_POL_V_7TP_JW-20261213.2.webp"] = ["Armée polonaise","7TP jw à tourelle unique"];
+  captureSources.PRISE043 = {"url":"https://zbrojownia.cbw.wp.mil.pl/Content/5355/Przywracanie-pamieci-zbrojownia2.pdf#page=40","title":"Bibliothèque militaire centrale polonaise — TKS capturés en 1939"};
   const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp","images/USA_V_M3_SCOUT-20261129.4.webp","images/USA_V_M3_75-20261129.4.webp","images/USA_V_STUART-20261129.4.webp","images/USA_V_SHERMAN76-20261129.4.webp","images/USA_V_SHERMAN-20261129.4.webp","images/PS_ITA_V_LANCIA-20261129.4.webp"]);
   containedFiles.add("images/PS_ITA_V_SL40-20261129.5.webp");
   containedFiles.add("images/PS_ITA_V_AB41-20261129.5.webp");
@@ -963,6 +977,14 @@
   containedFiles.add("images/GALERIE_USA_105-20261213.1.webp");
   containedFiles.add("images/PS_CAPTURE_PRISE042_PS_BRI_V_HUMBER_ATC-20261213.1.webp");
   containedFiles.add("images/BRI_V_ACHILLE-20261213.1.webp");
+  Object.assign(captionsEs, {"images/PS_BRI_V_STUART-20261213.2.webp":["Ejército británico","M3A1 Stuart « Honey »"],"images/PS_CAPTURE_PRISE043_PS_POL_V_TKS-20261213.2.webp":["TKS capturado","Servicio alemán"],"images/GALERIE_VICKERS_E_B-20261213.2.webp":["Vickers Mark E","Tipo B de torre única"],"images/PS_POL_V_WZ34-20261213.2.webp":["Ejército polaco","Autoametralladora wz.34"],"images/PS_POL_V_7TP_DW-20261213.2.webp":["Ejército polaco","7TP dw de dos torres"],"images/PS_POL_V_7TP_JW-20261213.2.webp":["Ejército polaco","7TP jw de torre única"]});
+  captureSourceTitlesEs.set("Bibliothèque militaire centrale polonaise — TKS capturés en 1939", "Biblioteca Militar Central polaca — TKS capturados en 1939");
+  containedFiles.add("images/PS_BRI_V_STUART-20261213.2.webp");
+  containedFiles.add("images/PS_CAPTURE_PRISE043_PS_POL_V_TKS-20261213.2.webp");
+  containedFiles.add("images/GALERIE_VICKERS_E_B-20261213.2.webp");
+  containedFiles.add("images/PS_POL_V_WZ34-20261213.2.webp");
+  containedFiles.add("images/PS_POL_V_7TP_DW-20261213.2.webp");
+  containedFiles.add("images/PS_POL_V_7TP_JW-20261213.2.webp");
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
