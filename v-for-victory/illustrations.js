@@ -915,8 +915,8 @@
   ]
 };
   Object.assign(captionsEs, {
-    "images/GER_APPUI_HOTCHKISS1914.webp": ["Francia, 1940", "Equipo de ametralladora Hotchkiss modelo 1914"],
-    "images/GER_V_STUG-20261129.3.webp": ["Norte de Francia, 1943", "StuG III"],
+    "images/FR_APPUI_HOTCHKISS1914-20261117.4.webp": ["Francia, 1940", "Equipo de ametralladora Hotchkiss modelo 1914"],
+    "images/GER_V_STUG-20261121.1.webp": ["Norte de Francia, 1943", "StuG III"],
     "images/PS_ITA_V_SL40-20261129.5.webp": ["Ejército italiano", "Semovente L40 da 47/32"],
     "images/PS_ITA_V_AB41-20261129.5.webp": ["Ejército italiano", "SPA Autoblinda AB 41"],
     "images/SOV_V_GAZ67-20261130.1.webp": ["Ejército soviético", "GAZ-67"],
