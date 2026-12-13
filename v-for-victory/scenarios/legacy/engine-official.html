@@ -12038,7 +12038,8 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
  document.addEventListener('click',e=>{const c=current();if(!c)return;const button=e.target.closest('button');if(c.noReinforcements&&button?.id==='buyR'){e.stopImmediatePropagation();return;}if(c.appuiBudget){const o=clickedOffer(button);if(o&&appuiSpent()+o.cost>c.appuiBudget)e.stopImmediatePropagation();}},true);
  window.VFVScenarios={scenarios,current,vehicleSpent,appuiSpent,issues,canVehicle,supportsFormation,hasHE,hasTransport,export:save,import:load};render();
 })();
-</script><script id="captures-source" type="application/json">{
+</script><script id="captures-source" type="application/json">
+{
   "revision": "CAPTURES_BETA_02",
   "contexts": [
     {
@@ -12160,6 +12161,15 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
       "label": "Allemagne · Trun en Normandie · 1944",
       "cases": [
         "PRISE037"
+      ]
+    },
+    {
+      "id": "GER_AFRIQUE_1942_HUMBER",
+      "nation": "GER",
+      "year": 1942,
+      "label": "Afrique du Nord · Humber de prise allemand · 1942",
+      "cases": [
+        "PRISE042"
       ]
     }
   ],
@@ -13411,12 +13421,69 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
           "title": "National Army Museum — Firefly repris près de Trun"
         }
       ]
+    },
+    {
+      "id": "PRISE042",
+      "name": "Humber Mk II de prise",
+      "context": {
+        "date": "1942",
+        "theatre": "Afrique du Nord"
+      },
+      "reserve": "Réemploi par l’Afrika Korps documenté. Profil britannique du supplément à autocanon et MMG repris sans changement. Ne pas substituer le profil Mk IV/Daimler à canon A/C léger. Aucune unité, action ou date précise attribuée au visuel fourni.",
+      "profiles": [
+        {
+          "book": "supplement",
+          "vehicle": {
+            "id": "PS_BRI_V_HUMBER_ATC",
+            "nation": "Britanniques & Commonwealth",
+            "nom_source": "Humber MkII et MkIV · Autocanon",
+            "page_imprimee": 36,
+            "source": "p 36.jpg",
+            "cout_base_etoiles": 3,
+            "blindage": 1,
+            "roulement": "Roues",
+            "armes_principales": [
+              {
+                "code_generique": "Autocanon",
+                "montage": "T",
+                "optionnelle": false
+              },
+              {
+                "code_generique": "MMG",
+                "montage": "T",
+                "optionnelle": false,
+                "coaxiale": true
+              }
+            ],
+            "armes_secondaires": [],
+            "regles_speciales": [
+              "Reco"
+            ],
+            "transport_capacite": null,
+            "periodes": [
+              "BLEU"
+            ]
+          },
+          "category": "Reconnaissance"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.polska-zbrojna.pl/home/articleshow/30983?t=Humber-z-armii-Andersa-wroci-do-Polski",
+          "title": "Polska Zbrojna — Humber capturés par l’Afrika Korps"
+        },
+        {
+          "url": "https://www.cuttersguide.com/pdf/Military-and-Uniforms/afrika-korps-german-military-operations-in-the-western-desert-1941-42.pdf#page=12",
+          "title": "Osprey — Humber Mk II capturé, Afrique du Nord, 1942"
+        }
+      ]
     }
   ]
-}</script><script>/* Optional captured vehicles. Native recruitment and profiles remain authoritative. */
+}
+</script><script>/* Optional captured vehicles. Native recruitment and profiles remain authoritative. */
 (()=>{'use strict';
  const cfg=JSON.parse($$('captures-source').textContent),records=new Map(cfg.cases.map(c=>[c.id,c])),clones=new Map();
- for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
+ for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
  S.captures={enabled:false,context:''};const isCaptured=id=>clones.has(id),captured=()=>S.vehicles.some(x=>isCaptured(x.id)),enabled=()=>S.captures?.enabled===true;
  const book=id=>clones.get(id)?.capture.book;
  function lastYear(id=S.formation){if(window.VFV1943?.enabled())return 1943;if(!id.startsWith('PS_'))return 1945;if(id.startsWith('PS_FR_')||id.startsWith('PS_BEL_'))return 1940;if(id.startsWith('PS_POL_'))return 1939;if(id==='PS_SOV_AEROPORTEE_1941_1942')return 1942;return 1943;}
@@ -14218,5 +14285,5 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
 })();
 
 </script><script src="recruitment-costs.js?v=20261107"></script>
-<script src="illustrations.js?v=20261130.2"></script>
+<script src="illustrations.js?v=20261213.1"></script>
 </body></html>

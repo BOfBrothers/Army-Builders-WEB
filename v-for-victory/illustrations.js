@@ -562,6 +562,20 @@
   captions["images/SOV_V_SU85-20261130.2.webp"] = ["Prusse-Orientale","SU-85"];
   files["SOV_V_M4_SHERMAN"] = "images/SOV_V_M4_SHERMAN-20261130.2.webp";
   captions["images/SOV_V_M4_SHERMAN-20261130.2.webp"] = ["Crimée, avril 1944","M4 Sherman de la 63e brigade de chars de la Garde"];
+  // Six visuels et Humber de prise validés le 13 décembre 2026.
+  files["USA_APPUI_M1_57"] = "images/USA_APPUI_M1_57-20261213.1.webp";
+  captions["images/USA_APPUI_M1_57-20261213.1.webp"] = ["Front de la Sarre, 1944","Canon américain de 57 mm, 3e Armée"];
+  files["GALERIE_SOV_ZIS3"] = "images/GALERIE_SOV_ZIS3-20261213.1.webp";
+  captions["images/GALERIE_SOV_ZIS3-20261213.1.webp"] = ["Berlin, 1945","Canon soviétique ZiS-3 de 76 mm"];
+  files["GALERIE_SOV_DODGE_WC"] = "images/GALERIE_SOV_DODGE_WC-20261213.1.webp";
+  captions["images/GALERIE_SOV_DODGE_WC-20261213.1.webp"] = ["Berlin, 4 mai 1945","Dodge WC et artillerie soviétique"];
+  files["GALERIE_USA_105"] = "images/GALERIE_USA_105-20261213.1.webp";
+  captions["images/GALERIE_USA_105-20261213.1.webp"] = ["Forêt de Wenau, 1944","Obusier américain de 105 mm, 1re Armée"];
+  files["PS_CAPTURE_PRISE042_PS_BRI_V_HUMBER_ATC"] = "images/PS_CAPTURE_PRISE042_PS_BRI_V_HUMBER_ATC-20261213.1.webp";
+  captions["images/PS_CAPTURE_PRISE042_PS_BRI_V_HUMBER_ATC-20261213.1.webp"] = ["Afrique du Nord","Humber de prise en service allemand"];
+  files["BRI_V_ACHILLE"] = "images/BRI_V_ACHILLE-20261213.1.webp";
+  captions["images/BRI_V_ACHILLE-20261213.1.webp"] = ["Armée britannique","M10 Achilles"];
+  captureSources.PRISE042 = {"url":"https://www.polska-zbrojna.pl/home/articleshow/30983?t=Humber-z-armii-Andersa-wroci-do-Polski","title":"Polska Zbrojna — Humber capturés par l’Afrika Korps"};
   const containedFiles = new Set(["images/GER_V_STUH-20261129.3.webp","images/USA_V_M3_SCOUT-20261129.4.webp","images/USA_V_M3_75-20261129.4.webp","images/USA_V_STUART-20261129.4.webp","images/USA_V_SHERMAN76-20261129.4.webp","images/USA_V_SHERMAN-20261129.4.webp","images/PS_ITA_V_LANCIA-20261129.4.webp"]);
   containedFiles.add("images/PS_ITA_V_SL40-20261129.5.webp");
   containedFiles.add("images/PS_ITA_V_AB41-20261129.5.webp");
@@ -941,6 +955,14 @@
   delete captionsEs["images/GER_V_HETZER-visuels04.webp"];
   delete captionsEs["images/PS_CAPTURE_PRISE012_PS_SOV_V_T34-20261117.2.webp"];
   delete captionsEs["images/GER_V_STUH-20261129.1.webp"];
+  Object.assign(captionsEs, {"images/USA_APPUI_M1_57-20261213.1.webp":["Frente del Sarre, 1944","Cañón estadounidense de 57 mm, 3.er Ejército"],"images/GALERIE_SOV_ZIS3-20261213.1.webp":["Berlín, 1945","Cañón soviético ZiS-3 de 76 mm"],"images/GALERIE_SOV_DODGE_WC-20261213.1.webp":["Berlín, 4 de mayo de 1945","Dodge WC y artillería soviética"],"images/GALERIE_USA_105-20261213.1.webp":["Bosque de Wenau, 1944","Obús estadounidense de 105 mm, 1.er Ejército"],"images/PS_CAPTURE_PRISE042_PS_BRI_V_HUMBER_ATC-20261213.1.webp":["Norte de África","Humber capturado en servicio alemán"],"images/BRI_V_ACHILLE-20261213.1.webp":["Ejército británico","M10 Achilles"]});
+  captureSourceTitlesEs.set("Polska Zbrojna — Humber capturés par l’Afrika Korps", "Polska Zbrojna — Humber capturados por el Afrika Korps");
+  containedFiles.add("images/USA_APPUI_M1_57-20261213.1.webp");
+  containedFiles.add("images/GALERIE_SOV_ZIS3-20261213.1.webp");
+  containedFiles.add("images/GALERIE_SOV_DODGE_WC-20261213.1.webp");
+  containedFiles.add("images/GALERIE_USA_105-20261213.1.webp");
+  containedFiles.add("images/PS_CAPTURE_PRISE042_PS_BRI_V_HUMBER_ATC-20261213.1.webp");
+  containedFiles.add("images/BRI_V_ACHILLE-20261213.1.webp");
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
@@ -1009,7 +1031,8 @@
       : /pak\s*38/i.test(supportName) ? 'GER_APPUI_PAK38'
       : o.model?.type === 'Reco' || /reco.*k[üu]bel/i.test(supportName) ? 'GER_V_KUBEL' : '');
     const frenchHotchkiss = (nation === "FR" || S.formation.startsWith("PS_FR_")) && /hotchkiss\s*1914/i.test(supportName);
-    const fallbackId = !o.capture && (germanId || (frenchHotchkiss ? "FR_APPUI_HOTCHKISS1914" : /Vickers/i.test(supportName) ? 'VICKERS_APPUI'
+    const americanM1 = (nation === 'USA' || S.formation.startsWith('PS_USA_')) && /M1\s*57\s*mm/i.test(supportName);
+    const fallbackId = !o.capture && (germanId || (americanM1 ? "USA_APPUI_M1_57" : "") || (frenchHotchkiss ? "FR_APPUI_HOTCHKISS1914" : /Vickers/i.test(supportName) ? 'VICKERS_APPUI'
       : (nation === 'USA' || S.formation.startsWith('PS_USA_')) && /bazooka/i.test(supportName) ? 'USA_APPUI_BAZOOKA'
       : (nation === 'URSS' || S.formation.startsWith('PS_SOV_')) && /sniper/i.test(supportName) ? 'SOV_SNIPER_APPUI' : ''));
     const html = image(S.formation+'_'+o.id,o.name) || image(fallbackId,o.name);
