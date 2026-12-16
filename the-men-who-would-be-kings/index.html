@@ -111,12 +111,14 @@ header{padding:1rem clamp(12px,1vw,28px)}
  .unit{border-left:2px solid #315f52!important}
  .game-stats th{background:#e2ece6!important;color:#264d42!important}
  .selected-option-details{background:#f8f2e5!important;border-left-color:#b58b4b!important}
-}</style>
+}.foch-extra{margin-top:.7rem;padding:.65rem;background:#f4efe4;border-radius:8px}.foch-extra label{display:block;font-size:.85rem;font-weight:650}.foch-extra .foch-fields{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}.foch-extra input{width:5.5rem}.foch-extra p{margin:.35rem 0}.foch-note-list{padding-left:1.2rem}.foch-note-list li{margin:.55rem 0}#fochNotes[hidden],#baseNotes[hidden],#examplesPanel[hidden],#fochArtCard[hidden]{display:none!important}.foch-art{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}.foch-art img{display:block;width:100%;height:auto;border-radius:8px}.foch-art h2{font:700 1.3rem Georgia,serif;margin:.7rem 0 .4rem}.foch-art p{margin:0;color:var(--muted);font-family:Georgia,serif}@media print{.foch-controls,#ruleset{display:none!important}.foch-extra{break-inside:avoid}}
+</style>
 </head>
 <body>
 <header><div class="brand"><h1 data-i18n="title">The Men Who Would Be Kings</h1><p data-i18n="subtitle">Field Force Builder</p><h2 class="print-title" id="printTitle"></h2></div><div class="header-end"><a class="back-builders" id="backBuilders" href="../?lang=fr" data-i18n="backBuilders">← Retour aux builders</a><div class="language"><label for="language" data-i18n="languageLabel">Language</label><select id="language"><option value="en">English</option><option value="fr">Français</option></select></div></div></header>
 <main>
 <section class="toolbar" aria-label="Force settings">
+  <div class="field"><label for="ruleset" data-i18n="rulesetLabel">Rules</label><select id="ruleset"><option value="tmwwbk" data-i18n="rulesBase">The Men Who Would Be Kings</option><option value="foch" data-i18n="rulesFoch">Foch · World War I</option></select></div>
   <div class="field force-name"><label for="forceName" data-i18n="forceName">Force name</label><input id="forceName" class="force-name" value=""></div>
   
   <div class="toolbar-actions">
@@ -127,17 +129,17 @@ header{padding:1rem clamp(12px,1vw,28px)}
     <button id="print" data-i18n="print">Print</button>
   </div>
 </section>
-<section class="examples"><h2 data-i18n="examplesTitle">Start with a historical example</h2><div class="example-controls"><div><label for="exampleSelect" data-i18n="chooseExample">Choose a force</label><select id="exampleSelect"></select></div><div><label for="variantSelect" data-i18n="variantLabel">Variant</label><select id="variantSelect"></select></div><button class="primary" id="loadExample" data-i18n="loadExample">Load selected force</button></div></section>
-<div class="builder-layout"><aside class="builder-left"><section class="campaign-card" id="campaignCard" aria-live="polite"><div class="campaign-copy"><h2 id="campaignTitle"></h2><p id="campaignStory"></p></div><div class="campaign-art" id="campaignArt" role="img"><img id="campaignPhoto" alt=""></div></section><section class="miniature-summary" id="miniatureSummary" aria-live="polite"><h2 data-i18n="miniatureTitle">Figures to prepare</h2><p data-i18n="miniatureNote">These are recommended unit sizes and can vary. Each unit has one Leader figure, already included in the figure count; musicians, NCOs and standard bearers are optional. A Crewed Weapon uses four crew plus one weapon model.</p><table><thead><tr><th data-i18n="modelType">Model type</th><th data-i18n="unitQty">Units</th><th data-i18n="leaderQty">Leaders</th><th data-i18n="figureQty">Figures</th><th data-i18n="weaponQty">Weapons</th></tr></thead><tbody id="miniatureRows"></tbody><tfoot><tr><td data-i18n="figureTotal">Total figures</td><td id="miniatureUnitTotal">0</td><td id="miniatureLeaderTotal">0</td><td id="miniatureFigureTotal">0</td><td id="miniatureWeaponTotal">0</td></tr></tfoot></table><p id="leaderSummary"></p></section></aside><section class="builder-center"><section id="warnings" aria-live="polite"></section><section id="units"></section></section><aside class="builder-right"><section class="summary" aria-live="polite">
+<section class="examples" id="examplesPanel"><h2 data-i18n="examplesTitle">Start with a historical example</h2><div class="example-controls"><div><label for="exampleSelect" data-i18n="chooseExample">Choose a force</label><select id="exampleSelect"></select></div><div><label for="variantSelect" data-i18n="variantLabel">Variant</label><select id="variantSelect"></select></div><button class="primary" id="loadExample" data-i18n="loadExample">Load selected force</button></div></section>
+<div class="builder-layout"><aside class="builder-left"><section class="foch-art" id="fochArtCard" hidden><img src="./foch-front-1916.png" alt=""><h2 data-i18n="fochArtTitle">Front occidental · 1916</h2><p data-i18n="fochArtStory">À la cuisine de campagne, les poilus reprennent des forces avant de retourner en ligne.</p></section><section class="campaign-card" id="campaignCard" aria-live="polite"><div class="campaign-copy"><h2 id="campaignTitle"></h2><p id="campaignStory"></p></div><div class="campaign-art" id="campaignArt" role="img"><img id="campaignPhoto" alt=""></div></section><section class="miniature-summary" id="miniatureSummary" aria-live="polite"><h2 data-i18n="miniatureTitle">Figures to prepare</h2><p data-i18n="miniatureNote">These are recommended unit sizes and can vary. Each unit has one Leader figure, already included in the figure count; musicians, NCOs and standard bearers are optional. A Crewed Weapon uses four crew plus one weapon model.</p><table><thead><tr><th data-i18n="modelType">Model type</th><th data-i18n="unitQty">Units</th><th data-i18n="leaderQty">Leaders</th><th data-i18n="figureQty">Figures</th><th data-i18n="weaponQty">Weapons</th></tr></thead><tbody id="miniatureRows"></tbody><tfoot><tr><td data-i18n="figureTotal">Total figures</td><td id="miniatureUnitTotal">0</td><td id="miniatureLeaderTotal">0</td><td id="miniatureFigureTotal">0</td><td id="miniatureWeaponTotal">0</td></tr></tfoot></table><p id="leaderSummary"></p></section></aside><section class="builder-center"><section id="warnings" aria-live="polite"></section><section id="units"></section></section><aside class="builder-right"><section class="summary" aria-live="polite">
 <div class="metric"><span data-i18n="forceTotal">Force total</span><strong id="total">0 pts</strong></div>
 <div class="metric"><label for="target" data-i18n="targetPoints">Target points</label><input id="target" type="number" min="1" step="1" value="24"><strong id="targetStatus">24 pts</strong></div>
 <div class="metric"><span data-i18n="unitCount">Unit count</span><strong id="unitCount">0</strong></div>
-</section><section class="notes">
+</section><section class="notes" id="baseNotes">
 <h2 data-i18n="notesTitle">Rules scope and source notes</h2>
 <p data-i18n="note1">This tool calculates unit costs for a player-created Field Force. The 24-point target is a convenient default, not a mandatory force size. The published 24-point guidance allows no more than one Crewed Weapon and recommends usually taking no more than one Regular Cavalry unit. The cavalry limit is a recommendation, so it is shown as advice.</p>
 <p data-i18n="note2">Unit costs must remain within the published 2–9 point range. Options are grouped to prevent selecting mutually exclusive alternatives from the same characteristic. Leader traits, theatre rules, scenarios, and game play are outside this builder’s scope.</p>
 <p data-i18n="note3">Builder data transcribed from Daniel Mersey, The Men Who Would Be Kings (Osprey Games, 2016), recommended unit sizes (p. 7), unit profiles and options (pp. 28–33), and 24-point force guidance. Unit strengths are recommendations and may vary.</p>
-</section></aside></div>
+</section><section class="notes" id="fochNotes" hidden><div id="fochNotesContent"></div><label><input id="fochClassic" type="checkbox" checked> <span data-i18n="fochClassicLabel">Scénario classique</span></label></section></aside></div>
 </main>
 <script>
 (function(){
@@ -186,11 +188,12 @@ var EFFECT_FR={"reg_inf|Sharpshooters":"Tir 4+","reg_inf|Poor Shots":"Tir 6","re
 I18N.en.each="each";I18N.fr.each="par unité";I18N.en.remainingOne="point remaining";I18N.en.remainingMany="points remaining";I18N.fr.remainingOne="point restant";I18N.fr.remainingMany="points restants";
 I18N.en.examplesTitle="Start from a historical example";I18N.fr.examplesTitle="Partir d’une force historique";I18N.en.chooseExample="Choose a force";I18N.fr.chooseExample="Choisir une force";I18N.en.loadExample="Load selected force";I18N.fr.loadExample="Charger cette force";I18N.en.exampleHelp="Examples are editable starting points, not required lists. Each uses the printed 24-point composition.";I18N.fr.exampleHelp="Ces exemples sont modifiables et ne sont pas des listes obligatoires. Chacun reprend la composition imprimée à 24 points.";I18N.en.selectExample="Select a force…";I18N.fr.selectExample="Sélectionner une force…";I18N.en.exampleMeta="Example from page {page} · editable";I18N.fr.exampleMeta="Exemple de la page {page} · modifiable";I18N.en.each="each";I18N.fr.each="par unité";
 I18N.en.invalidJson="This JSON is not a Field Force Builder file.";I18N.fr.invalidJson="Ce fichier JSON ne correspond pas au créateur de forces.";
-I18N.en.variantLabel="Variant";I18N.fr.variantLabel="Variante";I18N.en.variant_standard="Printed composition";I18N.fr.variant_standard="Composition imprimée";I18N.en.variant_nnc="NNC option — 2 pts";I18N.fr.variant_nnc="Option NNC — 2 pts";I18N.en.variant_sharpshooters="Sharpshooters upgrade — 2 pts";I18N.fr.variant_sharpshooters="Option Tireurs d’élite — 2 pts";I18N.en.variant_elite="Elite upgrade — +1 pt by profile";I18N.fr.variant_elite="Option Élite — +1 pt selon le profil";I18N.en.variant_cavalry="Regular Cavalry";I18N.fr.variant_cavalry="Cavalerie régulière";I18N.en.variant_crewed="Well Drilled Crewed Weapon";I18N.fr.variant_crewed="Arme servie, équipage bien entraîné";I18N.en.variantEliteNote="Source discrepancy: page 58 prices this Elite alternative at 2 points, but the Regular Infantry profile on page 28 prices Elite at +1. This variant follows the unit profile and totals 23 points.";I18N.fr.variantEliteNote="Divergence de la source : la page 58 chiffre cette option Elite à 2 points, mais le profil d’infanterie régulière p.28 chiffre Elite à +1. Cette variante suit le profil et totalise 23 points.";function tr(k,v){var s=I18N[lang][k]||I18N.en[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.replace("{"+x+"}",v[x])});return s}function groupLabel(x){return I18N[lang]["group_"+x]||I18N.en["group_"+x]||x}function profileLabel(p){return I18N[lang]["profile_"+p.id]||p.name}function optionLabel(p,n){return I18N[lang]["option_"+n]||n}function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=tr(e.dataset.i18n)});$("language").value=lang;document.title=tr("pageTitle");$("backBuilders").href="../?lang="+lang;syncPrintTitle()}var sourceExampleId=null,sourceVariantKey="standard";var rows=[];
+I18N.en.variantLabel="Variant";I18N.fr.variantLabel="Variante";I18N.en.variant_standard="Printed composition";I18N.fr.variant_standard="Composition imprimée";I18N.en.variant_nnc="NNC option — 2 pts";I18N.fr.variant_nnc="Option NNC — 2 pts";I18N.en.variant_sharpshooters="Sharpshooters upgrade — 2 pts";I18N.fr.variant_sharpshooters="Option Tireurs d’élite — 2 pts";I18N.en.variant_elite="Elite upgrade — +1 pt by profile";I18N.fr.variant_elite="Option Élite — +1 pt selon le profil";I18N.en.variant_cavalry="Regular Cavalry";I18N.fr.variant_cavalry="Cavalerie régulière";I18N.en.variant_crewed="Well Drilled Crewed Weapon";I18N.fr.variant_crewed="Arme servie, équipage bien entraîné";I18N.en.variantEliteNote="Source discrepancy: page 58 prices this Elite alternative at 2 points, but the Regular Infantry profile on page 28 prices Elite at +1. This variant follows the unit profile and totals 23 points.";I18N.fr.variantEliteNote="Divergence de la source : la page 58 chiffre cette option Elite à 2 points, mais le profil d’infanterie régulière p.28 chiffre Elite à +1. Cette variante suit le profil et totalise 23 points.";function tr(k,v){var s=I18N[lang][k]||I18N.en[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.replace("{"+x+"}",v[x])});return s}function groupLabel(x){return activeRules==="foch"&&FOCH_GROUPS[x]?FOCH_GROUPS[x][lang]:I18N[lang]["group_"+x]||I18N.en["group_"+x]||x}function profileLabel(p){return p.label?p.label[lang]:I18N[lang]["profile_"+p.id]||p.name}function optionLabel(p,n){if(activeRules==="foch"){var o=fochOption(p,n);return o?o.label[lang]:n}return I18N[lang]["option_"+n]||n}function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=tr(e.dataset.i18n)});$("language").value=lang;document.title=tr("pageTitle");$("backBuilders").href="../?lang="+lang;syncPrintTitle()}var sourceExampleId=null,sourceVariantKey="standard";var rows=[];
 var $=function(id){return document.getElementById(id)};
 function profile(id){return profiles.find(function(p){return p.id===id})||profiles[0]}
-function rowCost(r){var p=profile(r.profile), n=p.base;Object.keys(r.options||{}).forEach(function(g){var group=p.groups.find(function(x){return x[0]===g});if(!group)return;var op=group[1].find(function(x){return x.n===r.options[g]});if(op)n+=op.d});return n}
+function rowCost(r){var p=profile(r.profile), n=p.base;if(p.id==="foch_tank"){var l=fochLoadout(r);n+=2*l.automatic+2*l.light+3*l.heavy}Object.keys(r.options||{}).forEach(function(g){var group=p.groups.find(function(x){return x[0]===g});if(!group)return;var op=group[1].find(function(x){return x.n===r.options[g]});if(op)n+=op.d});return n}
 function effectFor(profileId,name){
+ if(activeRules==="foch"){var o=fochOption(profileId,name);return o?o.effect[lang]:""}
  var map={
   "reg_inf|Sharpshooters":"Firing 4+","reg_inf|Poor Shots":"Firing 6","reg_inf|Elite":"Discipline +2","reg_inf|Unenthusiastic":"Discipline 0","reg_inf|Fierce":"Fighting 4+","reg_inf|Mounted Infantry":"Speed 8″; free Move replaces free Fire; no Close Order or cavalry Follow Up","reg_inf|Poorly Armed":"Obsolete rifle",
   "reg_cav|Elite":"Discipline +2","reg_cav|Unenthusiastic":"Discipline 0","reg_cav|Lancers":"Two dice per figure when attacking","reg_cav|Guard Regiments":"Two dice per figure when attacking","reg_cav|Poorly Armed":"Obsolete carbine",
@@ -203,14 +206,15 @@ function effectFor(profileId,name){
  var k=profileId+"|"+name;return lang==="fr"?(EFFECT_FR[k]||map[k]||""):(map[k]||"");
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function printStatsTable(p){
- var textStats=lang==="fr"?(STATS_FR[p.id]||p.stats):p.stats,parts=textStats.split(" · ");
+function printStatsTable(p,r){
+ var textStats=displayStats(p,r),parts=textStats.split(" · ");
  var labels=lang==="fr"?["Vitesse","Tir","Combat","Discipline","Armement"]:["Speed","Firing","Fighting","Discipline","Armament"];
  var headings=labels.map(function(label){return "<th>"+label+"</th>"}).join("");
  var values=labels.map(function(label,i){var value=i<4?(parts[i]||"").replace(/^[^ ]+\s/,""):(parts.slice(4).join(" · ")||"—");return "<td>"+escapeHtml(value)+"</td>"}).join("");
  return '<table class="game-stats"><thead><tr>'+headings+'</tr></thead><tbody><tr>'+values+'</tr></tbody></table>';
 }
 function renderMiniatureSummary(){
+ if(activeRules==="foch"){renderFochSummary();return}
  var groups={},leaders=0,totalFigures=0,totalWeapons=0;
  rows.forEach(function(r){
   var p=profile(r.profile),key,figuresPerUnit,weaponPerUnit=0;
@@ -234,19 +238,21 @@ function render(){
   var groups=p.groups.map(function(g){var choices='<option value="">'+tr("noOption")+'</option>'+g[1].map(function(o){var current=r.options[g[0]]===o.n;return '<option value="'+escapeHtml(o.n)+'" '+(current?'selected':'')+'>'+escapeHtml(optionLabel(p.id,o.n))+(effectFor(p.id,o.n)?' — '+escapeHtml(effectFor(p.id,o.n)):'')+(o.d>0?' (+'+o.d+')':o.d<0?' ('+o.d+')':'')+'</option>'}).join("");return '<div class="upgrade"><label>'+escapeHtml(groupLabel(g[0]))+'</label><select data-group="'+escapeHtml(g[0])+'" data-row="'+i+'">'+choices+'</select></div>'}).join("");
   var selected=[];p.groups.forEach(function(g){var name=r.options[g[0]];if(!name)return;var option=g[1].find(function(o){return o.n===name});if(!option)return;var delta=option.d>0?" (+"+option.d+" pts)":option.d<0?" ("+option.d+" pts)":"";var effect=effectFor(p.id,name);selected.push("<li><strong>"+escapeHtml(groupLabel(g[0]))+" — "+escapeHtml(optionLabel(p.id,name))+"</strong>"+delta+(effect?": "+escapeHtml(effect):"")+"</li>")});
   var details=selected.length?'<div class="selected-option-details"><strong>'+tr("selectedOptions")+'</strong><ul>'+selected.join("")+'</ul></div>':'';
-  card.innerHTML='<div class="unit-head"><h2>'+tr('unit')+' '+(i+1)+' · '+escapeHtml(profileLabel(p))+'</h2><strong>'+tr("baseCost")+': '+p.base+' pts · '+tr("unitCost")+': '+rowCost(r)+' pts</strong></div><div class="row"><div class="field profile"><label>'+tr('profile')+'</label><select class="profileSelect" data-row="'+i+'">'+opts+'</select></div><div class="field"><label>'+tr("baseCost")+'</label><input value="'+p.base+' pts" disabled></div><div class="remove"><button class="danger removeUnit" data-row="'+i+'">'+tr('remove')+'</button></div></div><p class="unit-stats">'+escapeHtml(lang==="fr"?(STATS_FR[p.id]||p.stats):p.stats)+'</p>'+printStatsTable(p)+'<div class="upgrades">'+groups+'</div>'+details;
+  card.innerHTML='<div class="unit-head"><h2>'+tr('unit')+' '+(i+1)+' · '+escapeHtml(profileLabel(p))+'</h2><strong>'+tr("baseCost")+': '+p.base+' pts · '+tr("unitCost")+': '+rowCost(r)+' pts</strong></div><div class="row"><div class="field profile"><label>'+tr('profile')+'</label><select class="profileSelect" data-row="'+i+'">'+opts+'</select></div><div class="field"><label>'+tr("baseCost")+'</label><input value="'+p.base+' pts" disabled></div><div class="remove"><button class="danger removeUnit" data-row="'+i+'">'+tr('remove')+'</button></div></div><p class="unit-stats">'+escapeHtml(displayStats(p,r))+'</p>'+printStatsTable(p,r)+'<div class="upgrades">'+groups+'</div>'+details;
+  if(activeRules==="foch")addFochExtras(card,r,i,p);
   host.appendChild(card);
  });
- host.querySelectorAll(".profileSelect").forEach(function(el){el.onchange=function(){detachExampleForCustomEdit();var r=rows[+el.dataset.row];r.profile=el.value;r.options={};render();syncPrintTitle();persist()}});
+ host.querySelectorAll(".profileSelect").forEach(function(el){el.onchange=function(){detachExampleForCustomEdit();var r=rows[+el.dataset.row];r.profile=el.value;r.options={};delete r.loadout;delete r.leadershipRoll;render();syncPrintTitle();persist()}});
  host.querySelectorAll(".upgrade select").forEach(function(el){el.onchange=function(){detachExampleForCustomEdit();var r=rows[+el.dataset.row],g=el.dataset.group;if(el.value)r.options[g]=el.value;else delete r.options[g];render();syncPrintTitle();persist()}});
  host.querySelectorAll(".removeUnit").forEach(function(el){el.onclick=function(){detachExampleForCustomEdit();rows.splice(+el.dataset.row,1);render();syncPrintTitle();persist()}});
- var total=rows.reduce(function(a,r){return a+rowCost(r)},0),target=Math.max(1,parseInt($("target").value,10)||24);
+ var total=rows.reduce(function(a,r){return a+rowCost(r)},0),target=Math.max(1,parseInt($("target").value,10)||defaultTarget());
  $("total").textContent=total+" pts";$("targetStatus").textContent=target+" pts"+(total===target?" · "+tr("reached"):total<target?" · "+(target-total)+" "+(target-total===1?tr("remainingOne"):tr("remainingMany")):" · "+(total-target)+" "+tr("over"));$("unitCount").textContent=rows.length;
- var warnings=[];rows.forEach(function(r,i){var c=rowCost(r);if(c<2||c>9)warnings.push({bad:true,text:tr("badUnitCost",{n:i+1,cost:c})})});
+ var warnings=[];
+ if(activeRules==="foch"){warnings=fochWarnings(target)}else{rows.forEach(function(r,i){var c=rowCost(r);if(c<2||c>9)warnings.push({bad:true,text:tr("badUnitCost",{n:i+1,cost:c})})});
  var crewCount=rows.reduce(function(a,r){return a+(profile(r.profile).kind==="crew"?1:0)},0);
  if(target===24&&crewCount>1)warnings.push({bad:true,text:tr("crewWarning")});
  var regCavCount=rows.reduce(function(a,r){return a+(profile(r.profile).kind==="regcav"?1:0)},0);
- if(target===24&&regCavCount>1)warnings.push({bad:false,text:tr("cavalryWarning")});
+ if(target===24&&regCavCount>1)warnings.push({bad:false,text:tr("cavalryWarning")});}
  $("warnings").innerHTML=warnings.map(function(w){return '<div class="notice '+(w.bad?'error':'')+'">'+escapeHtml(w.text)+'</div>'}).join("")+(warnings.length?"":'<p class="ok">'+tr("noWarnings")+'</p>');
  renderMiniatureSummary();
 }
@@ -273,16 +279,629 @@ $("loadExample").onclick=function(){
  updateExampleMeta();updateCampaignCard(ex);render();persist();
 };
 function persist(){}
-function snapshot(){return {format:"tmwbwk-field-force",version:1,name:$("forceName").value,target:parseInt($("target").value,10)||24,sourceExampleId:sourceExampleId,sourceVariantKey:sourceVariantKey,units:rows.map(function(r){return {profile:r.profile,qty:1,options:r.options}})}}
-function importData(data){if(!data||data.format!=="tmwbwk-field-force"||!Array.isArray(data.units))throw new Error(tr("invalidJson"));sourceExampleId=examples.some(function(e){return e.id===data.sourceExampleId})?data.sourceExampleId:null;sourceVariantKey=sourceExampleId?(data.sourceVariantKey||"standard"):"standard";$("forceName").value=String(data.name||"");$("target").value=Math.max(1,parseInt(data.target,10)||24);rows=[];data.units.forEach(function(x){var valid=profiles.some(function(p){return p.id===x.profile}),profileId=valid?x.profile:profiles[0].id,qty=Math.max(1,parseInt(x.qty,10)||1),options=x.options&&typeof x.options==="object"?x.options:{};for(var n=0;n<qty;n++)rows.push({profile:profileId,qty:1,options:Object.assign({},options)})});$("exampleSelect").value=sourceExampleId||"";fillVariants();if(sourceExampleId)$("variantSelect").value=sourceVariantKey;updateExampleMeta();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));render();syncPrintTitle();persist()}
-function syncPrintTitle(){$("printTitle").textContent=$("forceName").value.trim()||tr("untitledForce")}
+function snapshot(){return {format:"tmwbwk-field-force",version:1,ruleset:activeRules,name:$("forceName").value,target:parseInt($("target").value,10)||defaultTarget(),classic:$("fochClassic").checked,sourceExampleId:sourceExampleId,sourceVariantKey:sourceVariantKey,units:rows.map(function(r){return {profile:r.profile,qty:1,options:r.options,loadout:r.loadout,leadershipRoll:r.leadershipRoll}})}}
+function importData(data){
+ if(!data||data.format!=="tmwbwk-field-force"||!Array.isArray(data.units))throw new Error(tr("invalidJson"));
+ var rule=data.ruleset||"tmwwbk";if(rule!=="tmwwbk"&&rule!=="foch")throw new Error(tr("invalidJson"));
+ var available=rule==="foch"?FOCH_PROFILES:baseProfiles;
+ if(data.units.some(function(x){return !x||!available.some(function(p){return p.id===x.profile})}))throw new Error(tr("invalidJson"));
+ switchRules(rule);
+ sourceExampleId=rule==="tmwwbk"&&examples.some(function(e){return e.id===data.sourceExampleId})?data.sourceExampleId:null;
+ sourceVariantKey=sourceExampleId?(data.sourceVariantKey||"standard"):"standard";
+ $("forceName").value=String(data.name||"");$("target").value=Math.max(1,parseInt(data.target,10)||defaultTarget());
+ $("fochClassic").checked=data.classic!==false;rows=[];
+ data.units.forEach(function(x){
+  var qty=Math.max(1,Math.min(1000,parseInt(x.qty,10)||1)),p=profile(x.profile),options={};
+  p.groups.forEach(function(g){if(x.options&&g[1].some(function(o){return o.n===x.options[g[0]]}))options[g[0]]=x.options[g[0]]});
+  for(var n=0;n<qty;n++)rows.push({profile:p.id,qty:1,options:Object.assign({},options),loadout:x.loadout,leadershipRoll:validRoll(x.leadershipRoll)});
+ });
+ $("exampleSelect").value=sourceExampleId||"";fillVariants();if(sourceExampleId)$("variantSelect").value=sourceVariantKey;
+ updateExampleMeta();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));render();syncPrintTitle();persist();
+}
+function syncPrintTitle(){$("printTitle").textContent=($("forceName").value.trim()||tr("untitledForce"))+(activeRules==="foch"?" · Foch":"")}
 function detachExampleForCustomEdit(){if(!sourceExampleId)return;var ex=examples.find(function(x){return x.id===sourceExampleId}),name=ex&&(EXAMPLE_NAMES[ex.id][lang]||EXAMPLE_NAMES[ex.id].en);if(name&&$("forceName").value===name)$("forceName").value="";sourceExampleId=null;sourceVariantKey="standard";$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);syncPrintTitle()}
-$("newForce").onclick=function(){rows=[];sourceExampleId=null;sourceVariantKey="standard";$("forceName").value="";$("target").value=24;$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);render();syncPrintTitle();persist();window.scrollTo({top:0,behavior:"smooth"})};
-$("addUnit").onclick=function(){detachExampleForCustomEdit();rows.push({profile:"reg_inf",qty:1,options:{}});render();syncPrintTitle();persist()};
+$("newForce").onclick=function(){rows=[];sourceExampleId=null;sourceVariantKey="standard";$("forceName").value="";$("target").value=defaultTarget();$("fochClassic").checked=true;$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);render();syncPrintTitle();persist();window.scrollTo({top:0,behavior:"smooth"})};
+$("addUnit").onclick=function(){detachExampleForCustomEdit();rows.push({profile:profiles[0].id,qty:1,options:{}});render();syncPrintTitle();persist()};
 $("forceName").oninput=function(){syncPrintTitle();persist()};$("target").oninput=function(){render();persist()};
 $("saveJson").onclick=function(){var blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(($("forceName").value||"field-force").trim().replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"field-force")+".json";a.click();URL.revokeObjectURL(a.href)};
 $("loadJson").onclick=function(){$("fileInput").click()};
 $("fileInput").onchange=function(e){var f=e.target.files[0];if(!f)return;var reader=new FileReader();reader.onload=function(){try{importData(JSON.parse(reader.result))}catch(err){alert(err.message)}};reader.readAsText(f);e.target.value=""};
+
+/* Foch, Pierre Aymeric. Rules data and interpretation choices are kept together here. */
+var activeRules="tmwwbk",baseProfiles=profiles,FOCH_PROFILES=[
+  {
+    "id": "foch_inf",
+    "name": "Infantry",
+    "label": {
+      "fr": "Infanterie",
+      "en": "Infantry"
+    },
+    "base": 6,
+    "kind": "fochInf",
+    "values": [
+      "6″",
+      "5+",
+      "5+",
+      "+1",
+      "Fusils à verrou",
+      "Bolt action rifles"
+    ],
+    "groups": [
+      [
+        "Quality",
+        [
+          {
+            "n": "Veteran",
+            "label": {
+              "fr": "Vétérans",
+              "en": "Veterans"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Discipline +2",
+              "en": "Discipline +2"
+            }
+          },
+          {
+            "n": "Demoralised",
+            "label": {
+              "fr": "Démoralisés",
+              "en": "Demoralised"
+            },
+            "d": -1,
+            "effect": {
+              "fr": "Discipline 0",
+              "en": "Discipline 0"
+            }
+          }
+        ]
+      ],
+      [
+        "Combat",
+        [
+          {
+            "n": "Fierce",
+            "label": {
+              "fr": "Féroces",
+              "en": "Fierce"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Combat 4+",
+              "en": "Fighting 4+"
+            }
+          },
+          {
+            "n": "Green",
+            "label": {
+              "fr": "Bleusaille",
+              "en": "Green"
+            },
+            "d": -1,
+            "effect": {
+              "fr": "Combat 6",
+              "en": "Fighting 6"
+            }
+          },
+          {
+            "n": "Storm",
+            "label": {
+              "fr": "Stosstruppen / Nettoyeurs de tranchées",
+              "en": "Storm troops"
+            },
+            "d": 2,
+            "effect": {
+              "fr": "Combat 3+",
+              "en": "Fighting 3+"
+            }
+          }
+        ]
+      ],
+      [
+        "Accuracy",
+        [
+          {
+            "n": "Sharpshooters",
+            "label": {
+              "fr": "Tireurs émérites",
+              "en": "Sharpshooters"
+            },
+            "d": 2,
+            "effect": {
+              "fr": "Tir 4+",
+              "en": "Firing 4+"
+            }
+          }
+        ]
+      ],
+      [
+        "Support",
+        [
+          {
+            "n": "Automatic",
+            "label": {
+              "fr": "Soutien automatique",
+              "en": "Automatic support"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Équipe de soutien de 2 figurines",
+              "en": "Two figure support team"
+            }
+          },
+          {
+            "n": "AntiVehicle",
+            "label": {
+              "fr": "Soutien antichar",
+              "en": "Anti-vehicle support"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Équipe de soutien de 2 figurines",
+              "en": "Two figure support team"
+            }
+          },
+          {
+            "n": "RifleGrenade",
+            "label": {
+              "fr": "Grenades à fusil",
+              "en": "Rifle grenades"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "3 figurines équipées",
+              "en": "3 equipped figures"
+            }
+          },
+          {
+            "n": "Flame",
+            "label": {
+              "fr": "Lance-flammes",
+              "en": "Flame team"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Équipe de soutien de 2 figurines",
+              "en": "Two figure support team"
+            }
+          }
+        ]
+      ],
+      [
+        "Grenades",
+        [
+          {
+            "n": "Grenades",
+            "label": {
+              "fr": "Grenades",
+              "en": "Grenades"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Protection annulée au corps à corps contre une unité retranchée",
+              "en": "Entrenched protection cancelled in close combat"
+            }
+          }
+        ]
+      ]
+    ],
+    "figures": 12,
+    "rule": {
+      "fr": "Les grenades à fusil et l’équipe de soutien sont intégrées à l’unité.",
+      "en": "Rifle grenades and support teams are part of the unit."
+    }
+  },
+  {
+    "id": "foch_cav",
+    "name": "Cavalry",
+    "label": {
+      "fr": "Cavalerie",
+      "en": "Cavalry"
+    },
+    "base": 6,
+    "kind": "fochCav",
+    "values": [
+      "10″",
+      "5+",
+      "4+",
+      "+1",
+      "Mousquetons",
+      "Carbines"
+    ],
+    "groups": [
+      [
+        "CavalryArmour",
+        [
+          {
+            "n": "Cuirass",
+            "label": {
+              "fr": "Cuirassiers",
+              "en": "Cuirassiers"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Protection au corps à corps +1",
+              "en": "Close combat protection +1"
+            }
+          }
+        ]
+      ],
+      [
+        "CavalryLance",
+        [
+          {
+            "n": "Lance",
+            "label": {
+              "fr": "Lance / garde",
+              "en": "Lance / guard"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Valeur de combat améliorée de 1",
+              "en": "Fighting value improved by 1"
+            }
+          }
+        ]
+      ],
+      [
+        "Accuracy",
+        [
+          {
+            "n": "Sharpshooters",
+            "label": {
+              "fr": "Tireurs émérites",
+              "en": "Sharpshooters"
+            },
+            "d": 2,
+            "effect": {
+              "fr": "Tir 4+",
+              "en": "Firing 4+"
+            }
+          }
+        ]
+      ]
+    ],
+    "figures": 12,
+    "rule": {
+      "fr": "Démontée, l’unité ne peut plus remonter pendant la partie.",
+      "en": "Once dismounted, the unit cannot remount during the game."
+    }
+  },
+  {
+    "id": "foch_sniper",
+    "name": "Sniper",
+    "label": {
+      "fr": "Tireur isolé",
+      "en": "Sniper"
+    },
+    "base": 2,
+    "kind": "fochSingle",
+    "values": [
+      "6″",
+      "2+",
+      "5+",
+      "+2",
+      "Fusil à verrou",
+      "Bolt action rifle"
+    ],
+    "groups": [],
+    "figures": 1,
+    "rule": {
+      "fr": "Figurine seule. Peut choisir sa cible dans une unité. Une touche suffit pour une perte. Couvert augmenté de 1 même à découvert. Portée longue de 36″.",
+      "en": "Single figure. May select a target within a unit. One hit causes a casualty. Cover increased by 1 even in the open. Long range 36″."
+    }
+  },
+  {
+    "id": "foch_auto",
+    "name": "Armoured car",
+    "label": {
+      "fr": "Automitrailleuse",
+      "en": "Armoured car"
+    },
+    "base": 5,
+    "kind": "fochVehicle",
+    "values": [
+      "8″",
+      "5+",
+      "—",
+      "0",
+      "1 mitrailleuse",
+      "1 machine gun"
+    ],
+    "groups": [
+      [
+        "Configuration",
+        [
+          {
+            "n": "Second",
+            "label": {
+              "fr": "Seconde arme",
+              "en": "Second mount"
+            },
+            "d": 3,
+            "effect": {
+              "fr": "Configuration à 2 armes, total de base 8 pts",
+              "en": "Two mounts, base total 8 pts"
+            }
+          }
+        ]
+      ],
+      [
+        "Quality",
+        [
+          {
+            "n": "VehicleVeteran",
+            "label": {
+              "fr": "Vétéran",
+              "en": "Veteran"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Discipline +1",
+              "en": "Discipline +1"
+            }
+          }
+        ]
+      ]
+    ],
+    "figures": 0,
+    "rule": {
+      "fr": "Blindage 3, 4 points de coque. Chaque perte de coque réduit le mouvement et les dés de tir. Test de discipline avec malus de 1 en terrain difficile pour les ordres concernés. Le corps à corps utilise le tir avec protection de la cible augmentée de 1.",
+      "en": "Armour 3, 4 hull points. Hull losses reduce movement and firing dice. Difficult terrain applies a discipline penalty of 1 for the relevant orders. Close combat uses firing with target protection increased by 1."
+    }
+  },
+  {
+    "id": "foch_tank",
+    "name": "Tank",
+    "label": {
+      "fr": "Char",
+      "en": "Tank"
+    },
+    "base": 4,
+    "kind": "fochTank",
+    "values": [
+      "5″",
+      "5+",
+      "—",
+      "0",
+      "Selon configuration",
+      "As configured"
+    ],
+    "groups": [
+      [
+        "Quality",
+        [
+          {
+            "n": "VehicleVeteran",
+            "label": {
+              "fr": "Vétéran",
+              "en": "Veteran"
+            },
+            "d": 1,
+            "effect": {
+              "fr": "Discipline +1",
+              "en": "Discipline +1"
+            }
+          }
+        ]
+      ]
+    ],
+    "figures": 0,
+    "rule": {
+      "fr": "Blindage 4, 4 points de coque. Chaque perte de coque réduit le mouvement et les dés de tir. Test de discipline avec malus de 1 en terrain difficile pour les ordres concernés. Le corps à corps utilise le tir avec protection de la cible augmentée de 1.",
+      "en": "Armour 4, 4 hull points. Hull losses reduce movement and firing dice. Difficult terrain applies a discipline penalty of 1 for the relevant orders. Close combat uses firing with target protection increased by 1."
+    }
+  },
+  {
+    "id": "foch_mg",
+    "name": "Machine gun team",
+    "label": {
+      "fr": "Mitrailleuse",
+      "en": "Machine gun team"
+    },
+    "base": 7,
+    "kind": "fochCrew",
+    "values": [
+      "6″",
+      "4+",
+      "5+",
+      "+1",
+      "Mitrailleuse",
+      "Machine gun"
+    ],
+    "groups": [],
+    "figures": 4,
+    "rule": {
+      "fr": "Pièce et 4 servants.",
+      "en": "Piece and 4 crew."
+    }
+  },
+  {
+    "id": "foch_mortar",
+    "name": "Mortar team",
+    "label": {
+      "fr": "Mortier",
+      "en": "Mortar team"
+    },
+    "base": 4,
+    "kind": "fochCrew",
+    "values": [
+      "6″",
+      "5+",
+      "5+",
+      "+1",
+      "Mortier",
+      "Mortar"
+    ],
+    "groups": [],
+    "figures": 4,
+    "rule": {
+      "fr": "Pièce et 4 servants.",
+      "en": "Piece and 4 crew."
+    }
+  },
+  {
+    "id": "foch_gun",
+    "name": "Light gun",
+    "label": {
+      "fr": "Canon léger",
+      "en": "Light gun"
+    },
+    "base": 5,
+    "kind": "fochCrew",
+    "values": [
+      "4″",
+      "4+",
+      "5+",
+      "+1",
+      "Canon léger",
+      "Light gun"
+    ],
+    "groups": [
+      [
+        "Configuration",
+        [
+          {
+            "n": "Heavy",
+            "label": {
+              "fr": "Version lourde",
+              "en": "Heavy version"
+            },
+            "d": 2,
+            "effect": {
+              "fr": "Coût de base 7 pts",
+              "en": "Base cost 7 pts"
+            }
+          }
+        ]
+      ]
+    ],
+    "figures": 4,
+    "rule": {
+      "fr": "Pièce et 4 servants. Version légère ou lourde.",
+      "en": "Piece and 4 crew. Light or heavy version."
+    }
+  }
+],FOCH_GROUPS={"Quality":{"fr":"Qualité","en":"Quality"},"Combat":{"fr":"Combat","en":"Combat"},"Accuracy":{"fr":"Précision","en":"Accuracy"},"Support":{"fr":"Soutien","en":"Support"},"Grenades":{"fr":"Grenades","en":"Grenades"},"CavalryArmour":{"fr":"Protection de cavalerie","en":"Cavalry protection"},"CavalryLance":{"fr":"Type de cavalerie","en":"Cavalry type"},"Configuration":{"fr":"Configuration","en":"Configuration"}},ruleStates={};
+var fochI18n={"fr":{"rulesetLabel":"Règle","rulesBase":"The Men Who Would Be Kings","rulesFoch":"Foch · Première Guerre mondiale","fochClassicLabel":"Scénario classique"},"en":{"rulesetLabel":"Rules","rulesBase":"The Men Who Would Be Kings","rulesFoch":"Foch · World War I","fochClassicLabel":"Classic scenario"}};
+Object.assign(fochI18n.fr,{fochArtTitle:"Front occidental · 1916",fochArtStory:"À la cuisine de campagne, les poilus reprennent des forces avant de retourner en ligne."});Object.assign(fochI18n.en,{fochArtTitle:"Western Front · 1916",fochArtStory:"At the field kitchen, French soldiers rest before returning to the line."});
+["fr","en"].forEach(function(l){Object.assign(I18N[l],fochI18n[l])});
+function defaultTarget(){return activeRules==="foch"?36:24}
+function fochOption(id,name){
+ var p=FOCH_PROFILES.find(function(x){return x.id===id});
+ if(!p)return null;
+ for(var g of p.groups){var o=g[1].find(function(x){return x.n===name});if(o)return o}
+ return null;
+}
+function displayStats(p,r){
+ if(!p.values)return lang==="fr"?(STATS_FR[p.id]||p.stats):p.stats;
+ var v=p.values,fr=lang==="fr",arm=v[fr?4:5];
+ if(r&&p.id==="foch_gun"&&r.options.Configuration==="Heavy")arm=fr?"Canon lourd":"Heavy gun";
+ if(r&&p.id==="foch_auto"&&r.options.Configuration==="Second")arm=fr?"2 mitrailleuses":"2 machine guns";
+ if(r&&p.id==="foch_tank"){var l=fochLoadout(r);arm=ft("Automatiques ","Automatic ")+l.automatic+" · "+ft("Légers ","Light ")+l.light+" · "+ft("Lourds ","Heavy ")+l.heavy}
+ return (fr?"Vitesse ":"Speed ")+v[0]+" · "+(fr?"Tir ":"Firing ")+v[1]+" · "+(fr?"Combat ":"Fighting ")+v[2]+" · Discipline "+v[3]+" · "+arm;
+}
+function fochLoadout(r){
+ var l=r.loadout||{automatic:0,light:1,heavy:0},out={};
+ ["automatic","light","heavy"].forEach(function(k){var n=Number(l[k]);out[k]=Number.isFinite(n)?Math.max(0,Math.min(99,Math.floor(n))):0});
+ return out;
+}
+function validRoll(n){n=Number(n);return Number.isInteger(n)&&n>=1&&n<=6?n:null}
+function leadershipValue(n){return n===1?"8+":n<=3?"7+":n<=5?"6+":"5+"}
+function ft(fr,en){return lang==="fr"?fr:en}
+function addFochExtras(card,r,i,p){
+ var box=document.createElement("div");box.className="foch-extra";
+ var rule=p.rule[lang];if(rule){var desc=document.createElement("p");desc.textContent=rule;box.appendChild(desc)}
+ if(p.id==="foch_tank"){
+  var fields=document.createElement("div");fields.className="foch-fields foch-controls";
+  var l=fochLoadout(r);
+  [["automatic",ft("Automatiques (+2)","Automatic (+2)")],["light",ft("Légers (+2)","Light (+2)")],["heavy",ft("Lourds (+3)","Heavy (+3)")]].forEach(function(pair){
+   var label=document.createElement("label");label.textContent=pair[1];
+   var input=document.createElement("input");input.type="number";input.min="0";input.max="99";input.step="1";input.value=l[pair[0]];
+   input.onchange=function(){var next=fochLoadout(r);next[pair[0]]=Number(input.value);r.loadout=fochLoadout({loadout:next});render();persist()};
+   label.appendChild(input);fields.appendChild(label);
+  });box.appendChild(fields);
+ }
+ var controls=document.createElement("div");controls.className="foch-controls foch-fields";
+ var label=document.createElement("label");label.textContent=ft("Commandement du sous-officier, si applicable","NCO leadership, if applicable");
+ var select=document.createElement("select"),blank=document.createElement("option");blank.value="";blank.textContent=ft("Non attribué","Not assigned");select.appendChild(blank);
+ for(var d=1;d<=6;d++){var o=document.createElement("option");o.value=d;o.textContent="D6 "+d+" → "+leadershipValue(d);select.appendChild(o)}
+ select.value=validRoll(r.leadershipRoll)||"";select.onchange=function(){r.leadershipRoll=validRoll(select.value);render();persist()};
+ label.appendChild(select);controls.appendChild(label);
+ var roll=document.createElement("button");roll.type="button";roll.textContent=ft("Lancer le D6","Roll D6");roll.onclick=function(){r.leadershipRoll=1+Math.floor(Math.random()*6);render();persist()};controls.appendChild(roll);box.appendChild(controls);
+ var value=validRoll(r.leadershipRoll);if(value){var result=document.createElement("p");result.textContent=ft("Commandement","Leadership")+" "+leadershipValue(value)+" (D6 "+value+")";box.appendChild(result)}
+ card.appendChild(box);
+}
+function fochWarnings(target){
+ var w=[],classic=$("fochClassic").checked,counts={};
+ if(target<36||target>48)w.push({bad:false,text:ft("Foch conseille 36 à 48 points. Adapter les objectifs du scénario à la force choisie.","Foch suggests 36 to 48 points. Adjust scenario objectives to the chosen force.")});
+ rows.forEach(function(r,i){
+  var p=profile(r.profile);counts[p.id]=(counts[p.id]||0)+1;
+  if(p.id==="foch_tank"){var l=fochLoadout(r);if(l.automatic+l.light+l.heavy===0)w.push({bad:false,text:ft("Char sans équipement configuré, unité ","Tank without configured equipment, unit ")+(i+1)})}
+ });
+ if(classic)Object.keys(counts).forEach(function(id){
+  var p=profile(id);
+  if(p.kind!=="fochInf"&&counts[id]>1)w.push({bad:false,text:ft("Scénario classique, plusieurs unités de type ","Classic scenario, multiple units of type ")+profileLabel(p)+ft(". Vérifier la limite d’un exemplaire par type.",". Review the one-per-type limit.")});
+ });
+ return w;
+}
+function renderFochSummary(){
+ var groups={},leaders=0,figures=0,equipment=0;
+ rows.forEach(function(r){
+  var p=profile(r.profile),g=groups[p.id]||(groups[p.id]={p:p,units:0,leaders:0,figures:0,equipment:0});
+  var lead=p.figures>1?1:0,eq=p.kind==="fochCrew"||p.kind==="fochVehicle"||p.kind==="fochTank"?1:0;
+  if(p.id==="foch_inf"&&r.options.Support&&r.options.Support!=="RifleGrenade"&&r.options.Support!=="Flame")eq=1;
+  g.units++;g.leaders+=lead;g.figures+=p.figures;g.equipment+=eq;leaders+=lead;figures+=p.figures;equipment+=eq;
+ });
+ $("miniatureRows").innerHTML=Object.keys(groups).map(function(k){var g=groups[k];return "<tr><td>"+escapeHtml(profileLabel(g.p))+"</td><td>"+g.units+"</td><td>"+g.leaders+"</td><td>"+g.figures+"</td><td>"+g.equipment+"</td></tr>"}).join("")||'<tr><td colspan="5">'+tr("noMiniatures")+'</td></tr>';
+ $("miniatureUnitTotal").textContent=rows.length;$("miniatureLeaderTotal").textContent=leaders;$("miniatureFigureTotal").textContent=figures;$("miniatureWeaponTotal").textContent=equipment;
+ document.querySelector('[data-i18n="miniatureNote"]').textContent=ft("Effectifs de Foch. Les chefs des unités de plusieurs figurines sont comptés dans leur effectif. Les véhicules et pièces sont comptés à part dans le matériel.","Foch unit sizes. Leaders of units with multiple figures are included in their strength. Vehicles and pieces are counted separately as equipment.");
+ document.querySelector('th[data-i18n="weaponQty"]').textContent=ft("Matériel","Equipment");
+ $("leaderSummary").textContent=ft("Chefs inclus dans les figurines des unités collectives.","Leaders are included in the figures of multi-figure units.");
+ renderFochNotes();
+}
+function renderFochNotes(){
+ var items=ft([
+ "Source : Foch, adaptation de Pierre Aymeric, 4 pages. Les valeurs sont celles du document lorsque précisées.",
+ "Objectif proposé de 36 points. La plage de 36 à 48 points est indicative. Les objectifs de scénario ne sont pas recalculés automatiquement.",
+ "Automitrailleuse : coûts de 5 ou 8 points du profil. La formule générale donnerait 6 points pour la première configuration. Char : base 4, puis +2 ou +3 selon la catégorie choisie. Le choix reste à confirmer avec l’auteur.",
+ "Les options de protection et de type de cavalerie sont indépendantes dans le builder, faute d’interdiction explicite dans Foch.",
+ "Une seule équipe de soutien par unité d’infanterie est proposée, en plus de l’option grenades. Chaque option de soutien coûte 1 point par hypothèse. Les équipes remplacent des figurines existantes.",
+ "Le coût des canons légers et lourds suit le profil à 5 et 7 points. Le second équipement de l’automitrailleuse porte son coût de 5 à 8 points.",
+ "Les chefs des unités collectives sont comptés dans l’effectif. Le commandement est saisi ou tiré sur D6 si applicable. La table donne 1 → 8+, 2–3 → 7+, 4–5 → 6+, 6 → 5+.",
+ "La limite du scénario classique est interprétée comme un exemplaire par type hors infanterie. Les avertissements peuvent être désactivés pour un autre scénario.",
+ "Les actions gratuites, le terrain, les pertes de coque et les effets en partie restent à appliquer à la table. Le builder ne simule pas la partie."
+ ],[
+ "Source: Foch, adaptation by Pierre Aymeric, 4 pages. Values follow the document where specified.",
+ "Suggested target: 36 points. The 36–48 range is advisory. Scenario objectives are not automatically recalculated.",
+ "Armoured car: the profile costs of 5 or 8 points are used. The general formula would give 6 for the first configuration. Tanks use base 4 plus 2 or 3 per selected category. Confirm this interpretation with the author.",
+ "Cavalry protection and type may be combined because Foch does not explicitly prohibit it.",
+ "One support team per infantry unit is offered, alongside grenades. Each support option is assumed to cost 1 point. Teams replace existing figures.",
+ "Light and heavy gun costs follow the profiles at 5 and 7 points. The second armoured car mount raises its cost from 5 to 8 points.",
+ "Leaders of multi-figure units are included in their strength. NCO leadership can be entered or rolled on D6 where applicable. The table gives 1 → 8+, 2–3 → 7+, 4–5 → 6+, 6 → 5+.",
+ "The classic scenario limit is interpreted as one of each non-infantry type. Warnings can be disabled for other scenarios.",
+ "Free actions, terrain, hull losses and other play effects are resolved at the table. The builder does not simulate play."
+ ]);
+ $("fochNotesContent").innerHTML="<h2>"+ft("Foch — règles et conventions","Foch — rules and conventions")+"</h2><ul class='foch-note-list'>"+items.map(function(t){return "<li>"+escapeHtml(t)+"</li>"}).join("")+"</ul><p>"+ft("Actions gratuites indiquées par Foch : infanterie, tir et mise en alerte ; cavalerie, attaque et mise en alerte ; soutien et véhicules, mise en alerte.","Foch lists free actions as follows: infantry, Fire and Stand to; cavalry, Attack and Stand to; support and vehicles, Stand to.")+"</p>";
+}
+function updateRulesUI(){
+ var f=activeRules==="foch";$("ruleset").value=activeRules;$("fochArtCard").hidden=!f;$("examplesPanel").hidden=f;$("baseNotes").hidden=f;$("fochNotes").hidden=!f;
+ if(!f){document.querySelector('[data-i18n="miniatureNote"]').textContent=tr("miniatureNote");document.querySelector('th[data-i18n="weaponQty"]').textContent=tr("weaponQty")}
+}
+function switchRules(rule){
+ if(rule===activeRules)return;
+ if(rule!=="tmwwbk"&&rule!=="foch")return;
+ ruleStates[activeRules]={rows:rows,name:$("forceName").value,target:$("target").value,example:sourceExampleId,variant:sourceVariantKey,classic:$("fochClassic").checked};
+ activeRules=rule;profiles=rule==="foch"?FOCH_PROFILES:baseProfiles;
+ var state=ruleStates[rule]||{rows:[],name:"",target:defaultTarget(),example:null,variant:"standard",classic:true};
+ rows=state.rows;sourceExampleId=state.example;sourceVariantKey=state.variant;
+ $("forceName").value=state.name;$("target").value=state.target;$("fochClassic").checked=state.classic;
+ $("exampleSelect").value=sourceExampleId||"";fillVariants();if(sourceExampleId)$("variantSelect").value=sourceVariantKey;
+ updateRulesUI();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));render();syncPrintTitle();persist();
+}
+$("ruleset").onchange=function(){switchRules(this.value)};
+$("fochClassic").onchange=function(){render();persist()};
+updateRulesUI();
 $("print").onclick=function(){syncPrintTitle();window.print()};window.addEventListener("beforeprint",syncPrintTitle);$("language").onchange=function(){var previous=lang,n=$("forceName").value,wasDefault=n===tr("newForce"),ex=examples.find(function(x){return x.id===sourceExampleId}),wasExample=ex&&n===(EXAMPLE_NAMES[ex.id][previous]||EXAMPLE_NAMES[ex.id].en);lang=$("language").value;localStorage.setItem("tmwbwk-language",lang);if(wasExample)$("forceName").value=EXAMPLE_NAMES[ex.id][lang];else if(wasDefault)$("forceName").value=tr("newForce");applyLanguage();fillExamples();fillVariants();updateExampleMeta();updateCampaignCard(examples.find(function(x){return x.id===$("exampleSelect").value}));render();persist()};applyLanguage();fillExamples();$("forceName").value="";$("target").value=24;$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);try{localStorage.removeItem("tmwbwk-field-force")}catch(e){}render();syncPrintTitle();
 })();
 </script>
