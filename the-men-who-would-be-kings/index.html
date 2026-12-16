@@ -115,7 +115,7 @@ header{padding:1rem clamp(12px,1vw,28px)}
 
 [hidden]{display:none!important}
 .foch-gallery{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,2vw,2rem);margin-bottom:1rem}
-.nation-gallery-head,.nation-nav,.nation-pages{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.nation-gallery-head,.nation-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
 .nation-gallery-head h2{font:700 clamp(1.5rem,2.4vw,2.2rem) Georgia,serif;margin:0 0 .35rem}
 .nation-gallery-head p{margin:0 0 1rem;color:var(--muted)}
 .nation-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.4vw,1.5rem)}
@@ -126,9 +126,48 @@ header{padding:1rem clamp(12px,1vw,28px)}
 .nation-pick-copy strong{display:block;font:700 1.3rem Georgia,serif;color:var(--ink);margin-bottom:.35rem}
 .nation-pick-copy small{display:block;color:var(--muted);font: .92rem/1.4 Georgia,serif;min-height:2.6em}
 .nation-pick-action{display:block;margin-top:.7rem;font-weight:650;color:var(--accent)}
-.nation-pages{justify-content:center;margin-top:1.2rem}.nation-nav{margin:0 0 1rem}.nation-nav span{font-weight:700}
+.nation-nav{margin:0 0 1rem}.nation-nav span{font-weight:700}
 @media(max-width:850px){.nation-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.nation-cards{grid-template-columns:1fr}}
+/* Galerie Foch : une seule grille, avec des vignettes carrées indépendantes de la fiche de recrutement. */
+@media screen{
+ body:has(#fochGallery:not([hidden])) header{padding-block:.55rem}
+ main:has(#fochGallery:not([hidden])){max-width:1840px;margin:.65rem auto 0;padding-bottom:.6rem}
+ main:has(#fochGallery:not([hidden])) .toolbar{padding:.55rem .85rem;margin-bottom:.6rem;align-items:center;justify-content:space-between}
+ main:has(#fochGallery:not([hidden])) .toolbar .field:first-child{display:flex;align-items:center;gap:.6rem}
+ main:has(#fochGallery:not([hidden])) .toolbar label{margin:0}
+ .foch-gallery{padding:clamp(10px,1.3dvh,18px);margin:0}
+ .nation-gallery-head{margin-bottom:.65rem}
+ .nation-gallery-head h2{font-size:clamp(1.25rem,2.4dvh,1.85rem);margin:0}
+ .nation-gallery-head p{margin:.12rem 0 0;font-size:.92rem}
+ .nation-cards{gap:clamp(8px,1.1dvh,16px)}
+ .nation-pick{display:grid;grid-template-columns:clamp(90px,min(12vw,calc((100dvh - 295px)/3)),220px) minmax(0,1fr);align-items:center;background:var(--card)}
+ .nation-pick-copy{padding:clamp(8px,.85vw,17px)}
+ .nation-pick-copy strong{font-size:clamp(1.05rem,1.3vw,1.45rem);margin-bottom:.3rem}
+ .nation-pick-copy small{min-height:0;font-size:clamp(.84rem,.94vw,1.02rem);line-height:1.32}
+ .nation-pick-action{margin-top:.45rem;font-size:clamp(.82rem,.86vw,1rem)}
+}
+@media screen and (max-width:1150px){
+ main:has(#fochGallery:not([hidden])) .toolbar-actions button:disabled{display:none}
+ .nation-pick-copy{padding:7px}
+}
+@media screen and (max-width:1150px) and (min-width:851px),screen and (max-height:720px) and (min-width:851px){
+ .nation-pick-copy small{display:none}
+ .nation-pick{grid-template-columns:clamp(80px,min(11vw,calc((100dvh - 292px)/3)),158px) minmax(0,1fr)}
+}
+@media screen and (max-width:850px){
+ .nation-pick{grid-template-columns:82px minmax(0,1fr)}
+ .nation-pick-copy small{display:none}
+ .nation-pick-action{margin-top:.2rem}
+}
+@media screen and (max-width:520px){
+ .nation-pick{grid-template-columns:60px minmax(0,1fr)}
+ .nation-pick-copy strong{margin:0;font-size:1rem}
+ .nation-pick-action{font-size:.77rem}
+ .nation-cards{gap:6px}
+ main:has(#fochGallery:not([hidden])) .toolbar .field:first-child{flex-wrap:wrap}
+ main:has(#fochGallery:not([hidden])) .toolbar select{max-width:100%}
+}
 @media print{.foch-gallery,.nation-nav,.foch-art{display:none!important}}
 </style>
 </head>
@@ -151,7 +190,6 @@ header{padding:1rem clamp(12px,1vw,28px)}
 <section class="foch-gallery" id="fochGallery" hidden aria-labelledby="nationGalleryTitle">
  <div class="nation-gallery-head"><div><h2 id="nationGalleryTitle"></h2><p id="nationGalleryIntro"></p></div><button id="resumeNation" hidden></button></div>
  <div id="nationCards" class="nation-cards"></div>
- <nav class="nation-pages" aria-label="Pagination"><button id="nationPrev"></button><span id="nationPageLabel" aria-live="polite"></span><button id="nationNext"></button></nav>
 </section>
 <nav id="nationNav" class="nation-nav" hidden><span id="currentNationLabel"></span><button id="changeNation"></button></nav>
 <div class="builder-layout" id="builderLayout"><aside class="builder-left"><section class="foch-art" id="fochArtCard" hidden><div class="nation-art" id="activeNationArt" role="img"></div><h2 id="activeNationTitle"></h2><p id="activeNationStory"></p></section><section class="campaign-card" id="campaignCard" aria-live="polite"><div class="campaign-copy"><h2 id="campaignTitle"></h2><p id="campaignStory"></p></div><div class="campaign-art" id="campaignArt" role="img"><img id="campaignPhoto" alt=""></div></section><section class="miniature-summary" id="miniatureSummary" aria-live="polite"><h2 data-i18n="miniatureTitle">Figures to prepare</h2><p data-i18n="miniatureNote">These are recommended unit sizes and can vary. Each unit has one Leader figure, already included in the figure count; musicians, NCOs and standard bearers are optional. A Crewed Weapon uses four crew plus one weapon model.</p><table><thead><tr><th data-i18n="modelType">Model type</th><th data-i18n="unitQty">Units</th><th data-i18n="leaderQty">Leaders</th><th data-i18n="figureQty">Figures</th><th data-i18n="weaponQty">Weapons</th></tr></thead><tbody id="miniatureRows"></tbody><tfoot><tr><td data-i18n="figureTotal">Total figures</td><td id="miniatureUnitTotal">0</td><td id="miniatureLeaderTotal">0</td><td id="miniatureFigureTotal">0</td><td id="miniatureWeaponTotal">0</td></tr></tfoot></table><p id="leaderSummary"></p></section></aside><section class="builder-center"><section id="warnings" aria-live="polite"></section><section id="units"></section></section><aside class="builder-right"><section class="summary" aria-live="polite">
@@ -314,7 +352,6 @@ function importData(data){
  if(rule==="foch"){
   saveNationDraft();activeNation=data.nation||null;nationGalleryOpen=!activeNation;
   profiles=nationProfiles(activeNation);
-  if(activeNation)nationPage=Math.floor(FOCH_NATIONS.findIndex(function(n){return n.id===activeNation})/6);
  }
  sourceExampleId=rule==="tmwwbk"&&examples.some(function(e){return e.id===data.sourceExampleId})?data.sourceExampleId:null;
  sourceVariantKey=sourceExampleId?(data.sourceVariantKey||"standard"):"standard";
@@ -1066,7 +1103,7 @@ var FOCH_NATIONS=[
     "vehicleCosts": null
   }
 ];
-var activeNation=null,nationGalleryOpen=true,nationPage=0,nationDrafts={};
+var activeNation=null,nationGalleryOpen=true,nationDrafts={};
 var NATION_SHEETS=["./foch-nations-01-06.png","./foch-nations-07-12.png"];
 function nationById(id){return FOCH_NATIONS.find(function(n){return n.id===id})||null}
 function nationProfiles(id){
@@ -1091,7 +1128,6 @@ function saveNationDraft(){
 }
 function openNationGallery(){
  nationGalleryOpen=true;
- if(activeNation)nationPage=Math.floor(FOCH_NATIONS.findIndex(function(n){return n.id===activeNation})/6);
  updateNationUI();window.scrollTo({top:0,behavior:"smooth"});
 }
 function chooseNation(id){
@@ -1106,17 +1142,12 @@ function chooseNation(id){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderNationGallery(){
- var pageCount=Math.ceil(FOCH_NATIONS.length/6);
- nationPage=Math.max(0,Math.min(pageCount-1,nationPage));
  $("nationGalleryTitle").textContent=ft("Choisir un belligérant","Choose a belligerent");
  $("nationGalleryIntro").textContent=!activeNation&&rows.length?ft("Liste Foch importée. Choisir une nation conserve ses unités.","Imported Foch force. Choosing a nation keeps its units."):ft("Choisis la nation pour commencer le recrutement.","Choose a nation to start recruiting.");
  $("resumeNation").hidden=!activeNation;
  $("resumeNation").textContent=ft("Reprendre la liste actuelle","Resume current force");
- $("nationPrev").textContent=ft("Précédent","Previous");$("nationNext").textContent=ft("Suivant","Next");
- $("nationPrev").disabled=nationPage===0;$("nationNext").disabled=nationPage===pageCount-1;
- $("nationPageLabel").textContent=ft("Page ","Page ")+(nationPage+1)+" / "+pageCount;
  var host=$("nationCards");host.innerHTML="";
- FOCH_NATIONS.slice(nationPage*6,nationPage*6+6).forEach(function(n){
+ FOCH_NATIONS.forEach(function(n){
   var card=document.createElement("button");card.type="button";card.className="nation-pick";
   var art=document.createElement("span");art.className="nation-art";setNationArt(art,n);card.appendChild(art);
   var copy=document.createElement("span");copy.className="nation-pick-copy";
@@ -1148,19 +1179,17 @@ function updateRulesUI(){
 }
 function switchRules(rule){
  if(rule===activeRules||rule!=="tmwwbk"&&rule!=="foch")return;
- ruleStates[activeRules]={rows:rows,name:$("forceName").value,target:$("target").value,example:sourceExampleId,variant:sourceVariantKey,classic:$("fochClassic").checked,nation:activeNation,gallery:nationGalleryOpen,drafts:nationDrafts,page:nationPage};
+ ruleStates[activeRules]={rows:rows,name:$("forceName").value,target:$("target").value,example:sourceExampleId,variant:sourceVariantKey,classic:$("fochClassic").checked,nation:activeNation,gallery:nationGalleryOpen,drafts:nationDrafts};
  activeRules=rule;
- var state=ruleStates[rule]||{rows:[],name:"",target:defaultTarget(),example:null,variant:"standard",classic:true,nation:null,gallery:true,drafts:{},page:0};
+ var state=ruleStates[rule]||{rows:[],name:"",target:defaultTarget(),example:null,variant:"standard",classic:true,nation:null,gallery:true,drafts:{}};
  activeNation=rule==="foch"?state.nation||null:null;nationGalleryOpen=rule==="foch"?state.gallery!==false:true;
- nationDrafts=rule==="foch"?state.drafts||{}:{};nationPage=rule==="foch"?state.page||0:0;
+ nationDrafts=rule==="foch"?state.drafts||{}:{};
  profiles=rule==="foch"?nationProfiles(activeNation):baseProfiles;
  rows=state.rows;sourceExampleId=state.example;sourceVariantKey=state.variant;
  $("forceName").value=state.name;$("target").value=state.target;$("fochClassic").checked=state.classic;
  $("exampleSelect").value=sourceExampleId||"";fillVariants();if(sourceExampleId)$("variantSelect").value=sourceVariantKey;
  updateRulesUI();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));render();syncPrintTitle();persist();
 }
-$("nationPrev").onclick=function(){nationPage--;renderNationGallery()};
-$("nationNext").onclick=function(){nationPage++;renderNationGallery()};
 $("changeNation").onclick=openNationGallery;
 $("resumeNation").onclick=function(){if(activeNation){nationGalleryOpen=false;updateNationUI()}};
 $("ruleset").onchange=function(){switchRules(this.value)};
