@@ -112,6 +112,24 @@ header{padding:1rem clamp(12px,1vw,28px)}
  .game-stats th{background:#e2ece6!important;color:#264d42!important}
  .selected-option-details{background:#f8f2e5!important;border-left-color:#b58b4b!important}
 }.foch-extra{margin-top:.7rem;padding:.65rem;background:#f4efe4;border-radius:8px}.foch-extra label{display:block;font-size:.85rem;font-weight:650}.foch-extra .foch-fields{display:flex;gap:.6rem;flex-wrap:wrap;align-items:end}.foch-extra input{width:5.5rem}.foch-extra p{margin:.35rem 0}.foch-note-list{padding-left:1.2rem}.foch-note-list li{margin:.55rem 0}#fochNotes[hidden],#baseNotes[hidden],#examplesPanel[hidden],#fochArtCard[hidden]{display:none!important}.foch-art{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}.foch-art img{display:block;width:100%;height:auto;border-radius:8px}.foch-art h2{font:700 1.3rem Georgia,serif;margin:.7rem 0 .4rem}.foch-art p{margin:0;color:var(--muted);font-family:Georgia,serif}@media print{.foch-controls,#ruleset{display:none!important}.foch-extra{break-inside:avoid}}
+
+[hidden]{display:none!important}
+.foch-gallery{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,2vw,2rem);margin-bottom:1rem}
+.nation-gallery-head,.nation-nav,.nation-pages{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.nation-gallery-head h2{font:700 clamp(1.5rem,2.4vw,2.2rem) Georgia,serif;margin:0 0 .35rem}
+.nation-gallery-head p{margin:0 0 1rem;color:var(--muted)}
+.nation-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.4vw,1.5rem)}
+.nation-pick{display:block;width:100%;padding:0;text-align:left;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:400}
+.nation-pick:hover,.nation-pick:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.nation-art{display:block;width:100%;aspect-ratio:1/1;background-color:#d8d1c5;background-repeat:no-repeat;background-size:300% 200%}
+.nation-pick-copy{display:block;padding:.85rem 1rem}
+.nation-pick-copy strong{display:block;font:700 1.3rem Georgia,serif;color:var(--ink);margin-bottom:.35rem}
+.nation-pick-copy small{display:block;color:var(--muted);font: .92rem/1.4 Georgia,serif;min-height:2.6em}
+.nation-pick-action{display:block;margin-top:.7rem;font-weight:650;color:var(--accent)}
+.nation-pages{justify-content:center;margin-top:1.2rem}.nation-nav{margin:0 0 1rem}.nation-nav span{font-weight:700}
+@media(max-width:850px){.nation-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nation-cards{grid-template-columns:1fr}}
+@media print{.foch-gallery,.nation-nav,.foch-art{display:none!important}}
 </style>
 </head>
 <body>
@@ -130,7 +148,13 @@ header{padding:1rem clamp(12px,1vw,28px)}
   </div>
 </section>
 <section class="examples" id="examplesPanel"><h2 data-i18n="examplesTitle">Start with a historical example</h2><div class="example-controls"><div><label for="exampleSelect" data-i18n="chooseExample">Choose a force</label><select id="exampleSelect"></select></div><div><label for="variantSelect" data-i18n="variantLabel">Variant</label><select id="variantSelect"></select></div><button class="primary" id="loadExample" data-i18n="loadExample">Load selected force</button></div></section>
-<div class="builder-layout"><aside class="builder-left"><section class="foch-art" id="fochArtCard" hidden><img src="./foch-front-1916.png" alt=""><h2 data-i18n="fochArtTitle">Front occidental · 1916</h2><p data-i18n="fochArtStory">À la cuisine de campagne, les poilus reprennent des forces avant de retourner en ligne.</p></section><section class="campaign-card" id="campaignCard" aria-live="polite"><div class="campaign-copy"><h2 id="campaignTitle"></h2><p id="campaignStory"></p></div><div class="campaign-art" id="campaignArt" role="img"><img id="campaignPhoto" alt=""></div></section><section class="miniature-summary" id="miniatureSummary" aria-live="polite"><h2 data-i18n="miniatureTitle">Figures to prepare</h2><p data-i18n="miniatureNote">These are recommended unit sizes and can vary. Each unit has one Leader figure, already included in the figure count; musicians, NCOs and standard bearers are optional. A Crewed Weapon uses four crew plus one weapon model.</p><table><thead><tr><th data-i18n="modelType">Model type</th><th data-i18n="unitQty">Units</th><th data-i18n="leaderQty">Leaders</th><th data-i18n="figureQty">Figures</th><th data-i18n="weaponQty">Weapons</th></tr></thead><tbody id="miniatureRows"></tbody><tfoot><tr><td data-i18n="figureTotal">Total figures</td><td id="miniatureUnitTotal">0</td><td id="miniatureLeaderTotal">0</td><td id="miniatureFigureTotal">0</td><td id="miniatureWeaponTotal">0</td></tr></tfoot></table><p id="leaderSummary"></p></section></aside><section class="builder-center"><section id="warnings" aria-live="polite"></section><section id="units"></section></section><aside class="builder-right"><section class="summary" aria-live="polite">
+<section class="foch-gallery" id="fochGallery" hidden aria-labelledby="nationGalleryTitle">
+ <div class="nation-gallery-head"><div><h2 id="nationGalleryTitle"></h2><p id="nationGalleryIntro"></p></div><button id="resumeNation" hidden></button></div>
+ <div id="nationCards" class="nation-cards"></div>
+ <nav class="nation-pages" aria-label="Pagination"><button id="nationPrev"></button><span id="nationPageLabel" aria-live="polite"></span><button id="nationNext"></button></nav>
+</section>
+<nav id="nationNav" class="nation-nav" hidden><span id="currentNationLabel"></span><button id="changeNation"></button></nav>
+<div class="builder-layout" id="builderLayout"><aside class="builder-left"><section class="foch-art" id="fochArtCard" hidden><div class="nation-art" id="activeNationArt" role="img"></div><h2 id="activeNationTitle"></h2><p id="activeNationStory"></p></section><section class="campaign-card" id="campaignCard" aria-live="polite"><div class="campaign-copy"><h2 id="campaignTitle"></h2><p id="campaignStory"></p></div><div class="campaign-art" id="campaignArt" role="img"><img id="campaignPhoto" alt=""></div></section><section class="miniature-summary" id="miniatureSummary" aria-live="polite"><h2 data-i18n="miniatureTitle">Figures to prepare</h2><p data-i18n="miniatureNote">These are recommended unit sizes and can vary. Each unit has one Leader figure, already included in the figure count; musicians, NCOs and standard bearers are optional. A Crewed Weapon uses four crew plus one weapon model.</p><table><thead><tr><th data-i18n="modelType">Model type</th><th data-i18n="unitQty">Units</th><th data-i18n="leaderQty">Leaders</th><th data-i18n="figureQty">Figures</th><th data-i18n="weaponQty">Weapons</th></tr></thead><tbody id="miniatureRows"></tbody><tfoot><tr><td data-i18n="figureTotal">Total figures</td><td id="miniatureUnitTotal">0</td><td id="miniatureLeaderTotal">0</td><td id="miniatureFigureTotal">0</td><td id="miniatureWeaponTotal">0</td></tr></tfoot></table><p id="leaderSummary"></p></section></aside><section class="builder-center"><section id="warnings" aria-live="polite"></section><section id="units"></section></section><aside class="builder-right"><section class="summary" aria-live="polite">
 <div class="metric"><span data-i18n="forceTotal">Force total</span><strong id="total">0 pts</strong></div>
 <div class="metric"><label for="target" data-i18n="targetPoints">Target points</label><input id="target" type="number" min="1" step="1" value="24"><strong id="targetStatus">24 pts</strong></div>
 <div class="metric"><span data-i18n="unitCount">Unit count</span><strong id="unitCount">0</strong></div>
@@ -191,7 +215,7 @@ I18N.en.invalidJson="This JSON is not a Field Force Builder file.";I18N.fr.inval
 I18N.en.variantLabel="Variant";I18N.fr.variantLabel="Variante";I18N.en.variant_standard="Printed composition";I18N.fr.variant_standard="Composition imprimée";I18N.en.variant_nnc="NNC option — 2 pts";I18N.fr.variant_nnc="Option NNC — 2 pts";I18N.en.variant_sharpshooters="Sharpshooters upgrade — 2 pts";I18N.fr.variant_sharpshooters="Option Tireurs d’élite — 2 pts";I18N.en.variant_elite="Elite upgrade — +1 pt by profile";I18N.fr.variant_elite="Option Élite — +1 pt selon le profil";I18N.en.variant_cavalry="Regular Cavalry";I18N.fr.variant_cavalry="Cavalerie régulière";I18N.en.variant_crewed="Well Drilled Crewed Weapon";I18N.fr.variant_crewed="Arme servie, équipage bien entraîné";I18N.en.variantEliteNote="Source discrepancy: page 58 prices this Elite alternative at 2 points, but the Regular Infantry profile on page 28 prices Elite at +1. This variant follows the unit profile and totals 23 points.";I18N.fr.variantEliteNote="Divergence de la source : la page 58 chiffre cette option Elite à 2 points, mais le profil d’infanterie régulière p.28 chiffre Elite à +1. Cette variante suit le profil et totalise 23 points.";function tr(k,v){var s=I18N[lang][k]||I18N.en[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.replace("{"+x+"}",v[x])});return s}function groupLabel(x){return activeRules==="foch"&&FOCH_GROUPS[x]?FOCH_GROUPS[x][lang]:I18N[lang]["group_"+x]||I18N.en["group_"+x]||x}function profileLabel(p){return p.label?p.label[lang]:I18N[lang]["profile_"+p.id]||p.name}function optionLabel(p,n){if(activeRules==="foch"){var o=fochOption(p,n);return o?o.label[lang]:n}return I18N[lang]["option_"+n]||n}function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=tr(e.dataset.i18n)});$("language").value=lang;document.title=tr("pageTitle");$("backBuilders").href="../?lang="+lang;syncPrintTitle()}var sourceExampleId=null,sourceVariantKey="standard";var rows=[];
 var $=function(id){return document.getElementById(id)};
 function profile(id){return profiles.find(function(p){return p.id===id})||profiles[0]}
-function rowCost(r){var p=profile(r.profile), n=p.base;if(p.id==="foch_tank"){var l=fochLoadout(r);n+=2*l.automatic+2*l.light+3*l.heavy}Object.keys(r.options||{}).forEach(function(g){var group=p.groups.find(function(x){return x[0]===g});if(!group)return;var op=group[1].find(function(x){return x.n===r.options[g]});if(op)n+=op.d});return n}
+function rowCost(r){var p=profile(r.profile), n=p.base;if(p.id==="foch_tank"){var l=fochLoadout(r),c=nationVehicleCosts();n+=c.automatic*l.automatic+c.light*l.light+c.heavy*l.heavy}Object.keys(r.options||{}).forEach(function(g){var group=p.groups.find(function(x){return x[0]===g});if(!group)return;var op=group[1].find(function(x){return x.n===r.options[g]});if(op)n+=op.d});return n}
 function effectFor(profileId,name){
  if(activeRules==="foch"){var o=fochOption(profileId,name);return o?o.effect[lang]:""}
  var map={
@@ -279,13 +303,19 @@ $("loadExample").onclick=function(){
  updateExampleMeta();updateCampaignCard(ex);render();persist();
 };
 function persist(){}
-function snapshot(){return {format:"tmwbwk-field-force",version:1,ruleset:activeRules,name:$("forceName").value,target:parseInt($("target").value,10)||defaultTarget(),classic:$("fochClassic").checked,sourceExampleId:sourceExampleId,sourceVariantKey:sourceVariantKey,units:rows.map(function(r){return {profile:r.profile,qty:1,options:r.options,loadout:r.loadout,leadershipRoll:r.leadershipRoll}})}}
+function snapshot(){return {format:"tmwbwk-field-force",version:1,ruleset:activeRules,nation:activeRules==="foch"?activeNation:undefined,name:$("forceName").value,target:parseInt($("target").value,10)||defaultTarget(),classic:$("fochClassic").checked,sourceExampleId:sourceExampleId,sourceVariantKey:sourceVariantKey,units:rows.map(function(r){return {profile:r.profile,qty:1,options:r.options,loadout:r.loadout,leadershipRoll:r.leadershipRoll}})}}
 function importData(data){
  if(!data||data.format!=="tmwbwk-field-force"||!Array.isArray(data.units))throw new Error(tr("invalidJson"));
  var rule=data.ruleset||"tmwwbk";if(rule!=="tmwwbk"&&rule!=="foch")throw new Error(tr("invalidJson"));
- var available=rule==="foch"?FOCH_PROFILES:baseProfiles;
+ if(rule==="foch"&&data.nation&&!nationById(data.nation))throw new Error(tr("invalidJson"));
+ var available=rule==="foch"?nationProfiles(data.nation||null):baseProfiles;
  if(data.units.some(function(x){return !x||!available.some(function(p){return p.id===x.profile})}))throw new Error(tr("invalidJson"));
  switchRules(rule);
+ if(rule==="foch"){
+  saveNationDraft();activeNation=data.nation||null;nationGalleryOpen=!activeNation;
+  profiles=nationProfiles(activeNation);
+  if(activeNation)nationPage=Math.floor(FOCH_NATIONS.findIndex(function(n){return n.id===activeNation})/6);
+ }
  sourceExampleId=rule==="tmwwbk"&&examples.some(function(e){return e.id===data.sourceExampleId})?data.sourceExampleId:null;
  sourceVariantKey=sourceExampleId?(data.sourceVariantKey||"standard"):"standard";
  $("forceName").value=String(data.name||"");$("target").value=Math.max(1,parseInt(data.target,10)||defaultTarget());
@@ -296,11 +326,11 @@ function importData(data){
   for(var n=0;n<qty;n++)rows.push({profile:p.id,qty:1,options:Object.assign({},options),loadout:x.loadout,leadershipRoll:validRoll(x.leadershipRoll)});
  });
  $("exampleSelect").value=sourceExampleId||"";fillVariants();if(sourceExampleId)$("variantSelect").value=sourceVariantKey;
- updateExampleMeta();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));render();syncPrintTitle();persist();
+ updateExampleMeta();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));updateRulesUI();render();syncPrintTitle();persist();
 }
-function syncPrintTitle(){$("printTitle").textContent=($("forceName").value.trim()||tr("untitledForce"))+(activeRules==="foch"?" · Foch":"")}
+function syncPrintTitle(){$("printTitle").textContent=($("forceName").value.trim()||tr("untitledForce"))+(activeRules==="foch"?" · Foch"+(activeNation?" · "+nationById(activeNation).label[lang]:""):"")}
 function detachExampleForCustomEdit(){if(!sourceExampleId)return;var ex=examples.find(function(x){return x.id===sourceExampleId}),name=ex&&(EXAMPLE_NAMES[ex.id][lang]||EXAMPLE_NAMES[ex.id].en);if(name&&$("forceName").value===name)$("forceName").value="";sourceExampleId=null;sourceVariantKey="standard";$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);syncPrintTitle()}
-$("newForce").onclick=function(){rows=[];sourceExampleId=null;sourceVariantKey="standard";$("forceName").value="";$("target").value=defaultTarget();$("fochClassic").checked=true;$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);render();syncPrintTitle();persist();window.scrollTo({top:0,behavior:"smooth"})};
+$("newForce").onclick=function(){rows=[];sourceExampleId=null;sourceVariantKey="standard";$("forceName").value="";$("target").value=defaultTarget();$("fochClassic").checked=true;$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);if(activeRules==="foch")openNationGallery();render();syncPrintTitle();persist();window.scrollTo({top:0,behavior:"smooth"})};
 $("addUnit").onclick=function(){detachExampleForCustomEdit();rows.push({profile:profiles[0].id,qty:1,options:{}});render();syncPrintTitle();persist()};
 $("forceName").oninput=function(){syncPrintTitle();persist()};$("target").oninput=function(){render();persist()};
 $("saveJson").onclick=function(){var blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(($("forceName").value||"field-force").trim().replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"")||"field-force")+".json";a.click();URL.revokeObjectURL(a.href)};
@@ -788,7 +818,7 @@ Object.assign(fochI18n.fr,{fochArtTitle:"Front occidental · 1916",fochArtStory:
 ["fr","en"].forEach(function(l){Object.assign(I18N[l],fochI18n[l])});
 function defaultTarget(){return activeRules==="foch"?36:24}
 function fochOption(id,name){
- var p=FOCH_PROFILES.find(function(x){return x.id===id});
+ var p=profiles.find(function(x){return x.id===id})||FOCH_PROFILES.find(function(x){return x.id===id});
  if(!p)return null;
  for(var g of p.groups){var o=g[1].find(function(x){return x.n===name});if(o)return o}
  return null;
@@ -802,7 +832,7 @@ function displayStats(p,r){
  return (fr?"Vitesse ":"Speed ")+v[0]+" · "+(fr?"Tir ":"Firing ")+v[1]+" · "+(fr?"Combat ":"Fighting ")+v[2]+" · Discipline "+v[3]+" · "+arm;
 }
 function fochLoadout(r){
- var l=r.loadout||{automatic:0,light:1,heavy:0},out={};
+ var l=r.loadout||nationDefaultLoadout(),out={};
  ["automatic","light","heavy"].forEach(function(k){var n=Number(l[k]);out[k]=Number.isFinite(n)?Math.max(0,Math.min(99,Math.floor(n))):0});
  return out;
 }
@@ -815,7 +845,7 @@ function addFochExtras(card,r,i,p){
  if(p.id==="foch_tank"){
   var fields=document.createElement("div");fields.className="foch-fields foch-controls";
   var l=fochLoadout(r);
-  [["automatic",ft("Automatiques (+2)","Automatic (+2)")],["light",ft("Légers (+2)","Light (+2)")],["heavy",ft("Lourds (+3)","Heavy (+3)")]].forEach(function(pair){
+  [["automatic",ft("Automatiques","Automatic")+" (+"+nationVehicleCosts().automatic+")"],["light",ft("Légers","Light")+" (+"+nationVehicleCosts().light+")"],["heavy",ft("Lourds","Heavy")+" (+"+nationVehicleCosts().heavy+")"]].forEach(function(pair){
    var label=document.createElement("label");label.textContent=pair[1];
    var input=document.createElement("input");input.type="number";input.min="0";input.max="99";input.step="1";input.value=l[pair[0]];
    input.onchange=function(){var next=fochLoadout(r);next[pair[0]]=Number(input.value);r.loadout=fochLoadout({loadout:next});render();persist()};
@@ -846,6 +876,7 @@ function fochWarnings(target){
  return w;
 }
 function renderFochSummary(){
+ updateNationUI();
  var groups={},leaders=0,figures=0,equipment=0;
  rows.forEach(function(r){
   var p=profile(r.profile),g=groups[p.id]||(groups[p.id]={p:p,units:0,leaders:0,figures:0,equipment:0});
@@ -863,6 +894,7 @@ function renderFochSummary(){
 function renderFochNotes(){
  var items=ft([
  "Source : Foch, adaptation de Pierre Aymeric, 4 pages. Les valeurs sont celles du document lorsque précisées.",
+ "Les neuf nations utilisent les mêmes profils de Foch. Aucune différence nationale de coût ou de disponibilité n’est supposée.",
  "Objectif proposé de 36 points. La plage de 36 à 48 points est indicative. Les objectifs de scénario ne sont pas recalculés automatiquement.",
  "Automitrailleuse : coûts de 5 ou 8 points du profil. La formule générale donnerait 6 points pour la première configuration. Char : base 4, puis +2 ou +3 selon la catégorie choisie. Le choix reste à confirmer avec l’auteur.",
  "Les options de protection et de type de cavalerie sont indépendantes dans le builder, faute d’interdiction explicite dans Foch.",
@@ -873,6 +905,7 @@ function renderFochNotes(){
  "Les actions gratuites, le terrain, les pertes de coque et les effets en partie restent à appliquer à la table. Le builder ne simule pas la partie."
  ],[
  "Source: Foch, adaptation by Pierre Aymeric, 4 pages. Values follow the document where specified.",
+ "All nine nations use the same Foch profiles. No national cost or availability differences are assumed.",
  "Suggested target: 36 points. The 36–48 range is advisory. Scenario objectives are not automatically recalculated.",
  "Armoured car: the profile costs of 5 or 8 points are used. The general formula would give 6 for the first configuration. Tanks use base 4 plus 2 or 3 per selected category. Confirm this interpretation with the author.",
  "Cavalry protection and type may be combined because Foch does not explicitly prohibit it.",
@@ -884,21 +917,252 @@ function renderFochNotes(){
  ]);
  $("fochNotesContent").innerHTML="<h2>"+ft("Foch — règles et conventions","Foch — rules and conventions")+"</h2><ul class='foch-note-list'>"+items.map(function(t){return "<li>"+escapeHtml(t)+"</li>"}).join("")+"</ul><p>"+ft("Actions gratuites indiquées par Foch : infanterie, tir et mise en alerte ; cavalerie, attaque et mise en alerte ; soutien et véhicules, mise en alerte.","Foch lists free actions as follows: infantry, Fire and Stand to; cavalry, Attack and Stand to; support and vehicles, Stand to.")+"</p>";
 }
+
+/* National settings may override profile availability, costs and vehicle pricing.
+   All nine nations currently use the common Foch profiles. */
+var FOCH_NATIONS=[
+  {
+    "id": "france",
+    "label": {
+      "fr": "France",
+      "en": "France"
+    },
+    "story": {
+      "fr": "À la halte, les hommes en bleu horizon échangent les nouvelles du front.",
+      "en": "At the halt, soldiers in horizon blue exchange news from the front."
+    },
+    "sheet": 0,
+    "cell": 0,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "germany",
+    "label": {
+      "fr": "Allemagne",
+      "en": "Germany"
+    },
+    "story": {
+      "fr": "Sur le quai de la gare, une relève attend le départ.",
+      "en": "On the station platform, a relieved detachment waits to depart."
+    },
+    "sheet": 0,
+    "cell": 1,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "britain",
+    "label": {
+      "fr": "Royaume-Uni",
+      "en": "United Kingdom"
+    },
+    "story": {
+      "fr": "Dans un village de France, les hommes en kaki profitent d’un court repos.",
+      "en": "In a French village, khaki-clad soldiers enjoy a short rest."
+    },
+    "sheet": 0,
+    "cell": 2,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "belgium",
+    "label": {
+      "fr": "Belgique",
+      "en": "Belgium"
+    },
+    "story": {
+      "fr": "Près du canal, les soldats se retrouvent avant la prochaine marche.",
+      "en": "Beside the canal, soldiers gather before the next march."
+    },
+    "sheet": 0,
+    "cell": 3,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "italy",
+    "label": {
+      "fr": "Italie",
+      "en": "Italy"
+    },
+    "story": {
+      "fr": "Au pied des Alpes, les hommes reprennent des forces au bivouac.",
+      "en": "At the foot of the Alps, soldiers rest at their bivouac."
+    },
+    "sheet": 0,
+    "cell": 4,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "austriahungary",
+    "label": {
+      "fr": "Autriche-Hongrie",
+      "en": "Austria-Hungary"
+    },
+    "story": {
+      "fr": "Sous les arbres, un détachement partage le repas.",
+      "en": "Under the trees, a detachment shares a meal."
+    },
+    "sheet": 0,
+    "cell": 5,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "russia",
+    "label": {
+      "fr": "Russie",
+      "en": "Russia"
+    },
+    "story": {
+      "fr": "À la gare détrempée, des soldats en capote attendent leur train.",
+      "en": "At the rain-soaked station, soldiers in greatcoats wait for their train."
+    },
+    "sheet": 1,
+    "cell": 0,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "ottoman",
+    "label": {
+      "fr": "Empire ottoman",
+      "en": "Ottoman Empire"
+    },
+    "story": {
+      "fr": "Au camp, les hommes se reposent à l’ombre des tentes.",
+      "en": "At camp, soldiers rest in the shade of their tents."
+    },
+    "sheet": 1,
+    "cell": 1,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  },
+  {
+    "id": "usa",
+    "label": {
+      "fr": "États-Unis",
+      "en": "United States"
+    },
+    "story": {
+      "fr": "Dans une rue de village, les soldats américains prennent une pause.",
+      "en": "On a village street, American soldiers take a break."
+    },
+    "sheet": 1,
+    "cell": 2,
+    "profileIds": null,
+    "overrides": {},
+    "vehicleCosts": null
+  }
+];
+var activeNation=null,nationGalleryOpen=true,nationPage=0,nationDrafts={};
+var NATION_SHEETS=["./foch-nations-01-06.png","./foch-nations-07-12.png"];
+function nationById(id){return FOCH_NATIONS.find(function(n){return n.id===id})||null}
+function nationProfiles(id){
+ var n=nationById(id);
+ if(!n)return FOCH_PROFILES;
+ return FOCH_PROFILES.filter(function(p){return !n.profileIds||n.profileIds.includes(p.id)}).map(function(p){return Object.assign({},p,n.overrides[p.id]||{})});
+}
+function nationVehicleCosts(){
+ var n=nationById(activeNation);return Object.assign({automatic:2,light:2,heavy:3},n&&n.vehicleCosts||{});
+}
+function nationDefaultLoadout(){
+ var n=nationById(activeNation);return Object.assign({automatic:0,light:1,heavy:0},n&&n.defaultLoadout||{});
+}
+function setNationArt(el,n){
+ el.style.backgroundImage='url("'+NATION_SHEETS[n.sheet]+'")';
+ el.style.backgroundPosition=((n.cell%3)*50)+"% "+(Math.floor(n.cell/3)*100)+"%";
+ el.setAttribute("aria-label",n.label[lang]);el.setAttribute("role","img");
+}
+function saveNationDraft(){
+ if(!activeNation)return;
+ nationDrafts[activeNation]={rows:rows,name:$("forceName").value,target:$("target").value,classic:$("fochClassic").checked};
+}
+function openNationGallery(){
+ nationGalleryOpen=true;
+ if(activeNation)nationPage=Math.floor(FOCH_NATIONS.findIndex(function(n){return n.id===activeNation})/6);
+ updateNationUI();window.scrollTo({top:0,behavior:"smooth"});
+}
+function chooseNation(id){
+ var n=nationById(id);if(!n)return;
+ if(id===activeNation){nationGalleryOpen=false;updateNationUI();return}
+ var legacy=!activeNation&&rows.length>0;
+ saveNationDraft();var draft=nationDrafts[id];
+ activeNation=id;profiles=nationProfiles(id);
+ if(draft){rows=draft.rows;$("forceName").value=draft.name;$("target").value=draft.target;$("fochClassic").checked=draft.classic}
+ else if(!legacy){rows=[];$("forceName").value="";$("target").value=defaultTarget();$("fochClassic").checked=true}
+ nationGalleryOpen=false;updateRulesUI();render();syncPrintTitle();persist();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderNationGallery(){
+ var pageCount=Math.ceil(FOCH_NATIONS.length/6);
+ nationPage=Math.max(0,Math.min(pageCount-1,nationPage));
+ $("nationGalleryTitle").textContent=ft("Choisir un belligérant","Choose a belligerent");
+ $("nationGalleryIntro").textContent=!activeNation&&rows.length?ft("Liste Foch importée. Choisir une nation conserve ses unités.","Imported Foch force. Choosing a nation keeps its units."):ft("Choisis la nation pour commencer le recrutement.","Choose a nation to start recruiting.");
+ $("resumeNation").hidden=!activeNation;
+ $("resumeNation").textContent=ft("Reprendre la liste actuelle","Resume current force");
+ $("nationPrev").textContent=ft("Précédent","Previous");$("nationNext").textContent=ft("Suivant","Next");
+ $("nationPrev").disabled=nationPage===0;$("nationNext").disabled=nationPage===pageCount-1;
+ $("nationPageLabel").textContent=ft("Page ","Page ")+(nationPage+1)+" / "+pageCount;
+ var host=$("nationCards");host.innerHTML="";
+ FOCH_NATIONS.slice(nationPage*6,nationPage*6+6).forEach(function(n){
+  var card=document.createElement("button");card.type="button";card.className="nation-pick";
+  var art=document.createElement("span");art.className="nation-art";setNationArt(art,n);card.appendChild(art);
+  var copy=document.createElement("span");copy.className="nation-pick-copy";
+  var title=document.createElement("strong");title.textContent=n.label[lang];copy.appendChild(title);
+  var story=document.createElement("small");story.textContent=n.story[lang];copy.appendChild(story);
+  var action=document.createElement("span");action.className="nation-pick-action";
+  action.textContent=nationDrafts[n.id]||activeNation===n.id?ft("Reprendre la liste","Resume force"):ft("Recruter cette force","Recruit this force");
+  copy.appendChild(action);card.appendChild(copy);card.onclick=function(){chooseNation(n.id)};host.appendChild(card);
+ });
+}
+function updateNationUI(){
+ var f=activeRules==="foch",gallery=f&&(!activeNation||nationGalleryOpen),n=nationById(activeNation);
+ $("fochGallery").hidden=!gallery;$("nationNav").hidden=!f||gallery||!n;
+ $("builderLayout").hidden=gallery;$("fochArtCard").hidden=!f||gallery||!n;
+ document.querySelector(".toolbar .field.force-name").hidden=gallery;
+ ["newForce","addUnit","saveJson","print"].forEach(function(id){$(id).disabled=gallery});
+ if(gallery)renderNationGallery();
+ if(f&&n&&!gallery){
+  $("currentNationLabel").textContent=ft("Belligérant · ","Belligerent · ")+n.label[lang];
+  $("changeNation").textContent=ft("Changer de belligérant","Change belligerent");
+  setNationArt($("activeNationArt"),n);$("activeNationTitle").textContent=n.label[lang];$("activeNationStory").textContent=n.story[lang];
+ }
+}
+
 function updateRulesUI(){
- var f=activeRules==="foch";$("ruleset").value=activeRules;$("fochArtCard").hidden=!f;$("examplesPanel").hidden=f;$("baseNotes").hidden=f;$("fochNotes").hidden=!f;
+ var f=activeRules==="foch";$("ruleset").value=activeRules;$("examplesPanel").hidden=f;$("baseNotes").hidden=f;$("fochNotes").hidden=!f;
  if(!f){document.querySelector('[data-i18n="miniatureNote"]').textContent=tr("miniatureNote");document.querySelector('th[data-i18n="weaponQty"]').textContent=tr("weaponQty")}
+ updateNationUI();
 }
 function switchRules(rule){
- if(rule===activeRules)return;
- if(rule!=="tmwwbk"&&rule!=="foch")return;
- ruleStates[activeRules]={rows:rows,name:$("forceName").value,target:$("target").value,example:sourceExampleId,variant:sourceVariantKey,classic:$("fochClassic").checked};
- activeRules=rule;profiles=rule==="foch"?FOCH_PROFILES:baseProfiles;
- var state=ruleStates[rule]||{rows:[],name:"",target:defaultTarget(),example:null,variant:"standard",classic:true};
+ if(rule===activeRules||rule!=="tmwwbk"&&rule!=="foch")return;
+ ruleStates[activeRules]={rows:rows,name:$("forceName").value,target:$("target").value,example:sourceExampleId,variant:sourceVariantKey,classic:$("fochClassic").checked,nation:activeNation,gallery:nationGalleryOpen,drafts:nationDrafts,page:nationPage};
+ activeRules=rule;
+ var state=ruleStates[rule]||{rows:[],name:"",target:defaultTarget(),example:null,variant:"standard",classic:true,nation:null,gallery:true,drafts:{},page:0};
+ activeNation=rule==="foch"?state.nation||null:null;nationGalleryOpen=rule==="foch"?state.gallery!==false:true;
+ nationDrafts=rule==="foch"?state.drafts||{}:{};nationPage=rule==="foch"?state.page||0:0;
+ profiles=rule==="foch"?nationProfiles(activeNation):baseProfiles;
  rows=state.rows;sourceExampleId=state.example;sourceVariantKey=state.variant;
  $("forceName").value=state.name;$("target").value=state.target;$("fochClassic").checked=state.classic;
  $("exampleSelect").value=sourceExampleId||"";fillVariants();if(sourceExampleId)$("variantSelect").value=sourceVariantKey;
  updateRulesUI();updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}));render();syncPrintTitle();persist();
 }
+$("nationPrev").onclick=function(){nationPage--;renderNationGallery()};
+$("nationNext").onclick=function(){nationPage++;renderNationGallery()};
+$("changeNation").onclick=openNationGallery;
+$("resumeNation").onclick=function(){if(activeNation){nationGalleryOpen=false;updateNationUI()}};
 $("ruleset").onchange=function(){switchRules(this.value)};
 $("fochClassic").onchange=function(){render();persist()};
 updateRulesUI();

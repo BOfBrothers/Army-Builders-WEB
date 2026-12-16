@@ -28,3 +28,9 @@ Le formulaire ne fixe pas de limite de composition technique pour les éléments
 Le builder additionne les coûts, affiche les options et compte les figurines et le matériel. Il ne recalcule pas les objectifs des scénarios TMWWBK, ne simule pas les actions, le terrain, les pertes de coque ou le combat. Les rappels présents sur les fiches restent à appliquer à la table. Aucune liste historique de Foch n’est proposée, le document fourni n’en contient pas. Les illustrations de Foch sont une scène d’ambiance commune au mode.
 
 Les listes JSON indiquent le mode de règles. Les anciens fichiers sans indication de mode sont interprétés comme des listes TMWWBK.
+
+## Galerie des belligérants
+
+Le recrutement commence par une galerie de neuf nations, six cartes par page. Chaque carte possède son illustration et sa légende. Les nations partagent pour l'instant les profils génériques de Foch. Les différences nationales pourront être renseignées dans les données de chaque nation après validation. Aucun supplément national n'est appliqué par défaut.
+
+Les listes ouvertes sont conservées en mémoire lors des changements de nation. Exporter le JSON pour les conserver après fermeture de la page. Les anciens fichiers Foch permettent de choisir une nation en conservant les unités importées.
