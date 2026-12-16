@@ -297,7 +297,7 @@ de:['Lion Rampant und Varianten','Britannia','Lion Rampant','Die Kreuzfahrerstaa
 };
 const welcomeCopy={"fr":["Choisissez une période pour composer votre force.","Première Guerre mondiale (1914–1918)","Ouvrir Foch","Suspendre le diaporama","Relancer le diaporama","Les Band of Brothers vous proposent gratuitement ces outils pour composer vos armées et vos bandes dans les jeux de figurines historiques."],"en":["Choose a period to build your force.","First World War (1914–1918)","Open Foch","Pause slideshow","Resume slideshow","Band of Brothers offers these free tools to build your armies and warbands for historical tabletop wargames."],"es":["Elige una época para crear tu fuerza.","Primera Guerra Mundial (1914–1918)","Abrir Foch","Pausar la presentación","Reanudar la presentación","Band of Brothers te ofrece estas herramientas gratuitas para crear tus ejércitos y bandas en juegos de miniaturas históricos."],"de":["Wähle eine Epoche und stelle deine Truppe zusammen.","Erster Weltkrieg (1914–1918)","Foch öffnen","Diashow anhalten","Diashow fortsetzen","Band of Brothers bietet euch diese kostenlosen Werkzeuge, um Armeen und Kriegerbanden für historische Tabletop-Spiele zusammenzustellen."]};
 const hero=document.querySelector('.home-hero img'), toggle=document.querySelector('.hero-toggle');
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+let paused=false,timer;
 function labelToggle(){
  const label=welcomeCopy[document.documentElement.lang][paused?5:4];
  toggle.title=label; toggle.setAttribute('aria-label',label); toggle.textContent=paused?'▶':'Ⅱ';
@@ -326,9 +326,20 @@ function schedule(){
  clearInterval(timer);
  if(!document.hidden&&!paused)timer=setInterval(nextSlide,15000);
 }
-toggle.onclick=()=>{paused=!paused;labelToggle();schedule()};
+toggle.onclick=()=>{
+ paused=!paused;
+ if(paused && hero.hasAttribute("src"))request++;
+ labelToggle();schedule();
+};
 document.addEventListener('visibilitychange',schedule);
-window.addEventListener('pageshow',event=>{if(event.persisted){nextSlide();schedule()}});
+window.addEventListener('pageshow',event=>{
+ if(event.persisted){
+  paused=false;
+  labelToggle();
+  nextSlide();
+ }
+ schedule();
+});
 nextSlide();schedule();
 function setLanguage(lang){if(!translations[lang])lang='fr';const [choosePeriod,greatWar,openFoch,,,intro]=welcomeCopy[lang];const dict={...translations[lang],...extra[lang],choosePeriod,greatWar,openFoch,intro};document.documentElement.lang=lang;labelToggle();const labels=rampantLabels[lang]||rampantLabels.fr;document.querySelector('.card.lion h2').textContent=labels[0];document.querySelectorAll('[data-i18n]').forEach(e=>{if(dict[e.dataset.i18n])e.textContent=dict[e.dataset.i18n]});document.querySelectorAll('[data-title]').forEach(e=>{const n=Number(e.dataset.title);if(n<=6)e.textContent=ageTitles[lang][n-1];else if(n<=13&&e.closest('.card.lion')){e.textContent=labels[n-6];const image=e.closest('a')?.querySelector('img');if(image)image.alt=labels[n-6]}});document.querySelectorAll('[data-locale]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.locale===lang)));document.querySelectorAll('[data-destination]').forEach(e=>{const u=new URL(e.href);u.searchParams.set('lang',lang);e.href=u.href});}
 document.querySelectorAll('[data-locale]').forEach(e=>e.addEventListener('click',()=>setLanguage(e.dataset.locale)));setLanguage(new URLSearchParams(location.search).get('lang')||'fr');
