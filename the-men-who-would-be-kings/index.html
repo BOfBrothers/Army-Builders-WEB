@@ -160,13 +160,30 @@ header{padding:1rem clamp(12px,1vw,28px)}
  .nation-pick-copy small{display:none}
  .nation-pick-action{margin-top:.2rem}
 }
-@media screen and (max-width:520px){
- .nation-pick{grid-template-columns:60px minmax(0,1fr)}
- .nation-pick-copy strong{margin:0;font-size:1rem}
- .nation-pick-action{font-size:.77rem}
- .nation-cards{gap:6px}
- main:has(#fochGallery:not([hidden])) .toolbar .field:first-child{flex-wrap:wrap}
- main:has(#fochGallery:not([hidden])) .toolbar select{max-width:100%}
+@media screen and (max-width:850px){
+ body:has(#fochGallery:not([hidden])) header{gap:.35rem;padding:.45rem .7rem}
+ body:has(#fochGallery:not([hidden])) .brand p{display:none}
+ body:has(#fochGallery:not([hidden])) header h1{font-size:1.12rem;margin:0}
+ body:has(#fochGallery:not([hidden])) .header-end{gap:6px;flex-wrap:wrap}
+ body:has(#fochGallery:not([hidden])) .language label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ body:has(#fochGallery:not([hidden])) .language select{min-width:0}
+ body:has(#fochGallery:not([hidden])) header :is(a,select),main:has(#fochGallery:not([hidden])) .toolbar :is(button,select),#resumeNation{font-size:.8rem;padding:.45rem .35rem}
+ main:has(#fochGallery:not([hidden])){margin:.4rem auto 0;padding:0 .45rem .35rem}
+ main:has(#fochGallery:not([hidden])) .toolbar{padding:.32rem;gap:.3rem;margin-bottom:.4rem}
+ main:has(#fochGallery:not([hidden])) .toolbar label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ main:has(#fochGallery:not([hidden])) .toolbar .field:first-child{min-width:0;flex:1}
+ main:has(#fochGallery:not([hidden])) .toolbar select{width:100%;min-width:0}
+ .foch-gallery{padding:7px}
+ .nation-gallery-head{gap:4px;margin-bottom:6px}
+ .nation-gallery-head h2{font-size:1.1rem}
+ .nation-gallery-head p{font-size:.8rem;line-height:1.2}
+ .nation-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .nation-pick{display:flex;flex-direction:column;text-align:center;justify-content:center;padding:4px}
+ .nation-pick .nation-art{width:min(100%,clamp(54px,calc((100dvh - 395px)/3),150px));border-radius:4px}
+ .nation-pick-copy{padding:3px 0 0;max-width:100%;margin-block:auto}
+ .nation-pick-copy strong{margin:0;font:700 clamp(12px,3.2vw,16px)/1.15 system-ui,sans-serif;overflow-wrap:anywhere}
+ .nation-pick-action{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .nation-pick{border-bottom:3px solid var(--accent)}
 }
 @media print{.foch-gallery,.nation-nav,.foch-art{display:none!important}}
 </style>
