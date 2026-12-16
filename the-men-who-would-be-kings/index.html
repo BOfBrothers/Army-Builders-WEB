@@ -1167,6 +1167,7 @@ $("ruleset").onchange=function(){switchRules(this.value)};
 $("fochClassic").onchange=function(){render();persist()};
 updateRulesUI();
 $("print").onclick=function(){syncPrintTitle();window.print()};window.addEventListener("beforeprint",syncPrintTitle);$("language").onchange=function(){var previous=lang,n=$("forceName").value,wasDefault=n===tr("newForce"),ex=examples.find(function(x){return x.id===sourceExampleId}),wasExample=ex&&n===(EXAMPLE_NAMES[ex.id][previous]||EXAMPLE_NAMES[ex.id].en);lang=$("language").value;localStorage.setItem("tmwbwk-language",lang);if(wasExample)$("forceName").value=EXAMPLE_NAMES[ex.id][lang];else if(wasDefault)$("forceName").value=tr("newForce");applyLanguage();fillExamples();fillVariants();updateExampleMeta();updateCampaignCard(examples.find(function(x){return x.id===$("exampleSelect").value}));render();persist()};applyLanguage();fillExamples();$("forceName").value="";$("target").value=24;$("exampleSelect").value="";fillVariants();updateExampleMeta();updateCampaignCard(null);try{localStorage.removeItem("tmwbwk-field-force")}catch(e){}render();syncPrintTitle();
+if(new URLSearchParams(location.search).get("ruleset")==="foch")switchRules("foch");
 })();
 </script>
 </body>
