@@ -303,7 +303,7 @@ function labelToggle(){
  const label=paused?resumeLabel:pauseLabel;
  toggle.title=label; toggle.setAttribute('aria-label',label); toggle.textContent=paused?'▶':'Ⅱ';
 }
-const slides=["poilus","vikings","indochine","gaulois","grecs","croises","samourais","romains"];
+const slides=["poilus","vikings","indochine","gaulois","grecs","croises","samourais","romains","allies-1944"];
 let current='',remaining=[],request=0;
 try{current=sessionStorage.getItem('army-builders-banner')||''}catch{}
 function nextSlide(){
