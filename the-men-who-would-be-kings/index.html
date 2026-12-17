@@ -186,7 +186,7 @@ header{padding:1rem clamp(12px,1vw,28px)}
  .nation-pick{border-bottom:3px solid var(--accent)}
 }
 @media print{.foch-gallery,.nation-nav,.foch-art{display:none!important}}
-</style>
+@media print{.campaign-card .campaign-art.partial{height:25.5mm!important;min-height:0!important;max-height:25.5mm!important}}</style>
 </head>
 <body>
 <header><div class="brand"><h1 data-i18n="title">The Men Who Would Be Kings</h1><p data-i18n="subtitle">Field Force Builder</p><h2 class="print-title" id="printTitle"></h2></div><div class="header-end"><a class="back-builders" id="backBuilders" href="../?lang=fr" data-i18n="backBuilders">← Retour aux builders</a><div class="language"><label for="language" data-i18n="languageLabel">Language</label><select id="language"><option value="en">English</option><option value="fr">Français</option></select></div></div></header>
@@ -349,7 +349,14 @@ function fillExamples(){
 function variantsFor(ex){return ex&&ex.variants?ex.variants:[{key:"standard",units:ex?ex.units:[]}]}
 function fillVariants(){var ex=examples.find(function(x){return x.id===$("exampleSelect").value}),select=$("variantSelect"),old=select.value,variants=variantsFor(ex);select.innerHTML="";variants.forEach(function(v){var o=document.createElement("option");o.value=v.key;o.textContent=tr("variant_"+v.key);select.appendChild(o)});select.value=variants.some(function(v){return v.key===old})?old:variants[0].key}
 function updateExampleMeta(){}
-function updateCampaignCard(ex){var card=$("campaignCard");if(!ex){card.classList.remove("visible");return}var scene=FORCE_ART[ex.id];if(!scene){card.classList.remove("visible");return}var name=EXAMPLE_NAMES[ex.id]||{},title=name[lang]||name.en||ex.id,art=$("campaignArt"),photo=$("campaignPhoto"),x=scene.cell%3,y=Math.floor(scene.cell/3);photo.src=CAMPAIGN_SHEETS[scene.sheet];photo.alt=title;photo.style.left=(-x*100)+"%";photo.style.top=(-y*100)+"%";art.setAttribute("aria-label",title);$("campaignTitle").textContent=title;$("campaignStory").textContent=scene.caption[lang]||scene.caption.en;card.classList.add("visible")}
+function updateCampaignCard(ex){var card=$("campaignCard");if(!ex){card.classList.remove("visible");return}var scene=FORCE_ART[ex.id];if(!scene){card.classList.remove("visible");return}var name=EXAMPLE_NAMES[ex.id]||{},title=name[lang]||name.en||ex.id,art=$("campaignArt"),photo=$("campaignPhoto"),x=scene.cell%3,y=Math.floor(scene.cell/3);var single=ex.id==="13",partial=ex.id==="14"||ex.id==="15";
+art.style.display=["16","17","18"].includes(ex.id)?"none":"";
+art.classList.toggle("partial",partial);
+art.style.aspectRatio=partial?"4 / 3":"";
+photo.style.width=single?"100%":"";
+photo.style.height=single?"100%":partial?"auto":"";
+photo.style.filter=single?"saturate(.64) sepia(.19) contrast(.94)":"";
+photo.src=single?"./legion-1882.webp":CAMPAIGN_SHEETS[scene.sheet];photo.alt=title;photo.style.left=(-x*100)+"%";photo.style.top=(-y*100)+"%";art.setAttribute("aria-label",title);$("campaignTitle").textContent=title;$("campaignStory").textContent=scene.caption[lang]||scene.caption.en;card.classList.add("visible")}
 $("exampleSelect").onchange=function(){fillVariants();if($("exampleSelect").value!==sourceExampleId)updateCampaignCard(null);else updateCampaignCard(examples.find(function(x){return x.id===sourceExampleId}))};
 $("loadExample").onclick=function(){
  var ex=examples.find(function(x){return x.id===$("exampleSelect").value});if(!ex)return;var variant=variantsFor(ex).find(function(v){return v.key===$("variantSelect").value})||variantsFor(ex)[0];
