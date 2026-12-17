@@ -988,6 +988,18 @@
   containedFiles.add("images/PS_POL_V_WZ34-20261213.2.webp");
   containedFiles.add("images/PS_POL_V_7TP_DW-20261213.2.webp");
   containedFiles.add("images/PS_POL_V_7TP_JW-20261213.2.webp");
+  // Photos fournies et publication autorisée par David, 20261217.1. Contextes issus des fichiers fournis.
+  Object.assign(files,{"PS_ITA_V_M1139":"images/PS_ITA_V_M1139-20261217.1.webp","PS_CAPTURE_PRISE001_PS_ITA_V_M1139":"images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139-20261217.1.webp","PS_ITA_V_L640":"images/PS_ITA_V_L640-20261217.1.webp","PS_ITA_V_L335":"images/PS_ITA_V_L335-20261217.1.webp","PS_ITA_V_AB40":"images/PS_ITA_V_AB40-20261217.1.webp","PS_ITA_V_S9053":"images/PS_ITA_V_S9053-20261217.1.webp"});
+  delete captions['images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139.webp'];
+  delete captionsEs['images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139.webp'];
+  Object.assign(captions,{"images/PS_ITA_V_M1139-20261217.1.webp":["Égypte, septembre 1940","Fiat M11/39 italien"],"images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139-20261217.1.webp":["Près de Tobrouk, janvier 1941","Fiat M11/39 capturé par les Australiens"],"images/PS_ITA_V_L640-20261217.1.webp":["Balkans, été 1943","Fiat L6/40"],"images/PS_ITA_V_L335-20261217.1.webp":["Afrique du Nord, 1940","L3/35 examiné par un soldat britannique"],"images/PS_ITA_V_AB40-20261217.1.webp":["Pinerolo, Italie","Autoblinda AB 40"],"images/PS_ITA_V_S9053-20261217.1.webp":["Sicile, été 1943","Semovente da 90/53"]});
+  Object.assign(captionsEs,{"images/PS_ITA_V_M1139-20261217.1.webp":["Egipto, septiembre de 1940","Fiat M11/39 italiano"],"images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139-20261217.1.webp":["Cerca de Tobruk, enero de 1941","Fiat M11/39 capturado por los australianos"],"images/PS_ITA_V_L640-20261217.1.webp":["Balcanes, verano de 1943","Fiat L6/40"],"images/PS_ITA_V_L335-20261217.1.webp":["Norte de África, 1940","L3/35 examinado por un soldado británico"],"images/PS_ITA_V_AB40-20261217.1.webp":["Pinerolo, Italia","Autoblinda AB 40"],"images/PS_ITA_V_S9053-20261217.1.webp":["Sicilia, verano de 1943","Semovente da 90/53"]});
+  containedFiles.add("images/PS_ITA_V_M1139-20261217.1.webp");
+  containedFiles.add("images/PS_CAPTURE_PRISE001_PS_ITA_V_M1139-20261217.1.webp");
+  containedFiles.add("images/PS_ITA_V_L640-20261217.1.webp");
+  containedFiles.add("images/PS_ITA_V_L335-20261217.1.webp");
+  containedFiles.add("images/PS_ITA_V_AB40-20261217.1.webp");
+  containedFiles.add("images/PS_ITA_V_S9053-20261217.1.webp");
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
