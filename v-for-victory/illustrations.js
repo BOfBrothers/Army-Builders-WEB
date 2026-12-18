@@ -1000,6 +1000,17 @@
   containedFiles.add("images/PS_ITA_V_L335-20261217.1.webp");
   containedFiles.add("images/PS_ITA_V_AB40-20261217.1.webp");
   containedFiles.add("images/PS_ITA_V_S9053-20261217.1.webp");
+  // Photos fournies et publication autorisée par David, 20261218.1. Contextes issus des fichiers fournis.
+  Object.assign(files,{"PS_CAPTURE_PRISE003_PS_FR_S35":"images/PS_CAPTURE_PRISE003_PS_FR_S35-20261218.1.webp","CAPTURE_PRISE016_SOV_V_KV1":"images/CAPTURE_PRISE016_SOV_V_KV1-20261218.1.webp","PS_CAPTURE_PRISE016_PS_SOV_V_KV1":"images/CAPTURE_PRISE016_SOV_V_KV1-20261218.1.webp","PS_ITA_V_S7518":"images/PS_ITA_V_S7518-20261218.1.webp","PS_CAPTURE_PRISE024_PS_FR_R35":"images/PS_CAPTURE_PRISE024_PS_FR_R35-20261218.1.webp","PS_ITA_V_M1441":"images/PS_ITA_V_M1441-20261218.1.webp"});
+  delete captions['images/PS_CAPTURE_PRISE003_PS_FR_S35-20261116.3.webp'];
+  delete captionsEs['images/PS_CAPTURE_PRISE003_PS_FR_S35-20261116.3.webp'];
+  Object.assign(captions,{"images/PS_CAPTURE_PRISE003_PS_FR_S35-20261218.1.webp":["France, 1940","Somua S35 de prise allemand"],"images/CAPTURE_PRISE016_SOV_V_KV1-20261218.1.webp":["Front de l’Est","KV-1 de prise allemand"],"images/PS_ITA_V_S7518-20261218.1.webp":["Afrique du Nord, 1942","Semovente 75/18"],"images/PS_CAPTURE_PRISE024_PS_FR_R35-20261218.1.webp":["Sicile, 1942–1943","Renault R35 en service italien"],"images/PS_ITA_V_M1441-20261218.1.webp":["Armée italienne","Fiat M14/41"]});
+  Object.assign(captionsEs,{"images/PS_CAPTURE_PRISE003_PS_FR_S35-20261218.1.webp":["Francia, 1940","Somua S35 capturado por los alemanes"],"images/CAPTURE_PRISE016_SOV_V_KV1-20261218.1.webp":["Frente oriental","KV-1 capturado por los alemanes"],"images/PS_ITA_V_S7518-20261218.1.webp":["Norte de África, 1942","Semovente 75/18"],"images/PS_CAPTURE_PRISE024_PS_FR_R35-20261218.1.webp":["Sicilia, 1942–1943","Renault R35 en servicio italiano"],"images/PS_ITA_V_M1441-20261218.1.webp":["Ejército italiano","Fiat M14/41"]});
+  containedFiles.add("images/PS_CAPTURE_PRISE003_PS_FR_S35-20261218.1.webp");
+  containedFiles.add("images/CAPTURE_PRISE016_SOV_V_KV1-20261218.1.webp");
+  containedFiles.add("images/PS_ITA_V_S7518-20261218.1.webp");
+  containedFiles.add("images/PS_CAPTURE_PRISE024_PS_FR_R35-20261218.1.webp");
+  containedFiles.add("images/PS_ITA_V_M1441-20261218.1.webp");
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
