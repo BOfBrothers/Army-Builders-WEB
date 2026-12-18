@@ -1,0 +1,221 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADG · Byzantins nicéphoriens | BOB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20392f;background:#f4f2ec;font:14px/1.4 system-ui;font-variant-numeric:tabular-nums}header,.bar,.line,.controls,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{background:#193c2d;color:white;padding:13px 3%}a{color:inherit}h1,h2,h3,p{margin:0}h1,h2{font: bold 23px Georgia}h2{font-size:20px}h3{font-size:15px}.push{margin-left:auto}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #becac1;border-radius:6px;padding:6px 9px;max-width:100%}button,select,input[type=checkbox],.item{cursor:pointer}button:hover,.item:hover{background:#ecf3eb}button:disabled{opacity:.5;cursor:default}.primary,.on,.primary:hover{color:white;background:#28563f;border-color:#28563f}.on:hover,.primary:hover{background:#376b50}input{accent-color:#28563f}header button{color:#193c2d}small,.sub{font-size:12px;color:#58695f}header small{color:#efd599}#app{max-width:1640px;margin:auto;padding:12px 2%;display:flex;flex-direction:column;gap:12px}.bar{justify-content:space-between}.line{justify-content:space-between}.budget{font:bold 20px Georgia}.panel,article,dialog{background:#fffefa;border:1px solid #d5dad1;border-radius:10px;overflow:hidden}main{display:grid;grid-template-columns: minmax(330px, .87fr) minmax(480px,1.35fr);gap:16px;min-height:0}section,aside{overflow:auto;scrollbar-gutter:stable}.pad,.item,footer{padding:10px 14px}.item{display:flex;gap:10px;border-top:1px solid #e4e6df;align-items:center}.item input{width:17px;height:17px;flex:none}.item b,.item small{display:block}.item em{white-space:nowrap;font-style:normal;text-align:right;font-size:13px}.tint,footer{background:#e5ede3}.warn{color:#854815;background:#fff0d9}.tag{font-weight:600;padding:2px 6px;border-radius:4px}article{margin-bottom:10px}article.selected{border-color:#477658}.controls{gap:6px;font-size:13px}.controls select{min-width:0;max-width:100%}.controls .host{max-width:240px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;text-align:right;border-top:1px solid #e4e6df}td:first-child,th:first-child{text-align:left}th{font-size:11px;color:#58695f}td button{padding:3px 7px}dialog{width:min(450px,94vw);padding:20px;color:inherit;overflow:auto}dialog::backdrop{background:#10291e88}dialog label{display:block;margin:14px 0}dialog select{width:100%}dialog input{width:90px}footer{border-radius:8px}summary{cursor:pointer}.sticky{position:sticky;top:0;z-index:1;background:#fffefa;border-bottom:1px solid #d5dad1}.sticky .line{margin-bottom:8px}.muted{opacity:.72;cursor:default}#meter{height:5px;background:#d7dfd6;border-radius:4px;overflow:hidden}#meter div{height:100%;background:#417556}
+@media screen and (min-width:900px){body{height:100dvh;display:flex;flex-direction:column}#app{width:100%;flex:1;min-height:0}main{flex:1}footer{max-height:18vh;overflow:auto}}
+@media(max-width:899px){main{display:block}aside{max-height:45vh;margin-bottom:12px}h1{font-size:18px}td{padding:5px 3px}.controls .host{max-width:100%}}
+@media print{body{background:white;font-size:11px}aside,button,a,.noprint,summary,dialog{display:none!important}main,section,article{display:block;overflow:visible}article{break-inside:avoid}header{background:white;color:black}td,th,select,.pad{font-size:11px;padding:3px;border:0}select{appearance:none}#app{padding:0}footer{background:white}}
+</style>
+<header><a href="../">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.1 · 200 PTS</small><button class="push" onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<div id="app"></div><dialog id="pick"></dialog>
+<script>
+
+// Liste 127, p. 164–165. Une ligne regroupe toutes les variantes partageant une limite.
+// Les bornes des alliés sont celles du livre avant réduction (p. 87).
+const armies={
+127:[
+['Cavalerie tagmatique*',4,8,'Cavalerie lourde impact / ½ arc:11:e'],
+['Cavalerie thématique',0,6,'Cavalerie moyenne impact / ½ arc:9|Cavalerie lourde impact / ½ arc:11'],
+['Prokoursatores',0,4,'Cavalerie légère arc:6|Cavalerie moyenne arc:9'],
+['Kataphraktoi',0,2,'Cataphracte élite:14'],
+['Chevaliers normands',0,2,'Cavalerie lourde impétueuse élite:11',1018],
+['Coumans ou Petchenègues',0,2,'Cavalerie légère arc:6'],
+['Skoutatoi',2,12,'Lancier lourd support:9:m|½ Lancier lourd + ½ Archer:10'],
+['Menaulatoi',0,1,'Fantassin moyen arme d’hast:7|Fantassin lourd arme d’hast:9'],
+['Garde varègue*',0,2,'Lancier lourd élite:10:a|Fantassin lourd A2M élite:11:a',988],
+['Mercenaires russes ou varègues',0,4,'Lancier lourd:8|Fantassin lourd A2M:9'],
+['Arméniens',0,2,'Lancier moyen:7|Lancier lourd:8'],
+['Javeliniers',0,2,'Javelinier:7|Infanterie légère javelot:4'],
+['Archers',0,2,'Archer:7|Infanterie légère arc:4'],
+['Frondeurs',0,2,'Infanterie légère fronde:4'],
+['Feu grégeois',0,1,'Infanterie légère incendiaire:5'],
+['Artillerie',0,2,'Artillerie moyenne:10|Artillerie lourde:10']],
+129:[
+['Nobles*',2,6,'Cavalerie lourde impétueuse:9:e'],
+['Suivants*',2,6,'Cavalerie moyenne:7|Cavalerie moyenne arc:9'],
+['Cavalerie légère',0,6,'Cavalerie légère arc:6|Cavalerie légère javelot:6'],
+['Vassaux',0,2,'Géorgien · Cavalerie lourde impétueuse:9:e|Musulman · Cavalerie lourde impact:10'],
+['Turcs ou Alains',0,2,'Cavalerie légère arc:6:l'],
+['Milice paysanne',4,12,'Lancier lourd médiocre:6:s'],
+['Mercenaires russes',0,2,'Lancier lourd:8:s',0,968],
+['Archers',0,4,'Archer:7|Infanterie légère arc:4'],
+['Javeliniers',0,2,'Javelinier:7|Infanterie légère javelot:4'],
+['Frondeurs',0,2,'Infanterie légère fronde:4'],
+['Levée',0,2,'Levée:3']],
+138:[
+['Nobles bédouins et kurdes*',0,4,'Cavalerie lourde impact:10:e'],
+['Cavaliers bédouins',6,24,'Cavalerie légère impact:6|Cavalerie moyenne impact:8'],
+['Ghulams turcs*',0,4,'Cavalerie lourde arc:11:e',0,2000,'base'],
+['Chameliers bédouins',0,2,'Chameau léger arc médiocre:5|Chameau moyen arc médiocre:8'],
+['Dailamites',0,4,'Fantassin moyen impact élite:9:s'],
+['Fantassins bédouins',0,4,'Fantassin moyen:6:m'],
+['Archers',0,4,'Archer:7:m'],
+['Tirailleurs',0,4,'Infanterie légère fronde:4|Infanterie légère arc:4'],
+['Milice Ahdath',0,2,'Levée:3'],
+['Khurassaniens*',0,8,'Cavalerie lourde arc:11:e|Cavalerie légère arc:6',945,1008,'alep'],
+['Abid soudanais',0,3,'½ Lancier moyen + ½ Archer:9|Lancier lourd support:9',945,1008,'alep'],
+['Ghazis',0,3,'Fantassin moyen impétueux:6',945,1008,'alep']],
+165:[
+['Druzhina*',0,4,'Cavalerie lourde:9:e|Lancier lourd armure:10:e'],
+['Varègues*',0,4,'Fantassin lourd A2M:9:as'],
+['Mercenaires magyars, bulgares ou petchenègues',0,6,'Cavalerie légère arc:6|Cavalerie moyenne arc:9'],
+['Russes*',8,24,'Lancier lourd:8:s'],
+['Archers',0,6,'Archer:7|Infanterie légère arc:4'],
+['Javelots',0,2,'Infanterie légère javelot:4']],
+215:[
+['Nobles*',4,12,'Cavalerie moyenne impétueuse:7:e|Cavalerie lourde impétueuse:9:e',0,2000,'',6],
+['Archers à cheval',0,6,'Cavalerie légère arc:6'],
+['Lanciers',0,4,'Lancier lourd médiocre:6:s'],
+['Russes',0,2,'Lancier lourd:8:s',1027,1213],
+['Archers',0,4,'Archer:7:m|Infanterie légère arc:4'],
+['Javelots',0,2,'Infanterie légère javelot:4']]
+}
+const allies=[[129,'Arméniens bagratides',961,1044],[138,'Hamdanides',974,1025],[165,'Russes',961,1050],[215,'Géorgiens',977,1050]]
+const leaders=[['Nicéphore II Phocas',963,969],['Jean Tzimiskès',969,976],['Basile II',976,1025],['George Maniakès',1034,1042]]
+const upgrades={e:['Élite',2],l:['Élite',1],a:['Armure',2],s:['Support',1],m:['Médiocre',-2]}
+
+const fresh=()=>({year:1018,ally:0,alep:false,camp:false,gens:[2,1,1].map(rank=>({rank,nf:false,unit:0})),rows:[],seq:0})
+let state=fresh(),active=0,undo=[]
+const sum=(list,f)=>list.reduce((v,r)=>v+f(r),0)
+const side=c=>c===2&&state.ally||127
+const rows=c=>state.rows.filter(r=>r.c===c)
+const inYear=([,lo,hi])=>lo<=state.year&&state.year<=hi
+const options=()=>allies.filter(([,n,l,h])=>inYear([n,l,h]))
+const names=()=>leaders.filter(inYear).map(x=>x[0])
+const groups=()=>[127,...state.ally?[state.ally]:[]].flatMap(a=>armies[a].map(([name,min,max,data,lo=0,hi=2000,mode='',elite=999],i)=>{
+ const d=a===127?1:2
+ const profiles=data.split('|').flatMap(p=>{
+ let [type,cost,flags='']=p.split(':')
+ let list=[{type,cost:+cost,mods:''}]
+ for(const f of flags)list.push(...list.map(v=>({...v,cost:v.cost+upgrades[f][1],mods:v.mods+f})))
+ return list.map(v=>({...v,label:type+[...v.mods].map(f=>' · '+upgrades[f][0]).join('')}))
+ })
+ const key=a+'-'+i
+ const used=state.rows.filter(r=>r.key===key)
+ return {a,key,name,profiles,min:Math.max(min?1:0,Math.floor(min/d)),max:Math.floor(max/d),elite:Math.floor(elite/d),n:sum(used,r=>r.q),el:sum(used,r=>r.mods.includes('e')?r.q:0),reason:state.year<lo?'Dès '+lo:state.year>hi?'Jusqu’en '+hi:mode&&mode!==(state.alep?'alep':'base')?'Autre variante':''}
+}))
+const genCost=c=>{let g=state.gens[c];return [0,3,6,10][g.rank]-3*Number(g.nf||side(c)!==127)-3*Number(!!g.unit)}
+const subtotal=c=>genCost(c)+sum(rows(c),r=>r.q*r.cost)
+const total=()=>sum([0,1,2],subtotal)+(state.camp?6:0)
+function missing(list=groups()){
+ return list.filter(g=>!g.reason&&g.n<g.min&&(g.a===127||g.min>=2||list.some(h=>h.a===g.a&&!h.min&&h.n)))
+}
+function room(g,p,c){
+ if(g.reason||side(c)!==g.a)return 0
+ if(g.a!==127&&!g.min&&groups().some(h=>h.a===g.a&&!h.reason&&h.n<h.min))return 0
+ return Math.max(0,Math.min(g.max-g.n,p.mods.includes('e')?g.elite-g.el:999,Math.floor(Math.min(200-total(),g.a===127?200:80-subtotal(2))/p.cost)))
+}
+function stats(){
+ const count=t=>sum(state.rows,r=>r.type.startsWith(t)?r.q:0)
+ const scouts=count('Cavalerie légère')+count('Chameau léger')+Math.floor(count('Infanterie légère')/3)
+ const cmd=sum(state.gens,g=>Math.min(2,g.rank))
+ return {cmd,scouts,init:Math.floor(cmd/2)+Number(state.gens[0].rank===3)+(scouts>=6?2:scouts>=2?1:0),units:sum(state.rows,r=>r.q)}
+}
+function prune(){
+ if(!options().some(x=>x[0]===state.ally))state.ally=0
+ if(state.ally!==138||state.year>1008)state.alep=false
+ if(state.gens[0].rank===3&&!names().includes(state.leader))state.gens[0].rank=2
+ const ok=groups().filter(g=>!g.reason)
+ state.rows=state.rows.filter(r=>ok.some(g=>g.a===side(r.c)&&g.key===r.key))
+ state.gens.forEach((g,c)=>{if(!rows(c).some(r=>r.id===g.unit))g.unit=0})
+}
+
+const $=id=>document.getElementById(id),roman=['I','II','III'],ranks=['Ordinaire','Compétent','Brillant','Stratège']
+const opt=(v,t,x)=>'<option value="'+v+'" '+(v===x?'selected':'')+'>'+t+'</option>'
+const buttons=()=>roman.map((n,c)=>'<button class="'+(c===active?'on':'')+'" onclick="focusCorps('+c+')">Corps '+n+(side(c)!==127?' · allié':'')+'</button>').join('')
+const keyStore='bob-adg-127-01'
+let show=false
+function render(reset=false){
+ const pos=$('list')?.scrollTop||0,right=$('army')?.scrollTop||0
+ const {cmd,scouts,init,units}=stats(),list=groups(),budget=total(),ally=state.ally
+ const alerts=missing(list).map(g=>(g.a===127?'':'Allié · ')+g.name.replace('*','')+' × '+(g.min-g.n))
+ const empty=roman.filter((n,c)=>!rows(c).length)
+ if(empty.length)alerts.push('Corps à compléter '+empty.join(', '))
+ if(budget>200)alerts.push('Dépassement de '+(budget-200)+' pts')
+ if(ally&&subtotal(2)>80)alerts.push('Allié au-delà de 80 pts')
+ const note=ally===215&&state.year<1008?'À vérifier · La liste 127 autorise les Géorgiens après 976, la 215 débute en 1008.':ally===138&&state.year>1008?'À vérifier · Alliance permise jusqu’en 1025 par la 127. Seule la base 138 est proposée après 1008.':''
+ const cards=list.filter(g=>g.a===side(active)).map(g=>{
+ const choices=g.profiles.filter(p=>room(g,p,active))
+ let block=g.reason||(g.n>=g.max?'Maximum atteint':!choices.length?(g.a!==127&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':'Budget insuffisant'):'')
+ if(block&&!show)return ''
+ let costs=(block?g.profiles:choices).map(p=>p.cost),low=Math.min(...costs),high=Math.max(...costs)
+ return `<label class="item ${block?'muted':''}"><input type="checkbox" ${block?'disabled':''} onchange="this.checked=false;choose('${g.key}')"><span><b>${g.name}</b><small>${block||[...new Set(choices.map(p=>p.type))].join(' / ')}</small></span><em class="push"><strong>${low}${low===high?'':'–'+high} pts</strong><small class="${g.n<g.min?'warn tag':''}">${g.n} sur ${g.max}${g.min?' · min '+g.min:''}</small></em></label>`
+ }).join('')
+ $('app').innerHTML=`<div class="bar"><div><h2>127 · Byzantins nicéphoriens</h2><small>961–1050 ap. J.-C. · Plaine, Montagne</small></div>
+ <label>Année <select onchange="changeDate(+this.value)">${Array.from({length:90},(_,i)=>opt(i+961,i+961,state.year)).join('')}</select></label>
+ <label>Corps III <select onchange="changeAlly(+this.value)">${opt(0,'Byzantins',ally)+options().map(([a,n])=>opt(a,a+' · '+n,ally)).join('')}</select></label>
+ ${ally===138&&state.year<=1008?'<label><input type="checkbox" '+(state.alep?'checked':'')+' onchange="changeMode(this.checked)"> Alep</label>':''}
+ <label><input type="checkbox" ${state.camp?'checked':''} onchange="edit(()=>state.camp=this.checked)"> Camp fortifié (+6)</label>
+ <div><div class="budget">${budget} / 200 pts</div><div id="meter"><div style="width:${Math.max(0,budget/2)}%"></div></div></div></div>
+ <main><aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===127?'Byzantins · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+ <details class="pad"><summary>Repères de composition</summary>Bêta française, liste 127 uniquement. Les effectifs restent modifiables au-delà du budget avec une alerte. Garde varègue dès 988, Normands dès 1018. Les limites s’appliquent à l’ensemble des profils d’une ligne. Pour un allié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les cases jaunes rappellent les minima. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside>
+ <section id="army">${roman.map((n,c)=>{
+ const g=state.gens[c],allied=side(c)!==127,rr=rows(c)
+ return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]:c?'Byzantins':'Général en chef'}</h3><b>${sum(rr,r=>r.q)} unités · ${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
+ <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank)).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'')).join(''))}</select>
+ ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
+ <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>r.name.endsWith('*')).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
+ ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}</article>`
+ }).join('')}</section></main>
+ <footer><b>${200-budget} pts disponibles</b> · ${units} unités · Commandement ${cmd}/6 · Initiative +${init} · Éclaireurs ${scouts} équiv. LH
+ ${alerts.length?'<div class="warn tag">À compléter ou corriger · '+alerts.join(' • ')+'</div>':'<b>Minima et budgets respectés</b>'}${note?'<div class="warn tag">'+note+'</div>':''}</footer>`
+ $('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
+ try{localStorage.setItem(keyStore,JSON.stringify(state))}catch{}
+}
+
+function focusCorps(c){active=c;render(true);if(innerWidth<900)$('list').scrollIntoView()}
+function edit(fn,review=false){
+ const old=structuredClone(state)
+ fn();prune()
+ const removed=old.rows.filter(r=>!state.rows.some(t=>t.id===r.id))
+ if(review&&(removed.length||old.gens[0].rank!==state.gens[0].rank||old.ally&&!state.ally)&&!confirm('Confirmer les changements ?\n'+removed.map(r=>'Retrait de '+r.q+' × '+r.name).join('\n')+(old.gens[0].rank!==state.gens[0].rank?'\nLe stratège devient brillant.':'')+(old.ally&&!state.ally?'\nFin de l’alliance.':''))){state=old;render();return}
+ undo.push(old);if(undo.length>60)undo.shift();render(review)
+}
+function back(){if(undo.length){state=undo.pop();render(true)}}
+function resetArmy(){if(confirm('Repartir avec trois corps vides ?')){active=0;edit(()=>state=fresh())}}
+function changeDate(y){edit(()=>state.year=y,true)}
+function changeAlly(a){active=2;edit(()=>{state.ally=a;state.gens[2].nf=false;state.alep=false},true)}
+function changeMode(v){edit(()=>state.alep=v,true)}
+function rank(c,v){edit(()=>{state.gens[c].rank=names().includes(v)?3:+v;if(c===0)state.leader=names().includes(v)?v:''})}
+function choose(key,id=0){
+ const r=state.rows.find(t=>t.id===id),c=r?r.c:active
+ const g=groups().find(t=>t.key===key)
+ const dialog=$('pick')
+ function capacity(p){
+ if(!r)return room(g,p,c)
+ const available=g.max-g.n+r.q
+ return p.mods.includes('e')?Math.min(available,g.elite-g.el+(r.mods.includes('e')?r.q:0)):available
+ }
+ const profiles=g.profiles.filter(p=>capacity(p)>0)
+ if(!profiles.length)return
+ dialog.innerHTML=`<form id="form"><h2>${g.name}</h2><p class="sub">${g.min}–${g.max} unités · ${g.n} déjà recrutées</p>
+ <label>Corps<select id="dest">${roman.map((n,i)=>side(i)===g.a?opt(i,'Corps '+n,c):'').join('')}</select></label>
+ <label>Profil et options<select id="profile">${profiles.map((p,i)=>opt(i,p.label+' · '+p.cost+' pts',r?profiles.findIndex(t=>t.label===r.label):0)).join('')}</select></label>
+ <label>Quantité <input id="qty" type="number" min="1" required value="${r?r.q:1}"> <b id="price"></b></label><p id="info" class="warn"></p>
+ <div class="line">${r?'<button type="button" id="remove">Retirer</button>':''}<button type="button" onclick="document.getElementById('pick').close()">Annuler</button><button class="primary">${r?'Enregistrer':'Ajouter'}</button></div></form>`
+ function update(){
+ const p=profiles[+$('profile').value],q=$('qty'),max=capacity(p)
+ q.max=max
+ $('price').textContent=q.value*p.cost+' pts · max '+max
+ $('info').textContent=r&&state.gens[c].unit===id&&+$('dest').value!==c?'Le général restera dans son corps et deviendra indépendant.':''
+ }
+ $('profile').onchange=$('dest').onchange=$('qty').oninput=update;update()
+ if(r)$('remove').onclick=()=>{dialog.close();edit(()=>state.rows=state.rows.filter(t=>t.id!==id))}
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ const p=profiles[+$('profile').value],q=+$('qty').value,d=+$('dest').value
+ if(!Number.isInteger(q)||q<1||q>capacity(p))return
+ dialog.close();active=d
+ edit(()=>{let row={...p,key,name:g.name,c:d,q,id:id||++state.seq};if(r)Object.assign(r,row);else state.rows.push(row)})
+ }
+ dialog.showModal();$('qty').select()
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(keyStore))
+ if(saved&&!/[<>&"']/.test(JSON.stringify(saved).replaceAll('"',''))&&Number.isInteger(saved.year)&&saved.year>=961&&saved.year<=1050){
+ state=saved;prune()
+ if(state.gens.length!==3||state.gens.some((g,c)=>!Number.isInteger(g.rank)||g.rank<0||g.rank>(c?2:3))||state.rows.some(r=>!Number.isInteger(r.q)||r.q<1||!Number.isSafeInteger(r.id)||![0,1,2].includes(r.c)||!groups().some(g=>g.key===r.key&&g.name===r.name&&g.profiles.some(p=>p.label===r.label&&p.cost===r.cost))))state=fresh()
+ }
+}catch{state=fresh()}
+render()
+</script></html>
