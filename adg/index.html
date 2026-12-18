@@ -5,8 +5,25 @@
 @media screen and (min-width:900px){body{height:100dvh;display:flex;flex-direction:column}#app{width:100%;flex:1;min-height:0}main{flex:1}footer{max-height:18vh;overflow:auto}}
 @media(max-width:899px){main{display:block}aside{max-height:45vh;margin-bottom:12px}h1{font-size:18px}td{padding:5px 3px}.controls .host{max-width:100%}}
 @media print{body{background:white;font-size:11px}aside,button,a,.noprint,summary,dialog{display:none!important}main,section,article{display:block;overflow:visible}article{break-inside:avoid}header{background:white;color:black}td,th,select,.pad{font-size:11px;padding:3px;border:0}select{appearance:none}#app{padding:0}footer{background:white}}
+
+main{grid-template-columns:minmax(475px,1.14fr) minmax(365px,1fr)}
+.family{border-bottom:1px solid #cbd6ca}
+.family>.line{padding:5px 12px;background:#e6eee4;font:italic bold 15px Georgia}
+.family:nth-child(odd)>.line{background:#edf0e7}
+.family small{font:12px system-ui}
+.profile{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;cursor:pointer;padding:6px 12px;border-top:1px solid #eef0ea;font-size:13px}
+.profile input{margin:0;width:17px;height:17px}
+.profile:has(:checked),.profile:not(.muted):hover,#numbers{background:#f9f2da}
+.profile.muted{cursor:default}
+.mod{font-size:12px;color:#684b16;background:#f6edd6;border-radius:4px;padding:1px 5px}
+#numbers{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:4px 10px 9px;font-size:13px}
+#numbers button{min-width:32px;padding:5px}
+#numbers button:hover{background:#28563f;color:white}
+.sticky{box-shadow:0 2px 6px #193c2d0b}
+@media(max-width:899px){main{display:flex;flex-direction:column}aside{order:-1;max-height:49dvh;margin:0}}
+@media print{main{display:block}}
 </style>
-<header><a href="../">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.1 · 200 PTS</small><button class="push" onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="../">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.2 · 200 PTS</small><button class="push" onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="pick"></dialog>
 <script>
 
@@ -125,6 +142,51 @@ const opt=(v,t,x)=>'<option value="'+v+'" '+(v===x?'selected':'')+'>'+t+'</optio
 const buttons=()=>roman.map((n,c)=>'<button class="'+(c===active?'on':'')+'" onclick="focusCorps('+c+')">Corps '+n+(side(c)!==127?' · allié':'')+'</button>').join('')
 const keyStore='bob-adg-127-01'
 let show=false
+// Seuils inclusifs des stratèges, alliances, options et profils des cinq listes.
+function periods(){
+ const cuts=new Set([961,1051,1008]) // début de la fiche géorgienne 215
+ function add(lo,hi){if(lo>961&&lo<=1050)cuts.add(lo);if(hi>=961&&hi<1050)cuts.add(hi+1)}
+ for(const [,lo,hi] of leaders)add(lo,hi)
+ for(const [,,lo,hi] of allies)add(lo,hi)
+ for(const [,,,,lo,hi] of Object.values(armies).flat())add(lo,hi)
+ const dates=[...cuts].sort((a,b)=>a-b)
+ return dates.slice(0,-1).map((lo,i)=>[lo,dates[i+1]-1])
+}
+function periodOptions(){
+ return periods().map(([lo,hi])=>opt(lo,lo===hi?lo:lo+'–'+hi,state.year>=lo&&state.year<=hi?lo:null)).join('')
+}
+function catalogue(list){
+ return list.filter(g=>g.a===side(active)).map(g=>{
+ const lines=g.profiles.map((p,i)=>{
+ const max=room(g,p,active)
+ if(!max&&!show)return ''
+ const why=g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==127&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':'Budget insuffisant')
+ return `<div class="variant"><label class="profile ${max?'':'muted'}"><input type="checkbox" ${max?'':'disabled'} onchange="quantity(this,'${g.key}',${i},${max})"><span>${p.type}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
+ }).join('')
+ if(!lines)return ''
+ return `<div class="family"><div class="line"><b>${g.name}</b><small class="${g.n<g.min?'warn tag':''}">${g.min}–${g.max} · pris ${g.n}${g.elite<100?' · élite '+g.el+'/'+g.elite:''}</small></div>${lines}</div>`
+ }).join('')
+}
+function quantity(box,key,i,max){
+ const old=$('numbers')
+ if(old){old.parentElement.querySelector('input').checked=false;old.remove()}
+ if(!box.checked)return
+ const nums=document.createElement('div')
+ nums.id='numbers'
+ nums.innerHTML='<b>Quantité · Corps '+roman[active]+'</b>'+Array.from({length:max},(_,j)=>`<button onclick="recruit('${key}',${i},${j+1})">${j+1}</button>`).join('')
+ box.closest('.variant').append(nums)
+ nums.scrollIntoView({block:'nearest'})
+}
+function recruit(key,i,q){
+ const g=groups().find(t=>t.key===key),p=g?.profiles[i]
+ if(!p||!Number.isInteger(q)||q<1||q>room(g,p,active))return
+ edit(()=>state.rows.push({...p,key,name:g.name,c:active,q,id:++state.seq}))
+ const army=$('army'),row=$('unit-'+state.seq)
+ if(row&&innerWidth>=900){
+ const a=army.getBoundingClientRect(),b=row.getBoundingClientRect()
+ if(b.bottom>a.bottom||b.top<a.top)army.scrollTop+=b.top-a.top-120
+ }
+}
 function render(reset=false){
  const pos=$('list')?.scrollTop||0,right=$('army')?.scrollTop||0
  const {cmd,scouts,init,units}=stats(),list=groups(),budget=total(),ally=state.ally
@@ -134,29 +196,23 @@ function render(reset=false){
  if(budget>200)alerts.push('Dépassement de '+(budget-200)+' pts')
  if(ally&&subtotal(2)>80)alerts.push('Allié au-delà de 80 pts')
  const note=ally===215&&state.year<1008?'À vérifier · La liste 127 autorise les Géorgiens après 976, la 215 débute en 1008.':ally===138&&state.year>1008?'À vérifier · Alliance permise jusqu’en 1025 par la 127. Seule la base 138 est proposée après 1008.':''
- const cards=list.filter(g=>g.a===side(active)).map(g=>{
- const choices=g.profiles.filter(p=>room(g,p,active))
- let block=g.reason||(g.n>=g.max?'Maximum atteint':!choices.length?(g.a!==127&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':'Budget insuffisant'):'')
- if(block&&!show)return ''
- let costs=(block?g.profiles:choices).map(p=>p.cost),low=Math.min(...costs),high=Math.max(...costs)
- return `<label class="item ${block?'muted':''}"><input type="checkbox" ${block?'disabled':''} onchange="this.checked=false;choose('${g.key}')"><span><b>${g.name}</b><small>${block||[...new Set(choices.map(p=>p.type))].join(' / ')}</small></span><em class="push"><strong>${low}${low===high?'':'–'+high} pts</strong><small class="${g.n<g.min?'warn tag':''}">${g.n} sur ${g.max}${g.min?' · min '+g.min:''}</small></em></label>`
- }).join('')
+ const cards=catalogue(list)
  $('app').innerHTML=`<div class="bar"><div><h2>127 · Byzantins nicéphoriens</h2><small>961–1050 ap. J.-C. · Plaine, Montagne</small></div>
- <label>Année <select onchange="changeDate(+this.value)">${Array.from({length:90},(_,i)=>opt(i+961,i+961,state.year)).join('')}</select></label>
+ <label>Période <select onchange="changeDate(+this.value)">${periodOptions()}</select></label>
  <label>Corps III <select onchange="changeAlly(+this.value)">${opt(0,'Byzantins',ally)+options().map(([a,n])=>opt(a,a+' · '+n,ally)).join('')}</select></label>
  ${ally===138&&state.year<=1008?'<label><input type="checkbox" '+(state.alep?'checked':'')+' onchange="changeMode(this.checked)"> Alep</label>':''}
  <label><input type="checkbox" ${state.camp?'checked':''} onchange="edit(()=>state.camp=this.checked)"> Camp fortifié (+6)</label>
  <div><div class="budget">${budget} / 200 pts</div><div id="meter"><div style="width:${Math.max(0,budget/2)}%"></div></div></div></div>
- <main><aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===127?'Byzantins · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
- <details class="pad"><summary>Repères de composition</summary>Bêta française, liste 127 uniquement. Les effectifs restent modifiables au-delà du budget avec une alerte. Garde varègue dès 988, Normands dès 1018. Les limites s’appliquent à l’ensemble des profils d’une ligne. Pour un allié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les cases jaunes rappellent les minima. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside>
- <section id="army">${roman.map((n,c)=>{
+ <main><section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==127,rr=rows(c)
  return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]:c?'Byzantins':'Général en chef'}</h3><b>${sum(rr,r=>r.q)} unités · ${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
  <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank)).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'')).join(''))}</select>
  ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
  <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>r.name.endsWith('*')).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
- ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}</article>`
- }).join('')}</section></main>
+ ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr id="unit-${r.id}"><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}</article>`
+ }).join('')}</section>
+<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===127?'Byzantins · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+ <details class="pad"><summary>Repères de composition</summary>Bêta française, liste 127 uniquement. Les effectifs restent modifiables au-delà du budget avec une alerte. Garde varègue dès 988, Normands dès 1018. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les cases jaunes rappellent les minima. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
  <footer><b>${200-budget} pts disponibles</b> · ${units} unités · Commandement ${cmd}/6 · Initiative +${init} · Éclaireurs ${scouts} équiv. LH
  ${alerts.length?'<div class="warn tag">À compléter ou corriger · '+alerts.join(' • ')+'</div>':'<b>Minima et budgets respectés</b>'}${note?'<div class="warn tag">'+note+'</div>':''}</footer>`
  $('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
