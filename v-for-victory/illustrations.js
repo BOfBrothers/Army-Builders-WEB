@@ -1011,6 +1011,18 @@
   containedFiles.add("images/PS_ITA_V_S7518-20261218.1.webp");
   containedFiles.add("images/PS_CAPTURE_PRISE024_PS_FR_R35-20261218.1.webp");
   containedFiles.add("images/PS_ITA_V_M1441-20261218.1.webp");
+  // Photos fournies et publication autorisée par David, 20261218.2. Contextes issus des fichiers fournis.
+  Object.assign(files,{"FR_APPUI_MORTIER81":"images/FR_APPUI_MORTIER81-20261218.2.webp","FR_APPUI_25":"images/FR_APPUI_25-20261218.2.webp","PS_FR_D2":"images/PS_FR_D2-20261218.2.webp","PS_FR_AMD":"images/PS_FR_AMD-20261218.2.webp","PS_FR_LORRAINE38L":"images/PS_FR_LORRAINE38L-20261218.2.webp","PS_CAPTURE_PRISE025_PS_FR_S35":"images/PS_CAPTURE_PRISE025_PS_FR_S35-20261218.2.webp"});
+  delete captions['images/PS_FR_AMD.webp'];
+  delete captionsEs['images/PS_FR_AMD.webp'];
+  Object.assign(captions,{"images/FR_APPUI_MORTIER81-20261218.2.webp":["Alpes françaises, 1940","Mortier Brandt de 81 mm modèle 1927/31"],"images/FR_APPUI_25-20261218.2.webp":["France, 1937","Canon antichar de 25 mm SA-L modèle 1934"],"images/PS_FR_D2-20261218.2.webp":["France, 1940","Renault D2 de deuxième série"],"images/PS_FR_AMD-20261218.2.webp":["Armée française","AMD Panhard 178 · immatriculation 190256"],"images/PS_FR_LORRAINE38L-20261218.2.webp":["France, 1940","Lorraine 38L VBCP et remorque chenillée"],"images/PS_CAPTURE_PRISE025_PS_FR_S35-20261218.2.webp":["Sardaigne, 1942","Somua S35 en service italien"]});
+  Object.assign(captionsEs,{"images/FR_APPUI_MORTIER81-20261218.2.webp":["Alpes franceses, 1940","Mortero Brandt de 81 mm modelo 1927/31"],"images/FR_APPUI_25-20261218.2.webp":["Francia, 1937","Cañón anticarro de 25 mm SA-L modelo 1934"],"images/PS_FR_D2-20261218.2.webp":["Francia, 1940","Renault D2 de segunda serie"],"images/PS_FR_AMD-20261218.2.webp":["Ejército francés","AMD Panhard 178 · matrícula 190256"],"images/PS_FR_LORRAINE38L-20261218.2.webp":["Francia, 1940","Lorraine 38L VBCP con remolque de orugas"],"images/PS_CAPTURE_PRISE025_PS_FR_S35-20261218.2.webp":["Cerdeña, 1942","Somua S35 en servicio italiano"]});
+  containedFiles.add("images/FR_APPUI_MORTIER81-20261218.2.webp");
+  containedFiles.add("images/FR_APPUI_25-20261218.2.webp");
+  containedFiles.add("images/PS_FR_D2-20261218.2.webp");
+  containedFiles.add("images/PS_FR_AMD-20261218.2.webp");
+  containedFiles.add("images/PS_FR_LORRAINE38L-20261218.2.webp");
+  containedFiles.add("images/PS_CAPTURE_PRISE025_PS_FR_S35-20261218.2.webp");
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
@@ -1079,8 +1091,11 @@
       : /pak\s*38/i.test(supportName) ? 'GER_APPUI_PAK38'
       : o.model?.type === 'Reco' || /reco.*k[üu]bel/i.test(supportName) ? 'GER_V_KUBEL' : '');
     const frenchHotchkiss = (nation === "FR" || S.formation.startsWith("PS_FR_")) && /hotchkiss\s*1914/i.test(supportName);
+    const french = nation === 'FR' || S.formation.startsWith('PS_FR_');
+    const frenchMortar81 = french && o.model?.equipe?.chef_armement === 'Mo.M' && /mortier/i.test(supportName);
+    const french25 = french && o.model?.type === 'Canon A/C' && /25\s*mm/i.test(supportName);
     const americanM1 = (nation === 'USA' || S.formation.startsWith('PS_USA_')) && /M1\s*57\s*mm/i.test(supportName);
-    const fallbackId = !o.capture && (germanId || (americanM1 ? "USA_APPUI_M1_57" : "") || (frenchHotchkiss ? "FR_APPUI_HOTCHKISS1914" : /Vickers/i.test(supportName) ? 'VICKERS_APPUI'
+    const fallbackId = !o.capture && (germanId || (frenchMortar81 ? 'FR_APPUI_MORTIER81' : '') || (french25 ? 'FR_APPUI_25' : '') || (americanM1 ? "USA_APPUI_M1_57" : "") || (frenchHotchkiss ? "FR_APPUI_HOTCHKISS1914" : /Vickers/i.test(supportName) ? 'VICKERS_APPUI'
       : (nation === 'USA' || S.formation.startsWith('PS_USA_')) && /bazooka/i.test(supportName) ? 'USA_APPUI_BAZOOKA'
       : (nation === 'URSS' || S.formation.startsWith('PS_SOV_')) && /sniper/i.test(supportName) ? 'SOV_SNIPER_APPUI' : ''));
     const html = image(S.formation+'_'+o.id,o.name) || image(fallbackId,o.name);
