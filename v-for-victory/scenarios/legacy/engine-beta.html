@@ -12189,6 +12189,33 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
       "cases": [
         "PRISE044"
       ]
+    },
+    {
+      "id": "USA_OUEST_1945_STUG",
+      "nation": "USA",
+      "year": 1945,
+      "label": "StuG III G américain · Europe de l’Ouest · début1945",
+      "cases": [
+        "PRISE045"
+      ]
+    },
+    {
+      "id": "USA_SCHOPPEN_1945_251",
+      "nation": "USA",
+      "year": 1945,
+      "label": "Sd.Kfz.251/1 américain · Schoppen · janvier1945",
+      "cases": [
+        "PRISE046"
+      ]
+    },
+    {
+      "id": "UK_MED_1943_2509",
+      "nation": "UK",
+      "year": 1943,
+      "label": "Sd.Kfz.250/9 britannique/Commonwealth · Méditerranée · datation proposée1943–1944",
+      "cases": [
+        "PRISE047"
+      ]
     }
   ],
   "cases": [
@@ -13593,13 +13620,274 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
           "title": "Tank Encyclopedia — capture des Vickers polonais"
         }
       ]
+    },
+    {
+      "id": "PRISE045",
+      "name": "StuG III Ausf. G de prise américain",
+      "context": {
+        "date": "Début 1945",
+        "theatre": "Europe de l’Ouest · 104th Infantry Division américaine"
+      },
+      "reserve": "Légende et attribution fournies avec la photographie. Béton visible sur la casemate : aucune augmentation du blindage du profil du livre. Modèle G : profil F>H du principal, sans substitution du StuG A–E du supplément.",
+      "nativeOptions": true,
+      "profiles": [
+        {
+          "book": "principal",
+          "vehicle": {
+            "id": "GER_V_STUG",
+            "nom_source": "StuG III F>H",
+            "page_imprimee": 80,
+            "page_pdf": 81,
+            "cout_base_etoiles": 6,
+            "blindage": 3,
+            "roulement": "Chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "A/C Lourd",
+                "montage": "C",
+                "coaxiale": false,
+                "face": null,
+                "optionnelle": false,
+                "cout_option_etoiles": 0
+              },
+              {
+                "code_generique": "MMG",
+                "montage": "C",
+                "coaxiale": true,
+                "face": null,
+                "optionnelle": false,
+                "cout_option_etoiles": 0
+              }
+            ],
+            "armes_secondaires": [],
+            "regles_speciales": [],
+            "transport_capacite": null,
+            "corrections_officielles": [],
+            "statut": "CONTROLE"
+          },
+          "category": "Blindés de combat"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bofbrothers.github.io/Army-Builders-WEB/v-for-victory/images/CAPTURE_PRISE045_GER_V_STUG-20261219.1.webp",
+          "title": "Photographie fournie par David · légende fournie"
+        }
+      ],
+      "contextEs": {
+        "date": "Principios de 1945",
+        "theatre": "Europa occidental · 104th Infantry Division estadounidense"
+      }
+    },
+    {
+      "id": "PRISE046",
+      "name": "Sd.Kfz. 251/1 de prise américain",
+      "context": {
+        "date": "22 janvier 1945",
+        "theatre": "Schoppen, Belgique · 1st Infantry Division américaine"
+      },
+      "reserve": "Attribution fournie avec la photographie. Profil allemand 251/1 inchangé ; option MMG arrière autorisée au coût du profil d’origine.",
+      "nativeOptions": true,
+      "profiles": [
+        {
+          "book": "principal",
+          "vehicle": {
+            "id": "GER_V_251_1",
+            "nom_source": "Sd.Kfz. 251/1",
+            "page_imprimee": 78,
+            "page_pdf": 79,
+            "cout_base_etoiles": 1,
+            "blindage": 1,
+            "roulement": "Semi-chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "MMG",
+                "montage": "P",
+                "coaxiale": false,
+                "face": "avant",
+                "optionnelle": false,
+                "cout_option_etoiles": 0
+              }
+            ],
+            "armes_secondaires": [
+              {
+                "code_generique": "MMG",
+                "montage": "P",
+                "coaxiale": false,
+                "face": "arrière",
+                "optionnelle": true,
+                "cout_option_etoiles": 1
+              }
+            ],
+            "regles_speciales": [
+              "Ouvert"
+            ],
+            "transport_capacite": 10,
+            "corrections_officielles": [],
+            "statut": "CONTROLE"
+          },
+          "category": "Transports"
+        },
+        {
+          "book": "supplement",
+          "vehicle": {
+            "id": "PS_GER_V_251",
+            "nation": "Allemagne",
+            "nom_source": "Sd.Kfz. 251/1",
+            "page_imprimee": 18,
+            "source": "p 18.jpg",
+            "cout_base_etoiles": 1,
+            "blindage": 1,
+            "roulement": "Semi-chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "MMG",
+                "montage": "P",
+                "optionnelle": false,
+                "face": "avant"
+              }
+            ],
+            "armes_secondaires": [
+              {
+                "code_generique": "MMG",
+                "montage": "P",
+                "optionnelle": true,
+                "face": "arrière",
+                "cout_option_etoiles": 1
+              }
+            ],
+            "regles_speciales": [
+              "Ouvert",
+              "Transport10"
+            ],
+            "transport_capacite": 10,
+            "periodes": [
+              "VERT",
+              "ROUGE"
+            ]
+          },
+          "category": "Transports"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bofbrothers.github.io/Army-Builders-WEB/v-for-victory/images/CAPTURE_PRISE046_GER_V_251_1-20261219.1.webp",
+          "title": "Photographie fournie par David · légende fournie"
+        }
+      ],
+      "contextEs": {
+        "date": "22 de enero de 1945",
+        "theatre": "Schoppen, Bélgica · 1st Infantry Division estadounidense"
+      }
+    },
+    {
+      "id": "PRISE047",
+      "name": "Sd.Kfz. 250/9 de prise britannique",
+      "context": {
+        "date": "1943–1944 (datation proposée)",
+        "theatre": "Front méditerranéen · Italie probable"
+      },
+      "reserve": "Militaire identifié comme britannique ou du Commonwealth. Lieu, unité et date précise non établis : Italie vers1943–1944 reste une proposition. Entrée indépendante de prises ; ne pas présenter une unité précise comme attestée.",
+      "nativeOptions": true,
+      "profiles": [
+        {
+          "book": "principal",
+          "vehicle": {
+            "id": "GER_V_250_9",
+            "nom_source": "Sd.Kfz. 250/9",
+            "page_imprimee": 79,
+            "page_pdf": 80,
+            "cout_base_etoiles": 2,
+            "blindage": 1,
+            "roulement": "Semi-chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "ATC",
+                "montage": "T",
+                "coaxiale": false,
+                "face": null,
+                "optionnelle": false,
+                "cout_option_etoiles": 0
+              },
+              {
+                "code_generique": "MMG",
+                "montage": "T",
+                "coaxiale": true,
+                "face": null,
+                "optionnelle": false,
+                "cout_option_etoiles": 0
+              }
+            ],
+            "armes_secondaires": [],
+            "regles_speciales": [
+              "Reco",
+              "Ouvert"
+            ],
+            "transport_capacite": null,
+            "corrections_officielles": [],
+            "statut": "CONTROLE"
+          },
+          "category": "Reconnaissance"
+        },
+        {
+          "book": "supplement",
+          "vehicle": {
+            "id": "PS_GER_V_250_9",
+            "nation": "Allemagne",
+            "nom_source": "Sd.Kfz. 250/9",
+            "page_imprimee": 18,
+            "source": "p 18.jpg",
+            "cout_base_etoiles": 2,
+            "blindage": 1,
+            "roulement": "Semi-chenilles",
+            "armes_principales": [
+              {
+                "code_generique": "Autocanon",
+                "montage": "T",
+                "optionnelle": false
+              },
+              {
+                "code_generique": "MMG",
+                "montage": "T",
+                "optionnelle": false,
+                "coaxiale": true
+              }
+            ],
+            "armes_secondaires": [],
+            "regles_speciales": [
+              "Reco",
+              "Ouvert"
+            ],
+            "transport_capacite": null,
+            "periodes": [
+              "ROUGE",
+              "BLEU"
+            ]
+          },
+          "category": "Reconnaissance"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bofbrothers.github.io/Army-Builders-WEB/v-for-victory/images/CAPTURE_PRISE047_GER_V_250_9-20261219.1.webp",
+          "title": "Photographie fournie par David · légende fournie"
+        },
+        {
+          "url": "https://www.tapatalk.com/groups/missinglynx/viewtopic.php?p=1729840&t=337227",
+          "title": "Missing-Lynx · identification britannique/Commonwealth ; localisation proposée"
+        }
+      ],
+      "contextEs": {
+        "date": "1943–1944 (datación propuesta)",
+        "theatre": "Frente mediterráneo · Italia probable"
+      }
     }
   ]
 }
 </script><script>/* Optional captured vehicles. Native recruitment and profiles remain authoritative. */
 (()=>{'use strict';
  const cfg=JSON.parse($$('captures-source').textContent),records=new Map(cfg.cases.map(c=>[c.id,c])),clones=new Map();
- for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE044')v.nom_source=c.name;if(c.id==='PRISE043')v.nom_source=c.name;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};clones.set(id,v);}
+ for(const c of cfg.cases)for(const p of c.profiles){const v=structuredClone(p.vehicle),id=(p.book==='supplement'?'PS_':'')+'CAPTURE_'+c.id+'_'+v.id;v.id=id;if(c.id==='PRISE044')v.nom_source=c.name;if(c.id==='PRISE043')v.nom_source=c.name;if(c.id==='PRISE042')v.nom_source=c.name;if(['PRISE019','PRISE024'].includes(c.id))v.nom_source='Renault R35';v.periodes=[];v.capture={case:c.id,original:p.vehicle.id,book:p.book,category:p.category};if(c.nativeOptions===true)v.capture.nativeOptions=true;clones.set(id,v);}
  S.captures={enabled:false,context:''};const isCaptured=id=>clones.has(id),captured=()=>S.vehicles.some(x=>isCaptured(x.id)),enabled=()=>S.captures?.enabled===true;
  const book=id=>clones.get(id)?.capture.book;
  function lastYear(id=S.formation){if(window.VFV1943?.enabled())return 1943;if(!id.startsWith('PS_'))return 1945;if(id.startsWith('PS_FR_')||id.startsWith('PS_BEL_'))return 1940;if(id.startsWith('PS_POL_'))return 1939;if(id==='PS_SOV_AEROPORTEE_1941_1942')return 1942;return 1943;}
@@ -13608,14 +13896,14 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
  function extras(id=S.formation){if(!enabled())return [];const preferred=id.startsWith('PS_')?'supplement':'principal';return casesFor(id).map(k=>{const r=records.get(k),p=r.profiles.find(p=>p.book===preferred)||r.profiles[0];return [...clones.values()].find(v=>v.capture.case===k&&v.capture.original===p.vehicle.id);});}
  const oldSource=vehicleSource,oldData=vdata;vehicleSource=()=>{const list=oldSource(),more=extras();return [...list,...more.filter(v=>!list.some(x=>x.id===v.id))];};vdata=id=>clones.get(id)||oldData(id);
  const category=vehicleCategory;vehicleCategory=v=>isCaptured(v.id)?v.capture.category:category(v);
- function originInfo(v){const c=records.get(v.capture.case);return '<div class="capture-reference"><b>Véhicule capturé</b><br>'+escapeHTML(c.context.theatre)+'<br>'+escapeHTML(c.context.date)+'<br>'+c.sources.map(s=>'<a href="'+escapeHTML(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(s.title)+'</a>').join(' · ')+'</div>';}
+ function originInfo(v){const c=records.get(v.capture.case),ctx=document.documentElement.lang==='es'&&c.contextEs?c.contextEs:c.context;return '<div class="capture-reference"><b>Véhicule capturé</b><br>'+escapeHTML(ctx.theatre)+'<br>'+escapeHTML(ctx.date)+'<br>'+c.sources.map(s=>'<a href="'+escapeHTML(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(s.title)+'</a>').join(' · ')+'</div>';}
  const oldCard=vehCard;vehCard=v=>{let h=oldCard(v);if(!isCaptured(v.id))return h;const doc=new DOMParser().parseFromString(h,'text/html'),article=doc.querySelector('article');article.querySelectorAll('.availability-unknown,.availability-periods').forEach(e=>e.remove());article.classList.add('captured-vehicle');article.insertAdjacentHTML('beforeend',originInfo(v));return article.outerHTML;};
- const oldAudit=recruitmentAudit;recruitmentAudit=(t,b)=>{const out=oldAudit(t,b),ids=new Set(extras().map(v=>v.id));for(const item of S.vehicles)if(isCaptured(item.id)&&(!enabled()||!ids.has(item.id)||!Array.isArray(item.options)||item.options.length))out.push({level:'error',code:'CAPTURE_PROFILE',message:'Véhicule de prise incompatible avec la nation, la période de la liste ou l’armement documenté.',ref:'Véhicules capturés bêta'});return out;};
+ const oldAudit=recruitmentAudit;recruitmentAudit=(t,b)=>{const out=oldAudit(t,b),ids=new Set(extras().map(v=>v.id));for(const item of S.vehicles)if(isCaptured(item.id)&&(!enabled()||!ids.has(item.id)||!Array.isArray(item.options)||item.options.length&&!vdata(item.id)?.capture.nativeOptions))out.push({level:'error',code:'CAPTURE_PROFILE',message:'Véhicule de prise incompatible avec la nation, la période de la liste ou l’armement documenté.',ref:'Véhicules capturés bêta'});return out;};
  function setEnabled(value){if(!value&&captured()){alert('Retirez les véhicules de prise avant de revenir au catalogue Standard. Votre composition est conservée.');refresh();return false;}S.captures={enabled:!!value,context:value?(S.captures?.context||''):''};render();return true;}
  $$('view-supports').querySelector('.recruit-lead').insertAdjacentHTML('afterend','<div id="capturePanel"><div class="capture-switch"><span id="captureStandard">Standard</span><label class="capture-toggle"><input id="captureToggle" type="checkbox" role="switch" aria-label="Avec véhicules capturés bêta"><span aria-hidden="true"></span></label><span id="captureBeta">Avec véhicules capturés (bêta)</span></div></div>');
  $$('captureToggle').onchange=e=>setEnabled(e.target.checked);
  function refresh(){$$('captureToggle').checked=enabled();$$('captureStandard').classList.toggle('selected',!enabled());$$('captureBeta').classList.toggle('selected',enabled());}
- const garage=renderVehicles;renderVehicles=()=>{garage();for(const [i,el]of [...$$('vehiclePurchases').querySelectorAll(':scope > .item')].entries()){const v=vdata(S.vehicles[i]?.id);if(isCaptured(v?.id)){el.classList.add('captured-vehicle');el.insertAdjacentHTML('beforeend',originInfo(v));for(const x of el.querySelectorAll('[data-vehoption]')){x.disabled=true;x.title='Option d’armement non documentée pour cette prise';}}}};
+ const garage=renderVehicles;renderVehicles=()=>{garage();for(const [i,el]of [...$$('vehiclePurchases').querySelectorAll(':scope > .item')].entries()){const v=vdata(S.vehicles[i]?.id);if(isCaptured(v?.id)){el.classList.add('captured-vehicle');el.insertAdjacentHTML('beforeend',originInfo(v));for(const x of el.querySelectorAll('[data-vehoption]')){if(v.capture.nativeOptions)continue;x.disabled=true;x.title='Option d’armement non documentée pour cette prise';}}}};
  const oldChange=changeFormation;changeFormation=(id,element)=>{const prior=S.formation;oldChange(id,element);if(S.formation!==prior){S.captures={enabled:false,context:''};render();}};
  const oldRender=render;render=()=>{oldRender();refresh();};
  $$('vehicleCatalogue').addEventListener('click',e=>{const b=e.target.closest('[data-addveh]');if(!b)return;const v=vdata(b.dataset.addveh);if(isCaptured(b.dataset.addveh)&&!extras().some(x=>x.id===b.dataset.addveh))e.stopImmediatePropagation();},true);
@@ -13623,7 +13911,7 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
  const exportOld=$$('export').onclick,importOld=$$('import').onchange;
  async function captureNative(){let blob;const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click,vehicles=S.vehicles;try{S.vehicles=vehicles.filter(x=>!isCaptured(x.id));URL.createObjectURL=function(b){blob=b;return create.call(URL,b)};HTMLAnchorElement.prototype.click=function(){};await exportOld();}finally{S.vehicles=vehicles;URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;}if(!blob)throw Error('Export natif indisponible.');return JSON.parse(await blob.text());}
  async function save(){return {format:'VFV_CAPTURES_V01',policy:cfg.revision,formation_id:S.formation,context:S.captures?.context||'',composition:await captureNative(),vehicles:structuredClone(S.vehicles)};}
- async function load(d){if(!d||d.format!=='VFV_CAPTURES_V01'||![cfg.revision,'CAPTURES_BETA_01'].includes(d.policy)||d.formation_id!==S.formation||d.composition?.formation_id!==S.formation||!Array.isArray(d.vehicles)||d.vehicles.length>100)throw Error('Sauvegarde de prises incompatible.');const before=structuredClone(S),priorF=F,messages=[],realAlert=window.alert;try{S.captures={enabled:false,context:''};window.alert=m=>messages.push(String(m));await importOld({target:{files:[new File([JSON.stringify(d.composition)],'force.json',{type:'application/json'})],value:''}});if(!messages.some(m=>/import/i.test(m))||messages.some(m=>/refus|erreur|invalide|impossible|incompatible/i.test(m)))throw Error(messages.join(' ')||'Import refusé.');S.captures={enabled:true,context:''};const allowed=new Set(vehicleSource().map(v=>v.id));for(const x of d.vehicles){const v=vdata(x?.id);if(!v||!allowed.has(x.id)||!Array.isArray(x.options)||new Set(x.options).size!==x.options.length||x.options.some(i=>!Number.isSafeInteger(i)||!allWeapons(v)[i]?.optionnelle)||isCaptured(x.id)&&x.options.length)throw Error('Profil ou armement non autorisé.');const groups=x.options.map(i=>allWeapons(v)[i].groupe_alternative).filter(Boolean);if(new Set(groups).size!==groups.length)throw Error('Armements exclusifs.');}S.vehicles=structuredClone(d.vehicles);if(recruitmentAudit(totals(),effectiveBudget()).some(i=>i.level==='error'))throw Error('Composition incompatible avec le contexte, le budget ou le scénario.');render();}catch(error){for(const k of Object.keys(S))if(!(k in before))delete S[k];Object.assign(S,before);F=priorF;render();throw error;}finally{window.alert=realAlert;}}
+ async function load(d){if(!d||d.format!=='VFV_CAPTURES_V01'||![cfg.revision,'CAPTURES_BETA_01'].includes(d.policy)||d.formation_id!==S.formation||d.composition?.formation_id!==S.formation||!Array.isArray(d.vehicles)||d.vehicles.length>100)throw Error('Sauvegarde de prises incompatible.');const before=structuredClone(S),priorF=F,messages=[],realAlert=window.alert;try{S.captures={enabled:false,context:''};window.alert=m=>messages.push(String(m));await importOld({target:{files:[new File([JSON.stringify(d.composition)],'force.json',{type:'application/json'})],value:''}});if(!messages.some(m=>/import/i.test(m))||messages.some(m=>/refus|erreur|invalide|impossible|incompatible/i.test(m)))throw Error(messages.join(' ')||'Import refusé.');S.captures={enabled:true,context:''};const allowed=new Set(vehicleSource().map(v=>v.id));for(const x of d.vehicles){const v=vdata(x?.id);if(!v||!allowed.has(x.id)||!Array.isArray(x.options)||new Set(x.options).size!==x.options.length||x.options.some(i=>!Number.isSafeInteger(i)||!allWeapons(v)[i]?.optionnelle)||isCaptured(x.id)&&x.options.length&&!v.capture.nativeOptions)throw Error('Profil ou armement non autorisé.');const groups=x.options.map(i=>allWeapons(v)[i].groupe_alternative).filter(Boolean);if(new Set(groups).size!==groups.length)throw Error('Armements exclusifs.');}S.vehicles=structuredClone(d.vehicles);if(recruitmentAudit(totals(),effectiveBudget()).some(i=>i.level==='error'))throw Error('Composition incompatible avec le contexte, le budget ou le scénario.');render();}catch(error){for(const k of Object.keys(S))if(!(k in before))delete S[k];Object.assign(S,before);F=priorF;render();throw error;}finally{window.alert=realAlert;}}
  $$('export').onclick=async()=>{if(!enabled())return exportOld();try{const d=await save(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='vfv_prises_'+S.formation.toLowerCase()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}catch(error){alert(error.message);}};
  $$('import').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format==='VFV_CAPTURES_V01'){await load(d);alert('Composition avec véhicules de prise importée.');}else{const before=structuredClone(S),priorF=F,messages=[],realAlert=window.alert;try{S.captures={enabled:false,context:''};window.alert=m=>messages.push(String(m));await importOld(e);if(!messages.some(m=>/import/i.test(m))||messages.some(m=>/refus|erreur|invalide|impossible|incompatible/i.test(m)))throw Error(messages.join(' ')||'Import refusé.');S.captures={enabled:false,context:''};render();}catch(error){for(const k of Object.keys(S))if(!(k in before))delete S[k];Object.assign(S,before);F=priorF;render();throw error;}finally{window.alert=realAlert;}for(const m of messages)alert(m);}}catch(error){alert('Import refusé : '+error.message);}finally{e.target.value='';}};
  document.head.insertAdjacentHTML('beforeend','<style>#capturePanel{padding:10px 0;margin:8px 0 12px}.capture-switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}.capture-switch .selected{font-weight:750;color:#294b36}.capture-toggle{position:relative;display:inline-block;width:48px;height:26px;flex:none;margin:0}.capture-toggle input{position:absolute;width:100%;height:100%;margin:0;opacity:0;z-index:2;cursor:pointer}.capture-toggle span{display:block;width:48px;height:26px;background:#b7c1b9;border-radius:20px}.capture-toggle span:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;background:white;border-radius:50%;transition:transform .15s}.capture-toggle input:checked+span{background:#3d624b}.capture-toggle input:checked+span:after{transform:translateX(22px)}.capture-toggle input:focus-visible+span{outline:3px solid #4c7aa5;outline-offset:3px}#captureSettings{margin-top:12px}#captureSettings select{width:100%}#captureNote,.capture-reference{font-size:11px;line-height:1.45}.capture-reference{margin-top:8px;padding-top:6px;border-top:1px solid #d9dfd7}.captured-vehicle{border:2px solid #3677b2!important}.capture-reference,.capture-reference a{color:#a62d2d}#capturePanel [hidden]{display:none!important}@media print{#capturePanel{display:none}}</style>');
@@ -14474,5 +14762,5 @@ function effectiveBudget(){return rule()?((usesTypedLots()||isUSAMec())?Math.max
 })();
 
 </script><script src="recruitment-costs.js?v=20261107"></script>
-<script src="illustrations.js?v=20261218.2"></script>
+<script src="illustrations.js?v=20261219.1"></script>
 <script src="interface-commune.js?v=20261213.12"></script></body></html>

@@ -1023,6 +1023,24 @@
   containedFiles.add("images/PS_FR_AMD-20261218.2.webp");
   containedFiles.add("images/PS_FR_LORRAINE38L-20261218.2.webp");
   containedFiles.add("images/PS_CAPTURE_PRISE025_PS_FR_S35-20261218.2.webp");
+  // Photos fournies et publication autorisée par David, 20261219.1. Contextes issus des fichiers fournis.
+  Object.assign(files,{"CAPTURE_PRISE045_GER_V_STUG":"images/CAPTURE_PRISE045_GER_V_STUG-20261219.1.webp","CAPTURE_PRISE046_GER_V_251_1":"images/CAPTURE_PRISE046_GER_V_251_1-20261219.1.webp","PS_CAPTURE_PRISE046_PS_GER_V_251":"images/CAPTURE_PRISE046_GER_V_251_1-20261219.1.webp","CAPTURE_PRISE047_GER_V_250_9":"images/CAPTURE_PRISE047_GER_V_250_9-20261219.1.webp","PS_CAPTURE_PRISE047_PS_GER_V_250_9":"images/CAPTURE_PRISE047_GER_V_250_9-20261219.1.webp","CAPTURE_PRISE011_GER_V_PANTHER":"images/CAPTURE_PRISE011_GER_V_PANTHER-20261219.1.webp","USA_V_CHAFFEE":"images/USA_V_CHAFFEE-20261219.1.webp","USA_V_HELLCAT":"images/USA_V_HELLCAT-20261219.1.webp","USA_V_M8_SCOTT":"images/USA_V_M8_SCOTT-20261219.1.webp","PS_USA_V_M8_SCOTT":"images/USA_V_M8_SCOTT-20261219.1.webp","USA_V_M20":"images/USA_V_M20-20261219.1.webp","PS_USA_V_M20":"images/USA_V_M20-20261219.1.webp","PS_USA_V_HALFTRACK":"images/PS_USA_V_HALFTRACK-20261219.1.webp","GER_APPUI_LEIG18":"images/GER_APPUI_LEIG18-20261219.1.webp","SOV_V_SU76":"images/SOV_V_SU76-20261219.1.webp","PS_SOV_V_SU76":"images/SOV_V_SU76-20261219.1.webp","FR_APPUI_SNIPER":"images/FR_APPUI_SNIPER-20261219.1.webp"});
+  delete captions['images/409d500cbad2569f5a35.webp'];
+  delete captionsEs['images/409d500cbad2569f5a35.webp'];
+  Object.assign(captions,{"images/CAPTURE_PRISE045_GER_V_STUG-20261219.1.webp":["Début 1945 · 104th Infantry Division américaine","StuG III Ausf. G de prise · casemate renforcée de béton"],"images/CAPTURE_PRISE046_GER_V_251_1-20261219.1.webp":["Schoppen, Belgique · 22 janvier 1945","Sd.Kfz. 251 Ausf. D · 1st Infantry Division américaine"],"images/CAPTURE_PRISE047_GER_V_250_9-20261219.1.webp":["Italie, 1943–1944","Sd.Kfz. 250/9 de prise allié"],"images/CAPTURE_PRISE011_GER_V_PANTHER-20261219.1.webp":["Pays-Bas, automne 1944 · Coldstream Guards","Panther « Cuckoo » en service britannique"],"images/USA_V_CHAFFEE-20261219.1.webp":["Petit-Tiers, Belgique · février 1945","M24 Chaffee à camouflage hivernal"],"images/USA_V_HELLCAT-20261219.1.webp":["Europe de l’Ouest, hiver 1944–1945","M18 Hellcat"],"images/USA_V_M8_SCOTT-20261219.1.webp":["Près de Karlsbrunn, Allemagne · 6 février 1945","M8 Scott · 106th Cavalry Group"],"images/USA_V_M20-20261219.1.webp":["Europe du Nord-Ouest, 1944–1945","M20 · 113th Cavalry Group"],"images/PS_USA_V_HALFTRACK-20261219.1.webp":["Allemagne, mars 1945","M3A1 Half-track « E-21 » sur un pont Treadway"],"images/GER_APPUI_LEIG18-20261219.1.webp":["Normandie, été 1944","Pièce d’infanterie de 7,5 cm leIG 18"],"images/SOV_V_SU76-20261219.1.webp":["Front de l’Est, 1943–1945","SU-76M · casemate bâchée"],"images/FR_APPUI_SNIPER-20261219.1.webp":["France, mai 1940","Binôme de tireur d’élite français · fusil Lebel à lunette"]});
+  Object.assign(captionsEs,{"images/CAPTURE_PRISE045_GER_V_STUG-20261219.1.webp":["Principios de 1945 · 104th Infantry Division estadounidense","StuG III Ausf. G capturado · casamata reforzada con hormigón"],"images/CAPTURE_PRISE046_GER_V_251_1-20261219.1.webp":["Schoppen, Bélgica · 22 de enero de 1945","Sd.Kfz. 251 Ausf. D · 1st Infantry Division estadounidense"],"images/CAPTURE_PRISE047_GER_V_250_9-20261219.1.webp":["Italia, 1943–1944","Sd.Kfz. 250/9 capturado por los Aliados"],"images/CAPTURE_PRISE011_GER_V_PANTHER-20261219.1.webp":["Países Bajos, otoño de 1944 · Coldstream Guards","Panther « Cuckoo » en servicio británico"],"images/USA_V_CHAFFEE-20261219.1.webp":["Petit-Tiers, Bélgica · febrero de 1945","M24 Chaffee con camuflaje invernal"],"images/USA_V_HELLCAT-20261219.1.webp":["Europa occidental, invierno de 1944–1945","M18 Hellcat"],"images/USA_V_M8_SCOTT-20261219.1.webp":["Cerca de Karlsbrunn, Alemania · 6 de febrero de 1945","M8 Scott · 106th Cavalry Group"],"images/USA_V_M20-20261219.1.webp":["Europa noroccidental, 1944–1945","M20 · 113th Cavalry Group"],"images/PS_USA_V_HALFTRACK-20261219.1.webp":["Alemania, marzo de 1945","M3A1 Half-track « E-21 » sobre un puente Treadway"],"images/GER_APPUI_LEIG18-20261219.1.webp":["Normandía, verano de 1944","Cañón de infantería de 7,5 cm leIG 18"],"images/SOV_V_SU76-20261219.1.webp":["Frente oriental, 1943–1945","SU-76M · casamata cubierta con lona"],"images/FR_APPUI_SNIPER-20261219.1.webp":["Francia, mayo de 1940","Equipo de francotirador francés · fusil Lebel con mira telescópica"]});
+  containedFiles.add("images/CAPTURE_PRISE045_GER_V_STUG-20261219.1.webp");
+  containedFiles.add("images/CAPTURE_PRISE046_GER_V_251_1-20261219.1.webp");
+  containedFiles.add("images/CAPTURE_PRISE047_GER_V_250_9-20261219.1.webp");
+  containedFiles.add("images/CAPTURE_PRISE011_GER_V_PANTHER-20261219.1.webp");
+  containedFiles.add("images/USA_V_CHAFFEE-20261219.1.webp");
+  containedFiles.add("images/USA_V_HELLCAT-20261219.1.webp");
+  containedFiles.add("images/USA_V_M8_SCOTT-20261219.1.webp");
+  containedFiles.add("images/USA_V_M20-20261219.1.webp");
+  containedFiles.add("images/PS_USA_V_HALFTRACK-20261219.1.webp");
+  containedFiles.add("images/GER_APPUI_LEIG18-20261219.1.webp");
+  containedFiles.add("images/SOV_V_SU76-20261219.1.webp");
+  containedFiles.add("images/FR_APPUI_SNIPER-20261219.1.webp");
   if (gallerySpanish) Object.assign(captions, captionsEs);
   function image(id,label) {
     const file = files[id];
@@ -1082,6 +1100,7 @@
     const german = nation === 'GER' || S.formation.startsWith('PS_GER_');
     const germanId = german && (
       /pak\s*40/i.test(supportName) ? 'GER_APPUI_PAK40'
+      : /leIG\s*18/i.test(supportName.replace(/\s/g,'')) ? 'GER_APPUI_LEIG18'
       : /leFH\s*18/i.test(supportName) ? 'GER_APPUI_LEFH'
       : /lance[- ]flammes|\bLF\b/i.test(supportName+' '+(o.model?.type||'')) ? 'GER_APPUI_LF'
       : /MG\s*42|\bMMG\b/i.test(supportName+' '+(o.model?.type||'')) ? 'GER_APPUI_MG42'
@@ -1093,9 +1112,10 @@
     const frenchHotchkiss = (nation === "FR" || S.formation.startsWith("PS_FR_")) && /hotchkiss\s*1914/i.test(supportName);
     const french = nation === 'FR' || S.formation.startsWith('PS_FR_');
     const frenchMortar81 = french && o.model?.equipe?.chef_armement === 'Mo.M' && /mortier/i.test(supportName);
+    const frenchSniper = french && o.model?.type === 'Sniper';
     const french25 = french && o.model?.type === 'Canon A/C' && /25\s*mm/i.test(supportName);
     const americanM1 = (nation === 'USA' || S.formation.startsWith('PS_USA_')) && /M1\s*57\s*mm/i.test(supportName);
-    const fallbackId = !o.capture && (germanId || (frenchMortar81 ? 'FR_APPUI_MORTIER81' : '') || (french25 ? 'FR_APPUI_25' : '') || (americanM1 ? "USA_APPUI_M1_57" : "") || (frenchHotchkiss ? "FR_APPUI_HOTCHKISS1914" : /Vickers/i.test(supportName) ? 'VICKERS_APPUI'
+    const fallbackId = !o.capture && (germanId || (frenchSniper ? 'FR_APPUI_SNIPER' : '') || (frenchMortar81 ? 'FR_APPUI_MORTIER81' : '') || (french25 ? 'FR_APPUI_25' : '') || (americanM1 ? "USA_APPUI_M1_57" : "") || (frenchHotchkiss ? "FR_APPUI_HOTCHKISS1914" : /Vickers/i.test(supportName) ? 'VICKERS_APPUI'
       : (nation === 'USA' || S.formation.startsWith('PS_USA_')) && /bazooka/i.test(supportName) ? 'USA_APPUI_BAZOOKA'
       : (nation === 'URSS' || S.formation.startsWith('PS_SOV_')) && /sniper/i.test(supportName) ? 'SOV_SNIPER_APPUI' : ''));
     const html = image(S.formation+'_'+o.id,o.name) || image(fallbackId,o.name);
