@@ -22,8 +22,26 @@ main{grid-template-columns:minmax(475px,1.14fr) minmax(365px,1fr)}
 .sticky{box-shadow:0 2px 6px #193c2d0b}
 @media(max-width:899px){main{display:flex;flex-direction:column}aside{order:-1;max-height:49dvh;margin:0}}
 @media print{main{display:block}}
+#list,#army{min-height:0;min-width:0;overflow-y:auto;scrollbar-color:#65806e #e5ede3}
+#list{overflow-y:scroll}
+#list::-webkit-scrollbar,#army::-webkit-scrollbar{width:13px}
+#list::-webkit-scrollbar-thumb,#army::-webkit-scrollbar-thumb{background:#65806e;border:3px solid #e5ede3;border-radius:9px}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+#army{flex:1}
+footer{align-items:baseline;gap:4px 12px;font-size:13px;overflow:auto;max-height:24dvh}
+footer .warn{width:100%}
+.split{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+.split label{margin:0;display:flex;align-items:center;gap:4px;padding:4px 7px;background:white;border:1px solid #ccd5ca;border-radius:6px}
+.split label:focus-within,.split .current{border-color:#28563f;background:#e5ede3}
+.split select{width:auto;padding:4px}
+#numbers .line{width:100%}
+#numbers .primary:disabled{color:#fff}
+@media screen and (min-width:900px){main{grid-template-rows:minmax(0,1fr)}}
+@media screen and (max-width:899px){#army,footer{max-height:none;overflow:visible}footer{order:-1}#list{max-height:55dvh}}
+@media screen and (max-height:550px){body{height:auto}#list{max-height:85dvh}.sticky{position:static}main{grid-template-rows:auto}#army{max-height:75dvh}}
+@media print{.left,#army,footer{display:block;max-height:none;overflow:visible}}
 </style>
-<header><a href="../">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.2 · 200 PTS</small><button class="push" onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.3 · 200 PTS</small><button class="push" onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="pick"></dialog>
 <script>
 
@@ -144,7 +162,7 @@ const keyStore='bob-adg-127-01'
 let show=false
 // Seuils inclusifs des stratèges, alliances, options et profils des cinq listes.
 function periods(){
- const cuts=new Set([961,1051,1008]) // début de la fiche géorgienne 215
+ const cuts=new Set([961,1051])
  function add(lo,hi){if(lo>961&&lo<=1050)cuts.add(lo);if(hi>=961&&hi<1050)cuts.add(hi+1)}
  for(const [,lo,hi] of leaders)add(lo,hi)
  for(const [,,lo,hi] of allies)add(lo,hi)
@@ -161,26 +179,54 @@ function catalogue(list){
  const max=room(g,p,active)
  if(!max&&!show)return ''
  const why=g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==127&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':'Budget insuffisant')
- return `<div class="variant"><label class="profile ${max?'':'muted'}"><input type="checkbox" ${max?'':'disabled'} onchange="quantity(this,'${g.key}',${i},${max})"><span>${p.type}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
+ return `<div class="variant"><label class="profile ${max?'':'muted'}"><input type="checkbox" ${max?'':'disabled'} onchange="quantity(this,'${g.key}',${i})"><span>${p.type}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
  }).join('')
  if(!lines)return ''
  return `<div class="family"><div class="line"><b>${g.name}</b><small class="${g.n<g.min?'warn tag':''}">${g.min}–${g.max} · pris ${g.n}${g.elite<100?' · élite '+g.el+'/'+g.elite:''}</small></div>${lines}</div>`
  }).join('')
 }
-function quantity(box,key,i,max){
+function distribution(container,army,origin,initial,limit,changed){
+ const targets=roman.map((_,c)=>c).filter(c=>side(c)===army)
+ container.innerHTML=targets.map(c=>'<label class="'+(c===origin?'current':'')+'">Corps '+roman[c]+' <select data-corps="'+c+'"></select></label>').join('')
+ const fields=[...container.querySelectorAll('select')]
+ const read=()=>fields.map(f=>({c:+f.dataset.corps,q:+f.value}))
+ function update(reset=false){
+  const max=limit()
+  let values=read()
+  if(reset||sum(values,v=>v.q)>max)values=targets.map(c=>({c,q:c===origin?Math.min(initial,max):0}))
+  const count=sum(values,v=>v.q)
+  fields.forEach((f,i)=>{
+   const q=values[i].q
+   f.innerHTML=Array.from({length:max-count+q+1},(_,j)=>opt(j,j,q)).join('')
+  })
+  changed(count,max,values)
+ }
+ fields.forEach(f=>f.onchange=()=>update())
+ update(true)
+ return {read,update}
+}
+function quantity(box,key,i){
  const old=$('numbers')
  if(old){old.parentElement.querySelector('input').checked=false;old.remove()}
  if(!box.checked)return
  const nums=document.createElement('div')
  nums.id='numbers'
- nums.innerHTML='<b>Quantité · Corps '+roman[active]+'</b>'+Array.from({length:max},(_,j)=>`<button onclick="recruit('${key}',${i},${j+1})">${j+1}</button>`).join('')
+ const g=groups().find(t=>t.key===key),p=g.profiles[i]
+ nums.innerHTML='<div class="split"></div><div class="line"><span aria-live="polite"></span><button class="primary">Ajouter</button></div>'
+ const add=nums.querySelector('button')
+ const dist=distribution(nums.firstChild,g.a,active,0,()=>room(g,p,active),(count,max)=>{
+  nums.querySelector('span').textContent=count+' / '+max+' disponibles · '+count*p.cost+' pts · Catégorie '+(g.n+count)+' / '+g.max
+  add.disabled=!count
+ })
+ add.onclick=()=>recruit(key,i,dist.read())
  box.closest('.variant').append(nums)
  nums.scrollIntoView({block:'nearest'})
 }
-function recruit(key,i,q){
+function recruit(key,i,parts){
  const g=groups().find(t=>t.key===key),p=g?.profiles[i]
- if(!p||!Number.isInteger(q)||q<1||q>room(g,p,active))return
- edit(()=>state.rows.push({...p,key,name:g.name,c:active,q,id:++state.seq}))
+ const q=sum(parts,v=>v.q)
+ if(!p||parts.some(v=>!roman[v.c]||side(v.c)!==g.a||!Number.isInteger(v.q)||v.q<0)||q<1||q>room(g,p,active))return
+ edit(()=>{for(const {c,q} of parts)if(q)state.rows.push({...p,key,name:g.name,c,q,id:++state.seq})})
  const army=$('army'),row=$('unit-'+state.seq)
  if(row&&innerWidth>=900){
  const a=army.getBoundingClientRect(),b=row.getBoundingClientRect()
@@ -195,7 +241,7 @@ function render(reset=false){
  if(empty.length)alerts.push('Corps à compléter '+empty.join(', '))
  if(budget>200)alerts.push('Dépassement de '+(budget-200)+' pts')
  if(ally&&subtotal(2)>80)alerts.push('Allié au-delà de 80 pts')
- const note=ally===215&&state.year<1008?'À vérifier · La liste 127 autorise les Géorgiens après 976, la 215 débute en 1008.':ally===138&&state.year>1008?'À vérifier · Alliance permise jusqu’en 1025 par la 127. Seule la base 138 est proposée après 1008.':''
+
  const cards=catalogue(list)
  $('app').innerHTML=`<div class="bar"><div><h2>127 · Byzantins nicéphoriens</h2><small>961–1050 ap. J.-C. · Plaine, Montagne</small></div>
  <label>Période <select onchange="changeDate(+this.value)">${periodOptions()}</select></label>
@@ -203,7 +249,7 @@ function render(reset=false){
  ${ally===138&&state.year<=1008?'<label><input type="checkbox" '+(state.alep?'checked':'')+' onchange="changeMode(this.checked)"> Alep</label>':''}
  <label><input type="checkbox" ${state.camp?'checked':''} onchange="edit(()=>state.camp=this.checked)"> Camp fortifié (+6)</label>
  <div><div class="budget">${budget} / 200 pts</div><div id="meter"><div style="width:${Math.max(0,budget/2)}%"></div></div></div></div>
- <main><section id="army">${roman.map((n,c)=>{
+ <main><div class="left"><section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==127,rr=rows(c)
  return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]:c?'Byzantins':'Général en chef'}</h3><b>${sum(rr,r=>r.q)} unités · ${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
  <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank)).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'')).join(''))}</select>
@@ -211,10 +257,12 @@ function render(reset=false){
  <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>r.name.endsWith('*')).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
  ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr id="unit-${r.id}"><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}</article>`
  }).join('')}</section>
+ <footer aria-live="polite"><b>${200-budget} pts disponibles</b> · ${units} unité${units===1?"":"s"} · Commandement ${cmd}/6 · Initiative +${init} · Éclaireurs ${scouts} équiv. LH
+ ${alerts.length?'<div class="warn tag">À compléter ou corriger · '+alerts.join(' • ')+'</div>':'<b>Minima et budgets respectés</b>'}</footer></div>
 <aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===127?'Byzantins · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
- <details class="pad"><summary>Repères de composition</summary>Bêta française, liste 127 uniquement. Les effectifs restent modifiables au-delà du budget avec une alerte. Garde varègue dès 988, Normands dès 1018. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les cases jaunes rappellent les minima. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
- <footer><b>${200-budget} pts disponibles</b> · ${units} unités · Commandement ${cmd}/6 · Initiative +${init} · Éclaireurs ${scouts} équiv. LH
- ${alerts.length?'<div class="warn tag">À compléter ou corriger · '+alerts.join(' • ')+'</div>':'<b>Minima et budgets respectés</b>'}${note?'<div class="warn tag">'+note+'</div>':''}</footer>`
+ <details class="pad"><summary>Repères de composition</summary>Liste 127 · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Les dates des contingents suivent la liste byzantine. Les minima byzantins se répartissent librement entre les corps byzantins. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Les effectifs restent modifiables au-delà du budget avec une alerte. Garde varègue dès 988, Normands dès 1018. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les cases jaunes rappellent les minima. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
+
+`
  $('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
  try{localStorage.setItem(keyStore,JSON.stringify(state))}catch{}
 }
@@ -245,26 +293,36 @@ function choose(key,id=0){
  const profiles=g.profiles.filter(p=>capacity(p)>0)
  if(!profiles.length)return
  dialog.innerHTML=`<form id="form"><h2>${g.name}</h2><p class="sub">${g.min}–${g.max} unités · ${g.n} déjà recrutées</p>
- <label>Corps<select id="dest">${roman.map((n,i)=>side(i)===g.a?opt(i,'Corps '+n,c):'').join('')}</select></label>
+
  <label>Profil et options<select id="profile">${profiles.map((p,i)=>opt(i,p.label+' · '+p.cost+' pts',r?profiles.findIndex(t=>t.label===r.label):0)).join('')}</select></label>
- <label>Quantité <input id="qty" type="number" min="1" required value="${r?r.q:1}"> <b id="price"></b></label><p id="info" class="warn"></p>
+ <p>Répartition de cette ligne</p><div id="dest" class="split"></div><p class="pad"><b id="price"></b></p><p id="info" class="sub"></p>
  <div class="line">${r?'<button type="button" id="remove">Retirer</button>':''}<button type="button" onclick="document.getElementById('pick').close()">Annuler</button><button class="primary">${r?'Enregistrer':'Ajouter'}</button></div></form>`
- function update(){
- const p=profiles[+$('profile').value],q=$('qty'),max=capacity(p)
- q.max=max
- $('price').textContent=q.value*p.cost+' pts · max '+max
- $('info').textContent=r&&state.gens[c].unit===id&&+$('dest').value!==c?'Le général restera dans son corps et deviendra indépendant.':''
- }
- $('profile').onchange=$('dest').onchange=$('qty').oninput=update;update()
+ const profile=()=>profiles[+$('profile').value]
+ const dist=distribution($('dest'),g.a,c,r?r.q:1,()=>capacity(profile()),(q,max,parts)=>{
+  $('price').textContent=q+' / '+max+' unités · '+q*profile().cost+' pts'
+  $('info').textContent=r&&state.gens[c].unit===id&&!parts.some(v=>v.c===c&&v.q)?'Le général restera dans son corps et deviendra indépendant.':''
+  $('form').querySelector('button.primary').disabled=!q
+ })
+ $('profile').onchange=()=>dist.update()
+
+
+
+
+
+
  if(r)$('remove').onclick=()=>{dialog.close();edit(()=>state.rows=state.rows.filter(t=>t.id!==id))}
  $('form').onsubmit=e=>{
  e.preventDefault()
- const p=profiles[+$('profile').value],q=+$('qty').value,d=+$('dest').value
+ const p=profile(),parts=dist.read().filter(v=>v.q),q=sum(parts,v=>v.q)
  if(!Number.isInteger(q)||q<1||q>capacity(p))return
- dialog.close();active=d
- edit(()=>{let row={...p,key,name:g.name,c:d,q,id:id||++state.seq};if(r)Object.assign(r,row);else state.rows.push(row)})
+ dialog.close();active=parts.some(v=>v.c===c)?c:parts[0].c
+ edit(()=>{
+  const replacements=parts.map(v=>({...p,key,name:g.name,...v,id:r&&v.c===c?id:++state.seq}))
+  if(r)state.rows.splice(state.rows.indexOf(r),1,...replacements)
+  else state.rows.push(...replacements)
+ })
  }
- dialog.showModal();$('qty').select()
+ dialog.showModal()
 }
 try{
  const saved=JSON.parse(localStorage.getItem(keyStore))
