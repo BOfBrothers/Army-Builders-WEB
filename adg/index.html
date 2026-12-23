@@ -227,8 +227,39 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
 #list .conditional:hover{background:var(--soft)}
 #list .conditional input{cursor:pointer}
 @media print{.bar button[aria-haspopup]{display:inline!important;border:none}}
-</style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.14 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+#guide{align-self:start;min-width:0;max-height:100%;overflow:auto;background:#fffefa;overflow-wrap:anywhere;line-height:1.35;font-size:14px}
+#guide h2{color:white;background:var(--ink);padding:12px 14px}
+#guide .recruitFacts{display:grid;gap:6px;padding:10px 12px;color:var(--ink);background:var(--soft)}
+#guide .recruitFacts button{white-space:normal;text-align:left;font-weight:bold}
+#guide .recruitFacts b{font-size:17px}
+#guide .pad{padding:10px 12px}
+#guide ul{padding-left:17px;margin:6px 0}
+#guide li+li{margin-top:5px}
+#guide details,.otherModes{border-top:1px solid #dedacc}
+#guide summary,.otherModes summary{cursor:pointer;font-weight:650;color:var(--ink);padding:6px 0}
+#guide .profile{grid-template-columns:18px minmax(0,1fr) auto;font-size:13px;padding:6px 1px}
+#guide .conditional,.modeChoice{background:#fff5da;color:#664400}
+#guide .muted{background:#f4f3ef}
+#guide .legend{border-top:1px solid #dedacc}
+.legend span{display:flex;align-items:center;gap:8px;margin-top:5px}
+.legend span:before{content:'';border:1px solid #0003;background:var(--dot);width:12px;height:12px;border-radius:3px;flex:none}
+.modePrompt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 12px 0;background:#fff5da;font-size:13px}
+.modePrompt select{min-width:0;max-width:100%}
+@media screen and (min-width:1640px){
+ #app{max-width:1750px}main{grid-template-columns:280px 290px minmax(0,1.08fr) minmax(0,1fr)}
+ header{padding-inline:max(12px,calc((100% - 1726px)/2))}
+ .infoRail{display:contents}
+}
+@media screen and (max-width:1639px){
+ .infoRail{min-width:0;min-height:0;max-height:100%;overflow:auto;order:-3}
+ #guide,#summary{max-height:none;overflow:visible}
+ #guide{margin-bottom:10px}
+}
+@media screen and (max-width:899px),screen and (max-height:620px){
+ .infoRail{max-height:none;overflow:visible}#guide{max-height:none}
+}
+@media print{.infoRail{display:contents}#guide,.otherModes{display:none!important}}</style>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.15 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="datesDialog"></dialog><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results" role="region" aria-label="Armées disponibles" tabindex="0"></div></dialog>
@@ -1227,9 +1258,74 @@ function allianceConsequences(before,after){
  const lost=[...prior].filter(n=>!next.has(n))
  return lost.length?'Alliés qui ne seront plus disponibles · '+lost.join(', '):''
 }
-function fullPeriod(){
+// Analyser la composition réelle, y compris après import et annulation.
+function dateEffects(){
+ const spans=periods().filter(([year])=>withDraft({...state,year},()=>validMode(main())))
+ const views=spans.map(([year])=>withDraft({...state,year},()=>({
+  list:groups(),ally:!state.ally||validMode(state.ally)&&options().some(([a])=>a===state.ally),
+  leader:state.gens[0].rank!==3||names().includes(state.leader),
+  def:(!state.camp||+state.camp===campCost()||state.camp===true&&campCost())&&state.forts<=fortMax()&&(!state.obstacles||state.forts+state.obstacles<=obstacleMax()),
+  cmd:stats().cmd<=command()
+ })))
+ const reasons=new Set(),changes=[],draft=structuredClone(state)
+ draft.flex=true;draft.slice=false
+ const origin=possibleName(main())
+ if(origin)reasons.add('Variante · '+origin)
+ if(main()===60&&state.mode==='thessaly')reasons.add('Les peltastes thessaliens (4–8) et les cavaliers thessaliens (2–8) remplacent les contingents habituels.')
+ const endAlly=views.some(v=>!v.ally)
+ if(state.ally)reasons.add('Corps III · '+(listedAllies().find(([id])=>id===state.ally)?.[1]||titles[state.ally])+(endAlly?' limite les dates':''))
+ if(endAlly){changes.push('Fin de l’alliance du corps III');draft.ally=0;draft.aux='base'}
+ if(views.some(v=>!v.leader)){
+  reasons.add('Stratège · '+state.leader)
+  changes.push(state.leader+' remplacé par un général brillant')
+  draft.gens[0].rank=2;delete draft.leader
+ }
+ if(views.some(v=>!v.cmd))reasons.add('Niveau de commandement requis')
+ if(views.some(v=>!v.def))reasons.add('Camp ou défenses liés à la période')
+ draft.rows=draft.rows.filter(r=>{
+  const title='Corps '+roman[r.c]+' · '+r.q+' × '+r.label
+  if(endAlly&&r.c===2){changes.push('Retrait · '+title);return false}
+  const choice=views.map(v=>v.list.find(g=>g.key===r.key&&!g.reason)?.profiles||[])
+  if(choice.every(ps=>ps.some(p=>p.label===r.label&&p.cost===r.cost)))return true
+  reasons.add(r.name.replace('*','')+' · '+r.label+' (corps '+roman[r.c]+')')
+  // Conserver l’unité et les autres options si seule l’armure est datée.
+  const unarmoured=r.mods.includes('a')&&choice[0]?.find(p=>p.type===r.type&&p.mods===r.mods.replace('a',''))
+  if(unarmoured&&choice.every(ps=>ps.some(p=>p.label===unarmoured.label&&p.cost===unarmoured.cost))){
+   changes.push(title+' → '+unarmoured.label)
+   Object.assign(r,unarmoured)
+   return true
+  }
+  changes.push('Retrait · '+title)
+  return false
+ })
+ draft.gens.forEach((g,c)=>{
+  if(g.unit&&!draft.rows.some(r=>r.id===g.unit)){g.unit=0;changes.push('Général indépendant · corps '+roman[c])}
+ })
+ return {spans,reasons:[...reasons],changes,draft}
+}
+function automaticDates(){
  $('datesDialog').close()
  if(!state.flex)edit(()=>{state.flex=true;state.slice=false})
+}
+function fullPeriod(){
+ const {spans,draft,changes}=dateEffects()
+ const dates=spanText(spans),possible=dateWindows(draft)
+ if(!possible.length||spanText(possible)!==dates||withDraft(draft,()=>allowed(draft.rows,draft.gens)||budgetWorseForReset())){
+  alert('Impossible de libérer toutes ces dates sans modifier d’autres choix. Vérifiez le commandement, les défenses et les quotas. Aucun changement effectué.');return
+ }
+ if(changes.length&&!confirm(['Rétablir '+dates+' ?',...changes,'Budget après modification · '+withDraft(draft,total)+' / 200 pts','Les autres unités seront conservées.'].join('\n')))return
+ $('datesDialog').close()
+ if(changes.length||!state.flex)edit(()=>state=draft,true,'',true)
+}
+function budgetWorseForReset(){return total()>200||!!allyProblem()}
+function choiceInfo(){
+ const {reasons,spans}=dateEffects()
+ const windows=dateWindows()
+ const lost=allianceConsequences(spans,state.flex?windows:windows.filter(([lo,hi])=>lo<=state.year&&state.year<=hi))
+ if(!state.flex)reasons.unshift('Date fixée manuellement')
+ if(lost)reasons.push(lost)
+ if(!reasons.length)return '<p>Aucune restriction supplémentaire.</p>'
+ return '<ul>'+reasons.map(t=>'<li>'+safeName(t)+'</li>').join('')+'</ul>'
 }
 function dateLabel(){
  if(!state.flex){
@@ -1301,24 +1397,26 @@ function propose(box,index){
  const cap=Math.max(...plans.map(v=>v.capacity))
  quantity(box,key,0,{p,cap,plans})
 }
-function acceptPlan(key,p,parts,plans){
+function acceptPlan(key,p,parts,plans,choice=null){
  const q=sum(parts,v=>v.q)
  const plan=plans.find(t=>t.capacity>=q&&state.year>=t.year&&state.year<=t.end)||plans.find(t=>t.capacity>=q)
  if(!plan||q<1||parts.some(v=>!Number.isInteger(v.q)||v.q<0||side(v.c)!==plan.g.a))return
  const draft=structuredClone(state)
+ if(choice)draft[choice.field]=choice.id
  const unlock=!draft.flex&&(draft.year<plan.year||draft.year>plan.end)
  if(unlock||draft.flex)draft.year=plan.year
  draft.flex=draft.flex||unlock
  const newLeader=plan.rank!==draft.gens[0].rank
  if(newLeader){draft.gens[0].rank=plan.rank;draft.leader=plan.leader}
  for(const v of parts)if(v.q)draft.rows.push({...p,...v,key,name:plan.g.name,id:++draft.seq})
- const issue=allowed(draft.rows,draft.gens)
+ const issue=allowed(draft.rows,draft.gens)||withDraft(draft,allyProblem)
  if(issue){alert(issue);return}
  const spans=dateWindows(draft)
  if(!spans.length){alert('Aucune période compatible. La composition reste inchangée.');return}
  const before=dateWindows()
- if(unlock||newLeader||draft.flex&&spans.length<before.length){
-  const conditions=[q+' × '+p.label,unlock?'La date choisie sera remplacée par une période automatique.':'',
+ if(choice||unlock||newLeader||draft.flex&&spans.length<before.length){
+  const required=choice?withDraft(draft,()=>missing().map(g=>g.name.replace('*','')+' × '+(g.min-g.n)).join(', ')):''
+  const conditions=[q+' × '+p.label,choice?'Changement de variante · '+choice.title:'',required?'Restera à recruter · '+required:'',unlock?'La date choisie sera remplacée par une période automatique.':'',
    newLeader?'Brasidas devient stratège · '+(withDraft(draft,total)-total()-q*p.cost)+' pts supplémentaires.':'',
    draft.ally?'Allié · '+titles[draft.ally]+' '+(possibleName(draft.ally)||''):allianceConsequences(before,spans),draft.flex?'Dates possibles · '+spanText(spans):bc(draft.year),
    'Les prochains recrutements seront limités aux choix compatibles. Confirmer ?']
@@ -1328,9 +1426,11 @@ function acceptPlan(key,p,parts,plans){
 }
 
 function datePicker(){
- const box=$('datesDialog')
+ const box=$('datesDialog'),effective=spanText(dateWindows()),scope=spanText(dateEffects().spans)
  box.innerHTML='<div class="line"><h2>Date de l’armée</h2><button onclick="$(\'datesDialog\').close()">Fermer</button></div>'+
- '<button class="range '+(state.flex?'on':'')+'" onclick="fullPeriod()">Période complète · '+datesLabel(...book[main()])+'</button><p class="sub">Les recrutements déterminent les dates possibles. Retirer une unité peut élargir la période.</p>'+
+ '<button class="range '+(state.flex&&effective===scope?'on':'')+'" onclick="fullPeriod()">Rétablir la période complète · '+scope+'</button>'+
+ '<p class="sub">Les options à retirer seront détaillées avant confirmation. La variante choisie est conservée.</p>'+
+ (effective!==scope?'<button class="range '+(state.flex?'on':'')+'" onclick="automaticDates()">Conserver mes choix · '+effective+'</button>':'')+
  '<form id="yearForm"><label>Année <input required type="number" min="1" max="5000" value="'+Math.abs(state.year)+'" id="yearNumber"></label><select aria-label="Ère" id="yearEra">'+
  (book[main()][0]<0?opt(-1,'av. J.-C.',Math.sign(state.year)):'')+(book[main()][1]>0?opt(1,'ap. J.-C.',Math.sign(state.year)):'')+'</select><button class="primary">Appliquer</button></form><p id="yearError" role="alert"></p><h3>Périodes de recrutement</h3>'+
  periods().map(([lo,hi])=>'<button class="range '+(!state.flex&&state.year>=lo&&state.year<=hi?'on':'')+'" onclick="selectYear('+lo+',true)">'+datesLabel(lo,hi)+'</button>').join('')
@@ -1468,15 +1568,66 @@ function acquired(g,p){
  }).filter(Boolean)
  return '<small class="acquired">✓ En armée · '+split.join(' · ')+'</small>'
 }
+let switches=[]
+function variantIndex(list){
+ const a=side(active),field=a===main()?'mode':'aux'
+ const lookup=new Map()
+ switches=[]
+ const keys=new Set(list.filter(g=>g.a===a&&!g.match).map(g=>g.key))
+ if(!keys.size)return lookup
+ for(const [id,title] of modes(a)){
+  if(id===modeOf(a))continue
+  const draft={...state,[field]:id}
+  withDraft(draft,()=>{
+   for(const [year,end] of periods())withDraft({...draft,year},()=>{
+    if(!validMode(a))return
+    const next=groups()
+    if(!fitsDate(next))return
+    for(const g of next){
+     if(!keys.has(g.key)||g.reason)continue
+     for(const p of g.profiles){
+      const capacity=room(g,p,active)
+      if(!capacity)continue
+      if(!lookup.has(g.key))lookup.set(g.key,new Map())
+      const profiles=lookup.get(g.key)
+      if(!profiles.has(p.label))profiles.set(p.label,{p,choices:new Map()})
+      const choices=profiles.get(p.label).choices
+      if(!choices.has(id))choices.set(id,{field,id,title,plans:[]})
+      const choice=choices.get(id)
+      choice.plans.push({year,end,capacity,p,g,leader:state.leader,rank:state.gens[0].rank})
+     }
+    }
+   })
+  })
+ }
+ return lookup
+}
+function startSwitch(box,index){
+ const choices=switches[index]
+ const selected=box.closest('.variant').querySelector('.modeSelect')
+ const choice=choices[selected?+selected.value:0]
+ const plans=choice.plans
+ const {g,p}=plans[0]
+ quantity(box,g.key,0,{p,cap:Math.max(...plans.map(t=>t.capacity)),plans,choice})
+}
+function variantLine({p,choices}){
+ const options=[...choices.values()]
+ const index=switches.push(options)-1
+ const names=options.map(t=>t.title)
+ const select=options.length===1?'':'<label class="modePrompt">Choisir avant de cocher <select class="modeSelect" onchange="const b=this.closest(\'.variant\').querySelector(\'input\');if(b.checked)startSwitch(b,'+index+')">'+names.map((n,i)=>opt(i,n,0)).join('')+'</select></label>'
+ return '<div class="variant">'+select+'<label class="profile conditional"><input type="checkbox" onchange="startSwitch(this,'+index+')"><span>'+p.label+'<small class="condition">'+(options.length===1?'Passer à '+names[0]:'Changer de variante · '+names.length+' possibilités')+'</small></span><strong>'+p.cost+' pts</strong></label></div>'
+}
 function catalogue(list){
+ const alternate=variantIndex(list)
  const dated=mixedProfiles(),available=dateWindows()
  proposals=[]
  return list.filter(g=>g.a===side(active)).map(g=>{
  const required=missing(list).includes(g)
  const possibleProfiles=dated.get(g.key)
+ const others=alternate.get(g.key)
  const entries=g.profiles.map((p,i)=>({p,i}))
  for(const {p} of possibleProfiles?.values()||[])if(!g.profiles.some(v=>v.label===p.label))entries.push({p,i:-1})
- const lines=entries.map(({p,i})=>{
+ const lines=others?[...others.values()].map(variantLine).join(''):entries.map(({p,i})=>{
  const ranges=possibleProfiles?.get(p.label)?.ranges||[]
  const needsLeader=p.type.includes('Brasidas')&&i<0
  const compatible=available.filter(([year])=>ranges.some(([lo])=>year===lo))
@@ -1490,7 +1641,7 @@ function catalogue(list){
  const index=offer?proposals.push({key:g.key,p,reason})-1:-1
  const taken=acquired(g,p)
  if(!max&&!show&&!required&&!reason&&!taken)return ''
- const why=blocked?'Incompatible avec la composition · '+reason:offer?(needsLeader?'Stratège requis · ':state.flex?'Restreint les dates · ':'Changer de date · ')+reason:g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
+ const why=!g.match?'Aucune variante compatible avec les choix ou le budget actuels':blocked?'Incompatible avec la composition · '+reason:offer?(needsLeader?'Stratège requis · ':state.flex?'Restreint les dates · ':'Changer de date · ')+reason:g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
  const action=offer?'propose(this,'+index+')':max?"quantity(this,'"+g.key+"',"+i+")":''
  return `<div class="variant"><label class="profile ${offer?'conditional':max?'':'muted'}${taken?' recruited':''}"><input type="checkbox" ${action?'onchange="'+action+'"':'disabled'}><span>${p.type}${g.name.endsWith('*')&&!hostEligible({...p,key:g.key,name:g.name})?' <small>(sans général)</small>':''}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${taken}${max&&!offer?'':'<small class="condition">'+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
  }).join('')
@@ -1523,18 +1674,18 @@ function distribution(container,army,origin,initial,limit,changed){
 }
 function quantity(box,key,i,plan=null){
  const old=$('numbers')
- if(old){old.parentElement.querySelector('input').checked=false;old.remove()}
+ if(old){const previous=old.parentElement.querySelector('input');if(previous!==box)previous.checked=false;old.remove()}
  if(!box.checked)return
  const nums=document.createElement('div')
  nums.id='numbers'
- const g=groups().find(t=>t.key===key),p=plan?.p||g.profiles[i]
+ const g=plan?.plans[0].g||groups().find(t=>t.key===key),p=plan?.p||g.profiles[i]
  nums.innerHTML='<div class="split"></div><div class="line"><span aria-live="polite"></span><button class="primary">Ajouter</button></div>'
  const add=nums.querySelector('button')
  const dist=distribution(nums.firstChild,g.a,active,0,()=>plan?.cap??room(g,p,active),(count,max)=>{
   nums.querySelector('span').textContent=count+' à ajouter · '+count*p.cost+' pts · Après ajout '+(g.n+count)+' / '+g.max
   add.disabled=!count
  })
- add.onclick=()=>plan?acceptPlan(key,p,dist.read(),plan.plans):recruit(key,i,dist.read())
+ add.onclick=()=>plan?acceptPlan(key,p,dist.read(),plan.plans,plan.choice):recruit(key,i,dist.read())
  box.closest('.variant').append(nums)
  nums.scrollIntoView({block:'nearest'})
 }
@@ -1550,7 +1701,7 @@ function recruit(key,i,parts){
  }
 }
 function render(reset=false){
- const scrollSummary=$('summary')?.scrollTop||0,pos=$('list')?.scrollTop||0,right=$('army')?.scrollTop||0
+ const railScroll=$('guide')?.parentElement?.scrollTop||0,scrollSummary=$('summary')?.scrollTop||0,pos=$('list')?.scrollTop||0,right=$('army')?.scrollTop||0
  const {cmd,scouts,init,units}=stats(),list=groups(),budget=total(),ally=state.ally
  const alerts=missing(list).map(g=>(g.a===main()?'':'Allié · ')+g.name.replace('*','')+' × '+(g.min-g.n))
  const empty=roman.filter((n,c)=>!rows(c).length)
@@ -1572,7 +1723,13 @@ function render(reset=false){
  ${allies.length?'<label>Corps III <select onchange="changeAlly(+this.value)">'+opt(0,'Armée principale',ally)+allies.map(([a,n])=>'<option value="'+a+'" '+(a===ally?'selected ':'')+(armies[a]?'':'disabled')+'>'+(a>=990?'':a+' · ')+n+(armies[a]?'':' · à intégrer')+'</option>').join('')+'</select></label>':''} ${modeSelect(ally)}
 
  </div>
- <main><footer id="summary" aria-live="polite">
+ <main><div class="infoRail"><div class="panel noprint" id="guide">
+ <h2>Choix de recrutement</h2><div class="recruitFacts" aria-live="polite"><button onclick="datePicker()" aria-label="Modifier les dates de recrutement">${dateLabel()} ▾</button><b>${200-budget} pts disponibles</b></div>
+ <div class="pad"><b>Effets de vos choix</b>${choiceInfo()}
+ <p class="sub">Cochez une unité, répartissez les quantités, puis cliquez sur <b>Ajouter</b>. Les changements en ocre demandent confirmation.</p></div>
+ ${allyPanel(allies)}<details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Le budget réserve les minima obligatoires du contingent allié. Les dates hors période indépendante signalées restent à confirmer. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details>
+ <div class="legend pad"><b>Code couleur</b><span style="--dot:white">Disponible</span><span style="--dot:#e8ad39">Changement possible</span><span style="--dot:#5a9c70">Déjà recruté</span><span style="--dot:#bcbcb8">Choix bloqué</span><span style="--dot:#d5484c">Minimum à compléter</span></div>
+ </div><footer id="summary"  aria-live="polite">
  ${extras()}<h2>Bilan de l’armée</h2><div class="morale" title="Armée au complet, hors sacrifiables. Un camp fortifié ou sacré ajoute 1.">Seuil de démoralisation <b>${threshold()}</b></div><div class="moraleDetail">${moraleDetail()}</div>
  <div class="balance"><strong class="budget">${budget} / 200 pts</strong>
  <div id="meter"><div style="width:${Math.max(0,Math.min(100,budget/2))}%"></div></div>
@@ -1583,7 +1740,7 @@ function render(reset=false){
  ${alerts.length?'<div class="warn pad"><b>À compléter ou corriger</b><ul>'+alerts.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>':'<div class="pad"><b>Minima et budgets respectés</b></div>'}
  <div class="detail pad"><b>Effectifs et points</b></div>
  ${roman.map((n,c)=>'<div class="stat detail">Corps '+n+(side(c)===main()?'':' allié')+'<b>'+sum(rows(c),r=>r.q)+' u. · '+subtotal(c)+' pts</b></div>').join('')}
- </footer>
+ </footer></div>
  <section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==main(),rr=rows(c)
  return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?listedAllies().find(a=>a[0]===ally)[1]+(isGreek(ally)?' · '+greekOrigin(ally):''):c?main()===60?greekOrigin(60):titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
@@ -1595,10 +1752,11 @@ function render(reset=false){
  }).join('')}</section>
 
 
-<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':listedAllies().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p><div class="recruitFacts" aria-live="polite"><button onclick="datePicker()" aria-label="Modifier les dates de recrutement">${dateLabel()} ▾</button><b>${200-budget} pts disponibles</b></div><p class="sub datedHint">Cochez une ligne, choisissez la quantité puis cliquez sur <b>Ajouter</b>.</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
- ${allyPanel(allies)}<details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Le budget réserve les minima obligatoires du contingent allié. Les dates hors période indépendante signalées restent à confirmer. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
+<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les choix bloqués</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':listedAllies().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+ </aside></main>
 
 `
+ if($('guide')?.parentElement)$('guide').parentElement.scrollTop=reset?0:railScroll
  $('summary').scrollTop=reset?0:scrollSummary;$('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
  remember()
 }
