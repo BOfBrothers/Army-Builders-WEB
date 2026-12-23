@@ -23,7 +23,7 @@ main{grid-template-columns:minmax(475px,1.14fr) minmax(365px,1fr)}
 @media(max-width:899px){main{display:flex;flex-direction:column}aside{order:-1;max-height:49dvh;margin:0}}
 @media print{main{display:block}}
 #list,#army{min-height:0;min-width:0;overflow-y:auto;scrollbar-color:#65806e #e5ede3}
-#list{overflow-y:scroll}
+#list{overflow-y:auto}
 #list::-webkit-scrollbar,#army::-webkit-scrollbar{width:13px}
 #list::-webkit-scrollbar-thumb,#army::-webkit-scrollbar-thumb{background:#65806e;border:3px solid #e5ede3;border-radius:9px}
 .left{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
@@ -97,7 +97,7 @@ article.selected{border-color:var(--ink)}
  main{display:grid;grid-template-columns:clamp(190px,16vw,340px) minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(8px,1vw,20px)}
  #summary,#army,#list{order:0}
  #army,#list{max-height:none;min-height:0;overflow-y:auto}
- #list{overflow-y:scroll}
+ #list{overflow-y:auto}
  #summary{font-size:clamp(13px,.85vw,16px)}
 }
 @media screen and (min-width:640px) and (max-width:1079px){
@@ -152,8 +152,8 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
 @media(min-width:640px){main{grid-template-columns:clamp(222px,17vw,350px) minmax(0,1.08fr) minmax(0,1fr)}}
 @media print{.def{max-width:320px}.morale,.corpsTotal,#summary h2{color:black}#summary{break-inside:avoid}}
 @media screen{
- #app{max-width:1260px;margin:0 auto;padding:10px 12px;gap:10px}
- header{padding:9px max(12px,calc((100% - 1236px)/2));gap:7px}
+ #app{max-width:1360px;margin:0 auto;padding:10px 12px;gap:10px}
+ header{padding:9px max(12px,calc((100% - 1336px)/2));gap:7px}
  header button{font-size:13px}
  .printName{display:none}
  .generalName{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0}
@@ -170,12 +170,22 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
  #summary .detail{flex-wrap:wrap}
 }
 @media screen and (min-width:1080px){
- main{grid-template-columns:240px minmax(0,1.08fr) minmax(0,1fr);gap:12px}
+ main{grid-template-columns:clamp(240px,19vw,258px) minmax(0,1.08fr) minmax(0,1fr);gap:12px}
 }
 @media screen and (max-width:760px){header .push{margin-left:0}}
 @media print{.printName{display:block;overflow-wrap:anywhere}.corpsTotal{justify-content:flex-start;gap:12px}}
+@media screen{
+ #list{height:auto;align-self:start;overflow-y:auto;scrollbar-gutter:auto;width:100%;max-height:75dvh}
+}
+@media screen and (min-width:900px) and (min-height:621px){#list{max-height:100%}}
+@media screen and (max-width:639px){#list{max-height:65dvh}}
+@media screen and (min-width:1150px){
+ body{font-size:15px}
+ .profile,.def,.generalName,#army article .controls,#army .corpsTotal,#army td,.def select{font-size:14px}
+ .mod,.sub,small{font-size:13px}
+}
 </style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.9 · 200 PTS</small><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.10 · 200 PTS</small><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results"></div></dialog>
@@ -432,7 +442,7 @@ Object.assign(armies,{
  ['Guerriers slaves*',6,24,foot,0,2000,'!moravie'],['Guerriers mal armés',0,8,'Fantassin moyen médiocre:4|Javelinier médiocre:5'],
  ['Archers',2,6,bow],['Javelots',0,4,javelin],['Mercenaires vikings',0,4,'Fantassin moyen impétueux:6',804,849,'wend'],
  ['Mercenaires vikings',0,4,'Fantassin lourd:8:s',850,1056,'wend'],['Danois ou Saxons',0,2,'Cavalerie lourde impétueuse:9',1057,2000,'wend'],
- ['Guerriers slaves*',6,24,'Lancier moyen:7|Lancier lourd médiocre:6',0,2000,'moravie'],
+ ['Guerriers slaves',6,24,'Lancier moyen:7|Lancier lourd médiocre:6',0,2000,'moravie'],
  ['Souabes ou Francs',0,2,'Cavalerie lourde impétueuse:9:e',0,2000,'moravie'],['Petchenègues',0,2,lightHorse,0,2000,'moravie']],
 159:[
  ['Nobles*',4,16,heavy,0,2000,'',6],['Archers à cheval',0,6,horse],['Gépides',0,4,shock],
@@ -530,27 +540,27 @@ function extras(){
  return '<h2>Territoires et camp</h2><div class="land">'+terrain()+'</div><div class="def"><strong>Type</strong><strong>Choix</strong><strong>Pts</strong><div>'+(cost&&[130,145,161].includes(main())?campName():'Camp')+'</div><div>'+camp+'</div><b>'+(state.camp?cost:0)+'</b>'+line('Fortifications','forts',state.forts,Math.min(fortMax(),8-state.obstacles),1)+line('Obstacles','obstacles',state.obstacles,Math.max(0,obstacleMax()-state.forts),.5)+'</div>'
 }
 const isIsaurian=r=>r.type==='Javelinier'||r.type==='Infanterie légère javelot'
-function constraints(g,p,used,count){
+function constraints(g,p,used,count,hardOnly=false){
  const d=g.a===main()?1:2
  const left=(n,f)=>Math.floor(n/d)-count(f)
  const has=f=>r=>r.mods.includes(f)
  if(isGreek(g.a)&&g.key.endsWith('-15')&&!poorHop(p))return left(20,r=>!poorHop(r))
- if(g.key==='998-2'&&has('m')(p))return count(()=>true)-2*count(has('m'))
- if(['52-1','53-2'].includes(g.key))return triMax(g.a)-count(()=>true)
+ if(!hardOnly&&g.key==='998-2'&&has('m')(p))return count(()=>true)-2*count(has('m'))
+ if(!hardOnly&&['52-1','53-2'].includes(g.key))return triMax(g.a)-count(()=>true)
  if(['52-2','52-3'].includes(g.key)&&used.some(r=>r.type===p.type&&has('a')(r)!==has('a')(p)))return 0
  if(g.key==='53-3'&&has('l')(p))return left(4,has('l'))
- if(g.key==='7-0'&&heavy7(p))return count(()=>true)-2*count(heavy7)
+ if(!hardOnly&&g.key==='7-0'&&heavy7(p))return count(()=>true)-2*count(heavy7)
  if([85,86,87].includes(g.a)){
  const caps=[999]
- if(mace7(p))caps.push(Math.floor((count(()=>true)-4*count(mace7))/3))
+ if(!hardOnly&&mace7(p))caps.push(Math.floor((count(()=>true)-4*count(mace7))/3))
  if(has('a')(p)&&['86-4','87-3'].includes(g.key))caps.push(left(4,has('a')))
  const support={'85-4':4,'85-5':2,'86-3':8}[g.key]
  if(support&&has('s')(p))caps.push(left(support,has('s')))
  return Math.min(...caps)
  }
  if(['48-3','49-2','84-11'].includes(g.key)&&used.some(r=>has('a')(r)!==has('a')(p)))return 0
- if(['1-3','2-3','3-11'].includes(g.key)&&has('o')(p))return count(()=>true)-2*count(has('o'))
- if(g.key==='48-4'&&p.type.startsWith('Fantassin'))return count(()=>true)-2*count(r=>r.type.startsWith('Fantassin'))
+ if(!hardOnly&&['1-3','2-3','3-11'].includes(g.key)&&has('o')(p))return count(()=>true)-2*count(has('o'))
+ if(!hardOnly&&g.key==='48-4'&&p.type.startsWith('Fantassin'))return count(()=>true)-2*count(r=>r.type.startsWith('Fantassin'))
  if(['3-1','3-2'].includes(g.key)&&has('m')(p))return left(g.key==='3-1'?8:6,has('m'))
  if(['47-1','994-1'].includes(g.key)&&p.type!=='Javelinier'&&used.some(r=>r.type!=='Javelinier'&&r.type!==p.type))return 0
  if(g.key==='88-4'&&modeOf(88)==='east'&&state.year>466)return isIsaurian(p)?left(8,isIsaurian):left(10,r=>!isIsaurian(r))
@@ -560,7 +570,7 @@ function constraints(g,p,used,count){
  if(g.key==='144-4'&&p.mods.includes('p'))return left(2,r=>r.mods.includes('p'))
  if(['212-1','212-2'].includes(g.key)&&p.mods.includes('m'))return left(8,r=>r.mods.includes('m'))
  if(g.key==='158-0'&&p.type.endsWith(' arc'))return left(4,r=>r.type.endsWith(' arc'))
- if(g.key==='145-1'&&p.type==='Javelinier'||g.key==='212-13'&&p.type===lightHorse.split(':')[0])return count(r=>r.type!==p.type)-count(r=>r.type===p.type)
+ if(!hardOnly&&(g.key==='145-1'&&p.type==='Javelinier'||g.key==='212-13'&&p.type===lightHorse.split(':')[0]))return count(r=>r.type!==p.type)-count(r=>r.type===p.type)
  if(g.key==='161-2'||g.key==='161-5')return Math.floor(24/d)-sum(state.rows.filter(r=>r.key===(g.key==='161-2'?'161-5':'161-2')),r=>r.q)-count(()=>true)
  return 999
 }
@@ -806,7 +816,11 @@ const groups=()=>[main(),...state.ally?[state.ally]:[]].flatMap(a=>armies[a].map
  if(key==='143-1'&&state.year<=567)data+='|Fantassin moyen impétueux:6::6'
  if(key==='158-0'&&state.year<800)data+='|'+horse
  if(key==='160-0'&&state.year<803)data+='|Cavalerie moyenne arc:9:e|Cavalerie lourde arc:11:e'
- if(key==='161-2'&&modeNow==='royal')min=Math.max(0,4-Math.max(2,d*sum(state.rows,r=>r.key==='161-5'?r.q:0)))
+ if(key==='161-2'&&modeNow==='royal'){
+  name+=' · 24 avec les Khurassaniens au maximum'
+  max=22
+  min=Math.max(0,4-Math.max(2,d*sum(state.rows,r=>r.key==='161-5'?r.q:0)))
+ }
  if(key==='212-2'&&modeNow==='mossi')min=0
  if(a===162&&modeNow==='croate'){
   if(i===0)data+='|Cavalerie moyenne:7:e|Cavalerie lourde:9:e'
@@ -825,11 +839,11 @@ const groups=()=>[main(),...state.ally?[state.ally]:[]].flatMap(a=>armies[a].map
  if(isGreek(a)&&i===15)min=Math.max(8,4+d*sum(used,r=>poorHop(r)?0:r.q))
  if(key==='88-4'&&modeNow==='east'&&y>466){
   name+=' · dont 2 à 8 Isauriens (javeliniers ou infanterie légère)'
-  min=Math.max(min,sum(used,r=>isIsaurian(r)?0:r.q)+2)
+  min=Math.max(min,d*sum(used,r=>isIsaurian(r)?0:r.q)+2)
  }
  if(key==='51-9'){
   name+=' · dont 4 à 12 fantassins lourds'
-  min=Math.max(min,sum(used,r=>r.type==='Fantassin moyen'?r.q:0)+4)
+  min=Math.max(min,d*sum(used,r=>r.type==='Fantassin moyen'?r.q:0)+4)
  }
  return {a,key,name,profiles,min:Math.max(min?1:0,Math.floor(min/d)),max:Math.floor(max/d),elite:Math.floor(elite/d),n:sum(used,r=>r.q),el:sum(used,r=>r.mods.includes('e')?r.q:0),reason:key==='89-4'&&[992,993].includes(state.ally)||key==='83-6'&&state.ally===56?'Exclu avec cet allié':a===126&&state.ally===113&&[3,4].includes(i)?'Exclu avec les Maures':state.year<lo?'Dès '+bc(lo):state.year>hi?'Jusqu’en '+bc(hi):!match?'Autre variante':''}
 }))
@@ -850,6 +864,13 @@ function stats(){
  const cmd=sum(state.gens,g=>Math.min(2,g.rank))
  return {cmd,scouts,init:Math.floor(cmd/2)+Number(state.gens[0].rank===3)+(scouts>=6?2:scouts>=2?1:0),units:sum(state.rows,r=>r.q)}
 }
+function hostEligible(r){
+ if(!r.name.endsWith('*'))return false
+ if(/^(47|994)-/.test(r.key)&&r.type==='Javelinier')return false
+ if(r.key==='158-0'&&r.type.endsWith(' arc'))return false
+ if(/^(60|997)-12$/.test(r.key))return r.type==='Cavalerie lourde'
+ return !r.type.includes('Brasidas')&&!(/^(60|997)-15$/.test(r.key)&&poorHop(r))
+}
 function prune(){
 
  if(main()===89&&state.gens[0].rank===3&&!names().includes(state.leader))state.gens[0].rank=2
@@ -861,28 +882,40 @@ function prune(){
  if(!campCost())state.camp=false
  if(state.gens[0].rank===3&&!names().includes(state.leader))state.gens[0].rank=2
  const ok=groups().filter(g=>!g.reason)
- state.rows=state.rows.filter(r=>ok.some(g=>g.a===side(r.c)&&g.key===r.key&&g.profiles.some(p=>p.label===r.label)))
- for(const g of ok.filter(g=>isGreek(g.a)&&g.key.endsWith('-0'))){
-  let remaining=g.elite
+ state.rows=state.rows.filter(r=>{
+  const g=ok.find(t=>t.a===side(r.c)&&t.key===r.key)
+  const p=g?.profiles.find(t=>t.label===r.label)
+  if(!p)return false
+  Object.assign(r,p,{name:g.name})
+  return true
+ })
+ // Conserver les lignes dans l’ordre et ne retirer que l’excédent après changement.
+ function trim(g,limit,applies){
   state.rows=state.rows.filter(r=>{
-   if(r.key!==g.key||!r.mods.includes('e'))return true
-   if(r.q>remaining)return false
-   remaining-=r.q;return true
+   if(r.key!==g.key||!applies(r))return true
+   r.q=Math.min(r.q,limit)
+   limit-=r.q
+   return r.q>0
   })
  }
- state.gens.forEach((g,c)=>{if(!rows(c).some(r=>r.id===g.unit&&!([47,994].includes(side(c))&&r.type==='Javelinier')))g.unit=0})
+ for(const g of ok){
+  if(isGreek(g.a)&&g.key.endsWith('-0'))trim(g,g.elite,r=>r.mods.includes('e'))
+  if(g.key==='161-2'&&modeOf(161)==='royal')trim(g,g.max,()=>true)
+  if(g.key==='88-4'&&modeOf(88)==='east'&&state.year>466)trim(g,g.a===main()?10:5,r=>!isIsaurian(r))
+ }
+ state.gens.forEach((g,c)=>{if(!rows(c).some(r=>r.id===g.unit&&hostEligible(r)))g.unit=0})
 }
 
 const $=id=>document.getElementById(id),roman=['I','II','III'],ranks=['Ordinaire','Compétent','Brillant','Stratège']
 const opt=(v,t,x,disabled=false)=>'<option value="'+v+'" '+(disabled?'disabled ':'')+(v===x?'selected':'')+'>'+t+'</option>'
 const buttons=()=>roman.map((n,c)=>'<button class="'+(c===active?'on':'')+'" onclick="focusCorps('+c+')">Corps '+n+(side(c)!==main()?' · allié':'')+'</button>').join('')
 
-function profileRoom(g,p,exclude=0){
+function profileRoom(g,p,exclude=0,hardOnly=false){
  const used=state.rows.filter(r=>r.key===g.key&&r.id!==exclude)
  const count=f=>sum(used,r=>f(r)?r.q:0)
  const elite=r=>r.mods.includes('e')
  if(['130-0','130-4','130-10'].includes(g.key)&&used.some(r=>elite(r)!==elite(p)))return 0
- return Math.max(0,Math.min(constraints(g,p,used,count),g.max-count(()=>true),elite(p)?g.elite-count(elite):999,p.limit-count(r=>r.type===p.type)))
+ return Math.max(0,Math.min(constraints(g,p,used,count,hardOnly),g.max-count(()=>true),elite(p)?g.elite-count(elite):999,p.limit-count(r=>r.type===p.type)))
 }
 function allowed(rows,gens){
  if(gens.filter(g=>rows.some(r=>r.id===g.unit&&r.key==='54-4')).length>1)return 'Un seul général dans la Phalange sacrée.'
@@ -896,12 +929,17 @@ function allowed(rows,gens){
  }
  return ''
 }
+// Une ligne déjà recrutée doit tenir dans la place laissée par toutes les autres.
+function exceedsQuota(g){
+ return state.rows.some(r=>r.key===g.key&&r.q>profileRoom(g,r,r.id,true))
+}
 function errors(){
  const problems=[]
  const mac=state.rows.filter(r=>r.key==='998-2')
  if(2*sum(mac,r=>r.mods.includes('m')?r.q:0)>sum(mac,r=>r.q))problems.push('Guerriers et peltastes macédoniens · maximum ½ médiocres')
  if(main()===46&&state.mode==='ind'&&sum(state.rows,r=>side(r.c)!==46?0:/indien/i.test(r.name)?r.q:-r.q)<0)problems.push('Au moins 50 % d’unités indiennes hors alliés.')
  for(const g of groups().filter(g=>g.n)){
+  if(exceedsQuota(g))problems.push(g.name+" · limite ou combinaison de profils à corriger")
   const num=f=>sum(state.rows,r=>r.key===g.key&&f(r)?r.q:0)
   if(['52-1','53-2'].includes(g.key)&&g.n>triMax(g.a))problems.push(triNote)
   if(g.key==='7-0'&&2*num(heavy7)>g.n)problems.push('Trop de chars lourds (maximum ½).')
@@ -1009,11 +1047,11 @@ function readArmy(raw){
    state.rows.push({...p,id:r.id,key:g.key,c:r.c,q:r.q,name:g.name})
   }
   state.seq=x.seq
-  for(const [c,g] of state.gens.entries())check(!g.unit||rows(c).some(r=>r.id===g.unit&&r.name.endsWith('*')&&!([47,994].includes(side(c))&&r.type==='Javelinier')))
+  for(const [c,g] of state.gens.entries())check(!g.unit||rows(c).some(r=>r.id===g.unit&&hostEligible(r)))
   prune()
-  check(state.rows.length===x.rows.length&&!allowed(state.rows,state.gens))
+  check(state.rows.length===x.rows.length&&state.rows.every((r,i)=>r.q===x.rows[i].q)&&!allowed(state.rows,state.gens))
   for(const g of groups().filter(g=>g.n)){
-   check(!g.reason&&g.n<=g.max&&g.el<=g.elite)
+   check(!g.reason&&g.n<=g.max&&g.el<=g.elite&&!exceedsQuota(g))
    for(const p of g.profiles)check(sum(state.rows,r=>r.key===g.key&&r.type===p.type?r.q:0)<=p.limit)
   }
   return state
@@ -1077,7 +1115,7 @@ function catalogue(list){
  const max=room(g,p,active)
  if(!max&&!show&&!required)return ''
  const why=g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
- return `<div class="variant"><label class="profile ${max?'':'muted'}"><input type="checkbox" ${max?'':'disabled'} onchange="quantity(this,'${g.key}',${i})"><span>${p.type}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
+ return `<div class="variant"><label class="profile ${max?'':'muted'}"><input type="checkbox" ${max?'':'disabled'} onchange="quantity(this,'${g.key}',${i})"><span>${p.type}${g.name.endsWith('*')&&!hostEligible({...p,key:g.key,name:g.name})?' <small>(sans général)</small>':''}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
  }).join('')
  if(!lines)return ''
  return `<div class="family ${required?'required':''}"><div class="line"><b>${g.name}</b><small class="${required?'warn tag':''}">${g.min}–${g.max} · pris ${g.n}${required?' · manque '+(g.min-g.n):''}${g.elite<100?' · élite '+g.el+'/'+g.elite:''}</small></div>${lines}</div>`
@@ -1168,7 +1206,7 @@ function render(reset=false){
  <label class="generalName noprint">Nom du général <input type="text" maxlength="60" aria-label="Nom du général du corps ${n}" placeholder="Facultatif" value="${safeName(g.custom)}" oninput="renameGeneral(${c},this)" onblur="delete this.dataset.edited"></label><strong class="printName">${safeName(g.custom)}</strong>
  <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank,cmd-Math.min(2,g.rank)+v>command())).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'',cmd-Math.min(2,g.rank)+2>command())).join(''))}</select>
  ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
- <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>r.name.endsWith('*')&&!([47,994].includes(side(c))&&r.type==='Javelinier')).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
+ <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>hostEligible(r)).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
  ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr id="unit-${r.id}"><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}<div class="corpsTotal"><span>Total du corps ${n}</span><b>${sum(rr,r=>r.q)} unité${sum(rr,r=>r.q)===1?"":"s"}</b><span>${subtotal(c)} pts</span></div></article>`
  }).join('')}</section>
 
@@ -1189,8 +1227,9 @@ function edit(fn,review=false){
  prune()
  const issue=allowed(state.rows,state.gens)
  if(issue){state=old;alert(issue);render();return}
- const removed=old.rows.filter(r=>!state.rows.some(t=>t.id===r.id))
- if(review&&(removed.length||old.forts&&!state.forts||old.camp&&!state.camp||old.gens[0].rank!==state.gens[0].rank||old.ally&&!state.ally)&&!confirm('Confirmer les changements ?\n'+(old.forts&&!state.forts?'Retrait des fortifications.\n':'')+(old.camp&&!state.camp?'Retrait du camp.\n':'')+removed.map(r=>'Retrait de '+r.q+' × '+r.name).join('\n')+(old.gens[0].rank!==state.gens[0].rank?'\nLe stratège devient brillant.':'')+(old.ally&&!state.ally?'\nFin de l’alliance.':''))){state=old;render();return}
+ const removed=old.rows.map(r=>({...r,q:r.q-(state.rows.find(t=>t.id===r.id)?.q||0)})).filter(r=>r.q>0)
+ const detached=old.gens.some((g,c)=>g.unit&&!state.gens[c].unit)
+ if(review&&(detached||old.obstacles&&!state.obstacles||removed.length||old.forts&&!state.forts||old.camp&&!state.camp||old.gens[0].rank!==state.gens[0].rank||old.ally&&!state.ally)&&!confirm('Confirmer les changements ?\n'+(detached?'Un général devient indépendant.\n':'')+(old.obstacles&&!state.obstacles?'Retrait des obstacles.\n':'')+(old.forts&&!state.forts?'Retrait des fortifications.\n':'')+(old.camp&&!state.camp?'Retrait du camp.\n':'')+removed.map(r=>'Retrait de '+r.q+' × '+r.name).join('\n')+(old.gens[0].rank!==state.gens[0].rank?'\nLe stratège devient brillant.':'')+(old.ally&&!state.ally?'\nFin de l’alliance.':''))){state=old;render();return}
  undo.push(old);if(undo.length>60)undo.shift();render(review)
 }
 function back(){if(undo.length){state=undo.pop();render(true)}}
@@ -1213,7 +1252,10 @@ function choose(key,id=0){
 
  }
  const profiles=g.profiles.filter(p=>capacity(p)>0)
- if(!profiles.length)return
+ if(!profiles.length){
+  if(r&&confirm('Aucun profil disponible. Retirer cette ligne ?'))edit(()=>state.rows=state.rows.filter(t=>t.id!==id))
+  return
+ }
  dialog.innerHTML=`<form id="form"><h2>${g.name}</h2><p class="sub">${g.min}–${g.max} unités · ${g.n} déjà recrutées</p>
 
  <label>Profil et options<select id="profile">${profiles.map((p,i)=>opt(i,p.label+' · '+p.cost+' pts',r?profiles.findIndex(t=>t.label===r.label):0)).join('')}</select></label>
@@ -1222,7 +1264,7 @@ function choose(key,id=0){
  const profile=()=>profiles[+$('profile').value]
  const dist=distribution($('dest'),g.a,c,r?r.q:1,()=>capacity(profile()),(q,max,parts)=>{
   $('price').textContent=q+' / '+max+' unités · '+q*profile().cost+' pts'
-  $('info').textContent=r&&state.gens[c].unit===id&&!parts.some(v=>v.c===c&&v.q)?'Le général restera dans son corps et deviendra indépendant.':''
+  $('info').textContent=r&&state.gens[c].unit===id&&(!hostEligible({...profile(),key,name:g.name})||!parts.some(v=>v.c===c&&v.q))?'Le général restera dans son corps et deviendra indépendant.':''
   $('form').querySelector('button.primary').disabled=!q
  })
  $('profile').onchange=()=>dist.update()
