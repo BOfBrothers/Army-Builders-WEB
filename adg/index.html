@@ -246,20 +246,25 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
 .modePrompt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 12px 0;background:#fff5da;font-size:13px}
 .modePrompt select{min-width:0;max-width:100%}
 @media screen and (min-width:1640px){
- #app{max-width:1750px}main{grid-template-columns:280px 290px minmax(0,1.08fr) minmax(0,1fr)}
+ #app{max-width:1750px}
+ main{grid-template-columns:290px minmax(0,1.08fr) minmax(0,1fr) 280px}
  header{padding-inline:max(12px,calc((100% - 1726px)/2))}
- .infoRail{display:contents}
 }
-@media screen and (max-width:1639px){
- .infoRail{min-width:0;min-height:0;max-height:100%;overflow:auto;order:-3}
- #guide,#summary{max-height:none;overflow:visible}
- #guide{margin-bottom:10px}
+@media screen and (min-width:640px) and (max-width:1639px){
+ main{grid-template-rows:minmax(0,1fr) auto}
+ #summary,#army{grid-row:1/3}
+ #list{grid-column:3;grid-row:1}
+ #guide{grid-column:3;grid-row:2;max-height:24dvh;width:100%}
 }
-@media screen and (max-width:899px),screen and (max-height:620px){
- .infoRail{max-height:none;overflow:visible}#guide{max-height:none}
+@media screen and (max-width:639px){
+ #guide{order:-1;width:100%;max-height:none}
 }
-@media print{.infoRail{display:contents}#guide,.otherModes{display:none!important}}</style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.15 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+@media screen and (max-height:620px),screen and (max-width:899px){
+ main{grid-template-rows:auto auto}
+ #guide{max-height:none}
+}
+@media print{#guide,.otherModes{display:none!important}}</style>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.16 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="datesDialog"></dialog><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results" role="region" aria-label="Armées disponibles" tabindex="0"></div></dialog>
@@ -1701,7 +1706,7 @@ function recruit(key,i,parts){
  }
 }
 function render(reset=false){
- const railScroll=$('guide')?.parentElement?.scrollTop||0,scrollSummary=$('summary')?.scrollTop||0,pos=$('list')?.scrollTop||0,right=$('army')?.scrollTop||0
+ const railScroll=$('guide')?.scrollTop||0,scrollSummary=$('summary')?.scrollTop||0,pos=$('list')?.scrollTop||0,right=$('army')?.scrollTop||0
  const {cmd,scouts,init,units}=stats(),list=groups(),budget=total(),ally=state.ally
  const alerts=missing(list).map(g=>(g.a===main()?'':'Allié · ')+g.name.replace('*','')+' × '+(g.min-g.n))
  const empty=roman.filter((n,c)=>!rows(c).length)
@@ -1723,13 +1728,7 @@ function render(reset=false){
  ${allies.length?'<label>Corps III <select onchange="changeAlly(+this.value)">'+opt(0,'Armée principale',ally)+allies.map(([a,n])=>'<option value="'+a+'" '+(a===ally?'selected ':'')+(armies[a]?'':'disabled')+'>'+(a>=990?'':a+' · ')+n+(armies[a]?'':' · à intégrer')+'</option>').join('')+'</select></label>':''} ${modeSelect(ally)}
 
  </div>
- <main><div class="infoRail"><div class="panel noprint" id="guide">
- <h2>Choix de recrutement</h2><div class="recruitFacts" aria-live="polite"><button onclick="datePicker()" aria-label="Modifier les dates de recrutement">${dateLabel()} ▾</button><b>${200-budget} pts disponibles</b></div>
- <div class="pad"><b>Effets de vos choix</b>${choiceInfo()}
- <p class="sub">Cochez une unité, répartissez les quantités, puis cliquez sur <b>Ajouter</b>. Les changements en ocre demandent confirmation.</p></div>
- ${allyPanel(allies)}<details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Le budget réserve les minima obligatoires du contingent allié. Les dates hors période indépendante signalées restent à confirmer. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details>
- <div class="legend pad"><b>Code couleur</b><span style="--dot:white">Disponible</span><span style="--dot:#e8ad39">Changement possible</span><span style="--dot:#5a9c70">Déjà recruté</span><span style="--dot:#bcbcb8">Choix bloqué</span><span style="--dot:#d5484c">Minimum à compléter</span></div>
- </div><footer id="summary"  aria-live="polite">
+ <main><footer id="summary"  aria-live="polite">
  ${extras()}<h2>Bilan de l’armée</h2><div class="morale" title="Armée au complet, hors sacrifiables. Un camp fortifié ou sacré ajoute 1.">Seuil de démoralisation <b>${threshold()}</b></div><div class="moraleDetail">${moraleDetail()}</div>
  <div class="balance"><strong class="budget">${budget} / 200 pts</strong>
  <div id="meter"><div style="width:${Math.max(0,Math.min(100,budget/2))}%"></div></div>
@@ -1740,7 +1739,7 @@ function render(reset=false){
  ${alerts.length?'<div class="warn pad"><b>À compléter ou corriger</b><ul>'+alerts.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>':'<div class="pad"><b>Minima et budgets respectés</b></div>'}
  <div class="detail pad"><b>Effectifs et points</b></div>
  ${roman.map((n,c)=>'<div class="stat detail">Corps '+n+(side(c)===main()?'':' allié')+'<b>'+sum(rows(c),r=>r.q)+' u. · '+subtotal(c)+' pts</b></div>').join('')}
- </footer></div>
+ </footer>
  <section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==main(),rr=rows(c)
  return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?listedAllies().find(a=>a[0]===ally)[1]+(isGreek(ally)?' · '+greekOrigin(ally):''):c?main()===60?greekOrigin(60):titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
@@ -1753,10 +1752,16 @@ function render(reset=false){
 
 
 <aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les choix bloqués</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':listedAllies().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
- </aside></main>
+ </aside><div class="panel noprint" id="guide">
+ <h2>Choix de recrutement</h2><div class="recruitFacts" aria-live="polite"><button onclick="datePicker()" aria-label="Modifier les dates de recrutement">${dateLabel()} ▾</button><b>${200-budget} pts disponibles</b></div>
+ <div class="pad"><b>Effets de vos choix</b>${choiceInfo()}
+ <p class="sub">Cochez une unité, répartissez les quantités, puis cliquez sur <b>Ajouter</b>. Les changements en ocre demandent confirmation.</p></div>
+ ${allyPanel(allies)}<details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Le budget réserve les minima obligatoires du contingent allié. Les dates hors période indépendante signalées restent à confirmer. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details>
+ <div class="legend pad"><b>Code couleur</b><span style="--dot:white">Disponible</span><span style="--dot:#e8ad39">Changement possible</span><span style="--dot:#5a9c70">Déjà recruté</span><span style="--dot:#bcbcb8">Choix bloqué</span><span style="--dot:#d5484c">Minimum à compléter</span></div>
+ </div></main>
 
 `
- if($('guide')?.parentElement)$('guide').parentElement.scrollTop=reset?0:railScroll
+ if($('guide'))$('guide').scrollTop=reset?0:railScroll
  $('summary').scrollTop=reset?0:scrollSummary;$('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
  remember()
 }
