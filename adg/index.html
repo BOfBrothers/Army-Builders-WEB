@@ -215,7 +215,7 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
 #list .conditional input{cursor:pointer}
 @media print{.bar button[aria-haspopup]{display:inline!important;border:none}}
 </style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.12 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.13 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="datesDialog"></dialog><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results" role="region" aria-label="Armées disponibles" tabindex="0"></div></dialog>
@@ -765,6 +765,7 @@ function modes(a){
  if(a===997)return variants[60].filter(([m])=>m!==state.mode)
  if(a===60&&main()!==60)return variants[60].filter(([m])=>m===(main()===48?'italy':'sicily'))
  if(a!==main()){
+  if(a===138&&main()===215)return [['base','Shirvan']]
   if(a===47&&main()===49)return [['base','Herniciens']]
   if(a===47&&[51,52].includes(main()))return [['sam','Samnites']]
   if(a===51&&main()===47)return variants[51].filter(v=>['cam','apu'].includes(v[0]))
@@ -786,7 +787,17 @@ function modeSelect(a){
  if(ms.length<2)return ms.length?'<small>'+ms[0][1]+'</small>':''
  return '<label>'+(isGreek(a)?(a===main()?'Origine':'Origine alliée'):a===main()?'Variante':'Variante alliée')+' <select onchange="edit(()=>state.'+(a===main()?'mode':'aux')+'=this.value,true)">'+ms.map(([v,n])=>opt(v,n,modeOf(a))).join('')+'</select></label>'
 }
-const options=(y=state.year)=> (treaties[main()]||[]).filter(([a,l=-5000,h=2000,m])=>!(a===993&&state.gens[0].rank===3)&&y>=l&&y<=h&&(!m||(m.startsWith('!')?state.mode!==m.slice(1):m.split(',').includes(state.mode)))).map(([a,l,h,m,n])=>[a,n||titles[a]])
+const listedAllies=(y=state.year)=> (treaties[main()]||[]).filter(([a,l=-5000,h=2000,m])=>!(a===993&&state.gens[0].rank===3)&&y>=l&&y<=h&&(!m||(m.startsWith('!')?state.mode!==m.slice(1):m.split(',').includes(state.mode)))).map(([a,l,h,m,n])=>[a,n||titles[a]])
+// La liste principale garde toujours ses bornes. Ces couples sont limités
+// à la période commune dans la bêta, sauf accord particulier documenté.
+const commonDates=new Set(['2/5','8/4','48/47','47/51','47/52','47/89','48/49','48/89','51/52','51/47','129/215','139/140','143/126'])
+function options(y=state.year){
+ return listedAllies(y).filter(([a])=>!commonDates.has(main()+'/'+a)||y>=book[a][0]&&y<=book[a][1])
+}
+function allyNote(a,spans){
+ if(!book[a]||!spans.some(([l,h])=>l<book[a][0]||h>book[a][1]))return ''
+ return 'Contingent hors période indépendante ('+datesLabel(...book[a])+') sur une partie ou la totalité des dates. Renvoi à vérifier en bêta. Les dates de l’armée principale restent inchangées.'
+}
 const names=()=> (commanders[main()]||[]).filter(inYear).filter(([,,,m])=>!m||m===state.mode).filter(()=>main()!==88||state.mode==='west').filter(()=>main()!==138||['alep','mossoul'].includes(state.mode)).map(x=>x[0])
 function periods(){
  const [start,end]=book[main()],cuts=new Set([start,end+1])
@@ -794,6 +805,7 @@ function periods(){
  for(const [,l,h] of commanders[main()]||[])add(l,h)
  for(const [,l,h] of treaties[main()]||[])add(l,h)
  for(const a of [main(),...new Set((treaties[main()]||[]).map(t=>t[0]))]){
+  if(book[a]&&a!==main())add(book[a][0],book[a][1])
   for(const [,,,,l,h] of armies[a]||[])add(l,h)
   for(const [,,l,h] of modes(a))add(l,h)
   for(const cut of ({2:[-1799],3:[-1799,-1699],46:[-209],48:[-330],88:[451,467],89:[-300,-100]}[a]||[]))add(cut)
@@ -913,11 +925,11 @@ function hostEligible(r){
  if(/^(60|997)-12$/.test(r.key))return r.type==='Cavalerie lourde'
  return !r.type.includes('Brasidas')&&!(/^(60|997)-15$/.test(r.key)&&poorHop(r))
 }
-function prune(){
+function prune(restoring=false){
 
  if(main()===89&&state.gens[0].rank===3&&!names().includes(state.leader))state.gens[0].rank=2
  if(!possible(main()).some(v=>v[0]===state.mode))state.mode=possible(main())[0]?.[0]||'base'
- if(!options().some(x=>x[0]===state.ally))state.ally=0
+ if(!(restoring?listedAllies():options()).some(x=>x[0]===state.ally))state.ally=0
  if(!possible(state.ally).some(v=>v[0]===state.aux))state.aux=possible(state.ally)[0]?.[0]||'base'
  if(!Number.isInteger(state.forts)||state.forts<0||state.forts>fortMax())state.forts=0
  if(!Number.isInteger(state.obstacles)||state.obstacles<0||state.obstacles>obstacleMax()-state.forts)state.obstacles=0
@@ -1069,7 +1081,7 @@ function readArmy(raw){
   })
   if(state.gens[0].rank===3){check(names().includes(x.leader));state.leader=x.leader}
   if(x.ally){
-   check(armies[x.ally]&&options().some(t=>t[0]===x.ally))
+   check(armies[x.ally]&&listedAllies().some(t=>t[0]===x.ally))
    state.ally=x.ally
    check(!possible(x.ally).length&&x.aux==='base'||possible(x.ally).some(m=>m[0]===x.aux));state.aux=x.aux
   }
@@ -1090,7 +1102,7 @@ function readArmy(raw){
   }
   state.seq=x.seq
   for(const [c,g] of state.gens.entries())check(!g.unit||rows(c).some(r=>r.id===g.unit&&hostEligible(r)))
-  prune()
+  prune(true)
   check(state.rows.length===x.rows.length&&state.rows.every((r,i)=>r.q===x.rows[i].q)&&!allowed(state.rows,state.gens))
   for(const g of groups().filter(g=>g.n)){
    check(!g.reason&&g.n<=g.max&&g.el<=g.elite&&!exceedsQuota(g))
@@ -1124,7 +1136,7 @@ function restore(a){
   delete state.alep
   state.flex=s.flex===true||(!("flex" in s)&&!s.rows.length&&!s.ally&&!s.camp&&!s.forts&&!s.obstacles&&!s.gens.some(g=>g.rank))
   if(!state.gens.every(g=>Number.isInteger(g.rank)&&g.rank>=0&&g.rank<=3))return newArmy(a)
-  prune()
+  prune(true)
   const list=groups()
   state.rows=state.rows.map(r=>{
    const g=list.find(g=>g.key===r.key)
@@ -1218,7 +1230,7 @@ function maxCommand(){
  return state.flex?Math.max(command(),...dateWindows().map(([year])=>withDraft({...state,year},command))):command()
 }
 function allAllies(){
- if(!state.flex)return options()
+ if(!state.flex)return options().concat(state.ally&&!options().some(([a])=>a===state.ally)?[[state.ally,titles[state.ally]]]:[])
  const result=new Map()
  for(const [y] of dateWindows())for(const [a,n] of options(y))result.set(a,main()===38&&a===60?'Grecs classiques · Sparte ou Thessalie':n)
  if(state.ally&&!result.has(state.ally))result.set(state.ally,titles[state.ally])
@@ -1321,6 +1333,119 @@ function selectYear(y,slice=false){
  if(state.flex||y!==state.year||!!state.slice!==slice)changeDate(y,slice)
 }
 
+// Simuler les minima du seul contingent, avec les limites des profils.
+function reserveForAlly(){
+ if(!state.ally)return {cost:0,needs:[]}
+ const draft={...state,rows:state.rows.slice()}
+ return withDraft(draft,()=>{
+  let cost=0
+  const needs=[]
+  const required=missing().filter(g=>g.a===state.ally)
+  for(const g of required){
+   const count=g.min-g.n
+   needs.push(count+' × '+g.name.replace('*',''))
+   const profiles=g.profiles.slice().sort((a,b)=>a.cost-b.cost)
+   for(let i=0;i<count;i++){
+    const p=profiles.find(p=>profileRoom(g,p)>0)
+    if(!p)return {cost:Infinity,needs}
+    draft.rows.push({...p,key:g.key,c:2,q:1,id:++draft.seq,name:g.name})
+    cost+=p.cost
+   }
+  }
+  return {cost,needs}
+ })
+}
+function allyProblem(){
+ if(!state.ally)return ''
+ const {cost,needs}=reserveForAlly()
+ if(subtotal(2)>80)return 'Corps III à '+subtotal(2)+' pts. Le plafond de 80 pts inclut le général allié.'
+ if(!Number.isFinite(cost))return 'Minima alliés impossibles avec ces profils. '+needs.join(', ')
+ if(subtotal(2)+cost>80||total()+cost>200)return 'Budget insuffisant. Il reste '+(200-total())+' pts dans l’armée et '+(80-subtotal(2))+' pts dans le corps allié.'+(cost?' Prévoir encore '+cost+' pts pour '+needs.join(', ')+'.':'')
+ return ''
+}
+function budgetWorse(old){
+ if(!state.ally)return false
+ if(old.ally!==state.ally)return true
+ const now=[subtotal(2),total(),reserveForAlly().cost]
+ const prev=withDraft(old,()=>[subtotal(2),total(),reserveForAlly().cost])
+ return now[0]>80&&now[0]>prev[0]||[0,1].some(i=>now[i]+now[2]>[80,200][i]&&now[i]+now[2]>prev[i]+prev[2])
+}
+let allyOffers=[]
+function allyPanel(allies){
+ allyOffers=[]
+ if(state.ally){
+  const reserve=reserveForAlly(),note=allyNote(state.ally,state.flex?dateWindows():[[state.year,state.year]])
+  return '<div class="pad sub"><b>Corps III allié · '+listedAllies().find(([id])=>id===state.ally)?.[1]+'</b> · '+subtotal(2)+' / 80 pts'+(reserve.cost&&isFinite(reserve.cost)?'<br>À réserver pour les minima · '+reserve.cost+' pts · '+reserve.needs.join(', '):'')+(note?'<p class="warn">'+note+'</p>':'')+'</div>'
+ }
+ const usable=allies.filter(([a])=>armies[a])
+ if(!usable.length)return ''
+ return '<details class="pad"><summary>Contingents alliés disponibles ('+usable.length+')</summary>'+
+ (rows(2).length?'<p>Libérez le corps III pour créer une alliance. Vos unités sont conservées.</p>':
+ '<p class="sub">Choisissez une première unité pour créer le corps III allié. Général non fiable inclus dans les 80 pts.</p>'+
+ usable.map(([a,name])=>'<details ontoggle="previewAlly(this,'+a+')"><summary>'+name+'</summary><div></div></details>').join(''))+'</details>'
+}
+function previewAlly(el,a){
+ if(!el.open||el.lastElementChild.innerHTML||state.ally||rows(2).length)return
+ const html=[]
+ const modesList=modes(a)
+ for(const [aux,label] of modesList.length?modesList:[['base','']]){
+  const draft=structuredClone(state)
+  draft.ally=a;draft.aux=aux;draft.gens[2].nf=false
+  const windows=draft.flex?dateWindows(draft):[[draft.year,draft.year]]
+  const cards=new Map()
+  for(const [year,end] of windows)withDraft({...draft,year},()=>{
+   const list=groups()
+   if(!fitsDate(list))return
+   for(const g of list.filter(g=>g.a===a&&!g.reason&&g.max)){
+    for(const p of g.profiles){
+     if(!p.limit||!profileRoom(g,p))continue
+     const key=g.key+'|'+p.label
+     if(!cards.has(key))cards.set(key,{a,aux,key:g.key,p,name:g.name,dates:[],ready:false})
+     const card=cards.get(key)
+     card.dates.push([year,end])
+     if(room(g,p,2))card.ready=true
+    }
+   }
+  })
+  if(!cards.size)continue
+  if(label)html.push('<h3 class="pad">'+label+'</h3>')
+  for(const card of cards.values()){
+   const id=allyOffers.push(card)-1
+   html.push('<label class="profile conditional"><input type="checkbox" '+(card.ready?'onchange="this.checked=false;takeAlly('+id+')"':'disabled')+'><span>'+card.name+' · '+card.p.label+'<small> · '+spanText(card.dates)+(card.ready?'':' · Minima à compléter ou budget insuffisant')+'</small></span><strong>'+card.p.cost+' pts</strong></label>')
+  }
+ }
+ el.lastElementChild.innerHTML=html.join('')||'<p>Aucun contingent compatible.</p>'
+}
+function takeAlly(index){
+ const offer=allyOffers[index]
+ if(!offer||state.ally||rows(2).length)return
+ const {a,aux,key,p,name,dates}=offer
+ const draft=structuredClone(state)
+ draft.ally=a;draft.aux=aux;draft.gens[2].nf=false
+ let problem='',found=false
+ for(const [year,end] of dates){
+  draft.year=state.year>=year&&state.year<=end?state.year:year
+  const can=withDraft(draft,()=>{
+   const g=groups().find(g=>g.key===key)
+   return g&&room(g,p,2)>0
+  })
+  if(!can)continue
+  draft.rows.push({...p,key,name,q:1,c:2,id:++draft.seq})
+  problem=withDraft(draft,()=>allowed(draft.rows,draft.gens)||allyProblem())
+  if(!problem&&withDraft(draft,()=>fitsDate(groups()))){found=true;break}
+  draft.rows.pop()
+ }
+ if(!found){alert(problem||'Contingent incompatible avec les choix actuels.');return}
+ const spans=draft.flex?dateWindows(draft):[[draft.year,draft.year]]
+ const reserve=withDraft(draft,reserveForAlly)
+ const message=['Recruter 1 × '+p.label+' ('+p.cost+' pts) uniquement dans le corps III allié ?',listedAllies(draft.year).find(([id])=>id===a)[1]+' · '+(withDraft(draft,()=>possibleName(a))||'')+' · général non fiable',
+ 'Dates possibles · '+spanText(spans),allyNote(a,spans),
+ 'Corps III · '+withDraft(draft,()=>subtotal(2))+' / 80 pts · Armée · '+withDraft(draft,total)+' / 200 pts',
+ reserve.cost?'À réserver · '+reserve.cost+' pts pour '+reserve.needs.join(', '):'',
+ 'Les futurs recrutements respecteront ces dates et cette alliance.'].filter(Boolean)
+ if(!confirm(message.join('\n')))return
+ active=2;edit(()=>state=draft,true,'',true)
+}
 function catalogue(list){
  const dated=mixedProfiles(),available=dateWindows(),periodCount=periods().length
  proposals=[]
@@ -1406,7 +1531,11 @@ function render(reset=false){
  const empty=roman.filter((n,c)=>!rows(c).length)
  if(empty.length)alerts.push('Corps à compléter '+empty.join(', '))
  if(budget>200)alerts.push('Dépassement de '+(budget-200)+' pts')
- if(ally&&subtotal(2)>80)alerts.push('Allié au-delà de 80 pts')
+ if(ally){
+  const issue=allyProblem()
+  if(issue)alerts.push(issue)
+  if(!options().some(([a])=>a===ally))alerts.push('Ancienne alliance hors dates. Ajustez la date ou retirez le contingent avant de poursuivre.')
+ }
  alerts.push(...errors())
  for(let i=0;i<3;i++)document.body.classList.toggle('era'+i,eraOf(main())===i)
  document.body.classList.toggle('blue',eraOf(main())===4)
@@ -1432,7 +1561,7 @@ function render(reset=false){
  </footer>
  <section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==main(),rr=rows(c)
- return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]+(isGreek(ally)?' · '+greekOrigin(ally):''):c?main()===60?greekOrigin(60):titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
+ return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?listedAllies().find(a=>a[0]===ally)[1]+(isGreek(ally)?' · '+greekOrigin(ally):''):c?main()===60?greekOrigin(60):titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
  <label class="generalName noprint">Nom du général <input type="text" maxlength="60" aria-label="Nom du général du corps ${n}" placeholder="Facultatif" value="${safeName(g.custom)}" oninput="renameGeneral(${c},this)" onblur="delete this.dataset.edited"></label><strong class="printName">${safeName(g.custom)}</strong>
  <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank,cmd-Math.min(2,g.rank)+v>ceiling)).join('')+(c?'':allLeaders().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'',cmd-Math.min(2,g.rank)+2>ceiling)).join(''))}</select>
  ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
@@ -1441,8 +1570,8 @@ function render(reset=false){
  }).join('')}</section>
 
 
-<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p>${proposals.length?'<p class="sub datedHint">Cases grises cochables · confirmation avant restriction des dates.</p>':''}</div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
- <details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Les effectifs restent modifiables au-delà du budget avec une alerte. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
+<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':listedAllies().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p>${proposals.length?'<p class="sub datedHint">Cases grises cochables · confirmation avant restriction des dates.</p>':''}</div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+ ${allyPanel(allies)}<details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Le budget réserve les minima obligatoires du contingent allié. Les dates hors période indépendante signalées restent à confirmer. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
 
 `
  $('summary').scrollTop=reset?0:scrollSummary;$('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
@@ -1458,7 +1587,7 @@ function edit(fn,review=false,choice='',approved=false){
  }
  if(main()===60&&state.ally===997&&state.mode===state.aux&&old.ally===997)state.ally=0
  prune()
- const issue=allowed(state.rows,state.gens)
+ const issue=allowed(state.rows,state.gens)||(budgetWorse(old)&&allyProblem())
  if(issue){state=old;alert(issue);render();return}
  const removed=old.rows.map(r=>({...r,q:r.q-(state.rows.find(t=>t.id===r.id)?.q||0)})).filter(r=>r.q>0)
  const detached=old.gens.some((g,c)=>g.unit&&!state.gens[c].unit)
@@ -1474,12 +1603,27 @@ function changeDate(y,slice=false){
  edit(()=>{state.year=y;state.flex=false;state.slice=slice},true)
 }
 function changeAlly(a){
+ if(a===state.ally)return
+ if(rows(2).length&&a){alert('Libérez le corps III avant de changer son origine. Aucune unité retirée.');render();return}
  const previous=active;active=2
- edit(()=>{
+ const draft=structuredClone(state)
+ withDraft(draft,()=>{
   state.ally=a;state.gens[2].nf=false
   const variantsForAlly=state.flex?modes(a):possible(a)
   state.aux=variantsForAlly.find(([aux])=>dateWindows({...state,aux}).length)?.[0]||variantsForAlly[0]?.[0]||'base'
- },true,'Changement d’alliance')
+ })
+ if(a){
+  const spans=draft.flex?dateWindows(draft):[[draft.year,draft.year]]
+  if(!spans.length||(!draft.flex&&!withDraft(draft,()=>validMode(a)&&options().some(([id])=>id===a)))){
+   active=previous;alert('Aucune période compatible.');render();return
+  }
+  if(!spans.some(([l,h])=>draft.year>=l&&draft.year<=h))draft.year=spans[0][0]
+  const problem=withDraft(draft,allyProblem)
+  if(problem){active=previous;alert(problem);render();return}
+  const r=withDraft(draft,reserveForAlly)
+  if(!confirm(['Corps III allié · '+listedAllies(draft.year).find(([id])=>id===a)[1]+' · général non fiable · maximum 80 pts','Dates possibles · '+spanText(spans),allyNote(a,spans),r.cost?'À réserver · '+r.cost+' pts pour '+r.needs.join(', '):'', 'Les prochains recrutements devront respecter ces dates et cette alliance. Confirmer ?'].filter(Boolean).join('\n'))){active=previous;render();return}
+ }
+ edit(()=>state=draft,true,'',!!a)
  if(state.ally!==a){active=previous;render()}
 }
 
