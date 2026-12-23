@@ -209,13 +209,26 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
  .def select{padding:5px 8px;min-width:62px}
  #summary .def{gap:7px}
 }
-#list .conditional{background:#f5f4f0;color:#57564e}
+#list .recruitFacts{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:6px 0;background:var(--soft);padding:5px 8px;color:var(--ink)}
+#list .recruitFacts button{white-space:normal;text-align:left;font-weight:700;font-size:inherit;padding:4px 6px}
+#list .family .profile:not(.muted){color:#302f2a}
+#list .profile.conditional:not(.muted){background:#fff5da;box-shadow:inset 4px 0 #c98714;color:#553b0c}
+#list .profile .condition,#list .profile .acquired{display:block;font-weight:600;margin-top:3px}
+#list .profile.conditional .condition{color:#784700}
+#list .profile.muted .condition{color:#655f57}
+#list .profile.recruited{background:#e8f6ea;color:#164a32;box-shadow:inset 4px 0 #317b51;opacity:1}
+#list .profile.recruited .acquired{display:block;color:#175536;font-weight:700}
+#list .profile:has(input:checked){box-shadow:inset 4px 0 var(--ink);background:var(--soft)}
+#list .profile.conditional:has(input:disabled){background:#f4f3ef;color:#686359;box-shadow:none;cursor:default}
+#list .profile input:disabled{cursor:not-allowed}
+#list .profile.conditional small{display:block}
+#list .profile.conditional .mod{display:inline-block}
 #list .conditional small{font-weight:600;color:var(--ink)}
 #list .conditional:hover{background:var(--soft)}
 #list .conditional input{cursor:pointer}
 @media print{.bar button[aria-haspopup]{display:inline!important;border:none}}
 </style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.13 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.14 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="datesDialog"></dialog><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results" role="region" aria-label="Armées disponibles" tabindex="0"></div></dialog>
@@ -1411,7 +1424,7 @@ function previewAlly(el,a){
   if(label)html.push('<h3 class="pad">'+label+'</h3>')
   for(const card of cards.values()){
    const id=allyOffers.push(card)-1
-   html.push('<label class="profile conditional"><input type="checkbox" '+(card.ready?'onchange="this.checked=false;takeAlly('+id+')"':'disabled')+'><span>'+card.name+' · '+card.p.label+'<small> · '+spanText(card.dates)+(card.ready?'':' · Minima à compléter ou budget insuffisant')+'</small></span><strong>'+card.p.cost+' pts</strong></label>')
+   html.push('<label class="profile '+(card.ready?'conditional':'muted')+'"><input type="checkbox" '+(card.ready?'onchange="this.checked=false;takeAlly('+id+')"':'disabled')+'><span>'+card.name+' · '+card.p.label+'<small> · '+spanText(card.dates)+(card.ready?'':' · Minima à compléter ou budget insuffisant')+'</small></span><strong>'+card.p.cost+' pts</strong></label>')
   }
  }
  el.lastElementChild.innerHTML=html.join('')||'<p>Aucun contingent compatible.</p>'
@@ -1446,8 +1459,17 @@ function takeAlly(index){
  if(!confirm(message.join('\n')))return
  active=2;edit(()=>state=draft,true,'',true)
 }
+function acquired(g,p){
+ const matches=state.rows.filter(r=>r.key===g.key&&r.label===p.label&&r.cost===p.cost)
+ if(!matches.length)return ''
+ const split=roman.map((n,c)=>{
+  const q=sum(matches,r=>r.c===c?r.q:0)
+  return q?'Corps '+n+' × '+q:''
+ }).filter(Boolean)
+ return '<small class="acquired">✓ En armée · '+split.join(' · ')+'</small>'
+}
 function catalogue(list){
- const dated=mixedProfiles(),available=dateWindows(),periodCount=periods().length
+ const dated=mixedProfiles(),available=dateWindows()
  proposals=[]
  return list.filter(g=>g.a===side(active)).map(g=>{
  const required=missing(list).includes(g)
@@ -1457,17 +1479,20 @@ function catalogue(list){
  const lines=entries.map(({p,i})=>{
  const ranges=possibleProfiles?.get(p.label)?.ranges||[]
  const needsLeader=p.type.includes('Brasidas')&&i<0
- const conditional=ranges.length&&(ranges.length<periodCount||needsLeader||i<0||g.reason||g.a!==main()&&ranges.length!==available.length)
- const reason=conditional?spanText(ranges)+(g.a!==main()?' · allié '+titles[g.a]:'')+(needsLeader?' · Brasidas stratège':''):''
- const overlap=ranges.some(([lo])=>available.some(([y])=>lo===y))
+ const compatible=available.filter(([year])=>ranges.some(([lo])=>year===lo))
+ const selected=state.flex?available:available.filter(([lo,hi])=>lo<=state.year&&state.year<=hi)
+ const restricts=selected.some(([y])=>!compatible.some(([lo])=>lo===y))
+ const conditional=ranges.length&&(restricts||needsLeader||i<0||g.reason)
+ const reason=conditional?spanText(compatible.length?compatible:ranges)+(needsLeader?' · Brasidas stratège':''):''
  const max=i<0?0:room(g,p,active)
- const blocked=reason&&!overlap&&!max
- const offer=reason&&!blocked&&(max||g.reason||i<0)
+ const blocked=conditional&&!compatible.length&&!max&&!needsLeader
+ const offer=conditional&&!blocked&&(max||g.reason||i<0)&&plansFor(g.key,p.label).length>0
  const index=offer?proposals.push({key:g.key,p,reason})-1:-1
- if(!max&&!show&&!required&&!reason)return ''
- const why=blocked?'Incompatible avec la composition · '+reason:offer?reason:g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
+ const taken=acquired(g,p)
+ if(!max&&!show&&!required&&!reason&&!taken)return ''
+ const why=blocked?'Incompatible avec la composition · '+reason:offer?(needsLeader?'Stratège requis · ':state.flex?'Restreint les dates · ':'Changer de date · ')+reason:g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
  const action=offer?'propose(this,'+index+')':max?"quantity(this,'"+g.key+"',"+i+")":''
- return `<div class="variant"><label class="profile ${offer?'conditional':max?'':'muted'}"><input type="checkbox" ${action?'onchange="'+action+'"':'disabled'}><span>${p.type}${g.name.endsWith('*')&&!hostEligible({...p,key:g.key,name:g.name})?' <small>(sans général)</small>':''}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max&&!offer?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
+ return `<div class="variant"><label class="profile ${offer?'conditional':max?'':'muted'}${taken?' recruited':''}"><input type="checkbox" ${action?'onchange="'+action+'"':'disabled'}><span>${p.type}${g.name.endsWith('*')&&!hostEligible({...p,key:g.key,name:g.name})?' <small>(sans général)</small>':''}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${taken}${max&&!offer?'':'<small class="condition">'+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
  }).join('')
  if(!lines)return ''
  return `<div class="family ${required?'required':''}"><div class="line"><b>${g.name}</b><small class="${required?'warn tag':''}">${g.min}–${g.max} · pris ${g.n}${required?' · manque '+(g.min-g.n):''}${g.elite<100?' · élite '+g.el+'/'+g.elite:''}</small></div>${lines}</div>`
@@ -1506,7 +1531,7 @@ function quantity(box,key,i,plan=null){
  nums.innerHTML='<div class="split"></div><div class="line"><span aria-live="polite"></span><button class="primary">Ajouter</button></div>'
  const add=nums.querySelector('button')
  const dist=distribution(nums.firstChild,g.a,active,0,()=>plan?.cap??room(g,p,active),(count,max)=>{
-  nums.querySelector('span').textContent=count+' / '+max+' disponibles · '+count*p.cost+' pts · Catégorie '+(g.n+count)+' / '+g.max
+  nums.querySelector('span').textContent=count+' à ajouter · '+count*p.cost+' pts · Après ajout '+(g.n+count)+' / '+g.max
   add.disabled=!count
  })
  add.onclick=()=>plan?acceptPlan(key,p,dist.read(),plan.plans):recruit(key,i,dist.read())
@@ -1570,7 +1595,7 @@ function render(reset=false){
  }).join('')}</section>
 
 
-<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':listedAllies().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p>${proposals.length?'<p class="sub datedHint">Cases grises cochables · confirmation avant restriction des dates.</p>':''}</div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':listedAllies().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p><div class="recruitFacts" aria-live="polite"><button onclick="datePicker()" aria-label="Modifier les dates de recrutement">${dateLabel()} ▾</button><b>${200-budget} pts disponibles</b></div><p class="sub datedHint">Cochez une ligne, choisissez la quantité puis cliquez sur <b>Ajouter</b>.</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
  ${allyPanel(allies)}<details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Le budget réserve les minima obligatoires du contingent allié. Les dates hors période indépendante signalées restent à confirmer. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
 
 `
