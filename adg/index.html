@@ -175,7 +175,7 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
 @media screen and (max-width:760px){header .push{margin-left:0}}
 @media print{.printName{display:block;overflow-wrap:anywhere}.corpsTotal{justify-content:flex-start;gap:12px}}
 </style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.8 · 200 PTS</small><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.9 · 200 PTS</small><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results"></div></dialog>
@@ -534,6 +534,8 @@ function constraints(g,p,used,count){
  const d=g.a===main()?1:2
  const left=(n,f)=>Math.floor(n/d)-count(f)
  const has=f=>r=>r.mods.includes(f)
+ if(isGreek(g.a)&&g.key.endsWith('-15')&&!poorHop(p))return left(20,r=>!poorHop(r))
+ if(g.key==='998-2'&&has('m')(p))return count(()=>true)-2*count(has('m'))
  if(['52-1','53-2'].includes(g.key))return triMax(g.a)-count(()=>true)
  if(['52-2','52-3'].includes(g.key)&&used.some(r=>r.type===p.type&&has('a')(r)!==has('a')(p)))return 0
  if(g.key==='53-3'&&has('l')(p))return left(4,has('l'))
@@ -643,10 +645,47 @@ const artNote='L’artillerie légère intégrée tire par-dessus les légionnai
 Object.assign(notes,{6:'Quatre chars élite au total.',7:'Quatre chars élite au total. Les chars lourds sont limités à la moitié des chars.',52:triNote+' Armure pour tous ou aucun par profil.',53:triNote+' Armure pour tous, la moitié ou aucun par profil de légionnaires.',54:'Un seul général inclus dans la Phalange sacrée.',85:artNote,86:artNote+' Dès 269, maximum ¼ de chaque groupe en A2M.',87:artNote+' Avant 350, maximum ¼ de chaque groupe en A2M.'})
 const triMax=a=>Math.floor(sum(state.rows,r=>(a===52?['52-2','52-3']:['53-1']).includes(r.key)?r.q:0)/4)
 const mace7=r=>r.type.includes('A2M'),heavy7=r=>r.type.startsWith('Char lourd')
+
+/* Grecs classiques, p. 123–124. Les deux contingents ont des quotas séparés. */
+book[60]=[-650,-275,3,pm]
+commanders[60]=[['Brasidas',-431,-422,'sparta'],['Épaminondas',-371,-362,'thebes']]
+variants[60]=[['base','Autre cité grecque'],['sparta','Sparte'],['athens','Athènes'],['thebes','Thèbes'],['thessaly','Thessalie'],['asia','Cités grecques d’Asie'],['italy','Cités grecques d’Italie'],['sicily','Cités grecques de Sicile'],['aetolia','Étoliens'],['phocis','Phocéens']]
+const colonies60=['asia','italy','sicily'],mountains60=['aetolia','phocis']
+const isGreek=a=>a===60||a===997
+titles[997]='60 · Grecs classiques'
+titles[998]='38 · Premiers Macédoniens'
+treaties[60]=[[997],[998,-650,-355,'athens']]
+notes[60]='Les hoplites ont accès à l’armure avant 460 av. J.-C. Les alliés grecs doivent avoir une autre origine.'
+notes[997]='Les limites de ce contingent sont indépendantes de celles de l’armée principale.'
+notes[998]='Contingent macédonien d’Athènes. Au maximum la moitié des guerriers et peltastes peuvent être médiocres.'
+armies[997]=armies[60]=[
+ row('Hoplites*',8,24,ll+':e','base,sparta,athens,thebes,thessaly',2),
+ row('Cavaliers',0,3,cm+':m|'+cl+':m','base,athens,asia,italy,sicily,aetolia,phocis'),
+ ['Thraces',0,2,fm+'|Fantassin moyen A2M:7|Javelinier:7'],
+ row('Peltastes',0,4,jav,'!thessaly'),
+ ['Tirailleurs',0,6,ilf+'|'+lightBow+'|Infanterie légère arc élite (Crétois):5::2'],
+ row('Cavaliers spartiates',0,2,'Cavalerie moyenne médiocre:5|Cavalerie lourde médiocre:7','sparta'),
+ row('Paphlagoniens et Thraces',0,2,lightJ,'sparta,athens'),
+ ['Mercenaires gaulois et espagnols de Syracuse',0,4,wild,-369,-368,'sparta'],
+ row('Archers à cheval',0,1,lightHorse,'athens'),
+ row('Cavaliers thébains*',1,4,cavs,'thebes'),
+ row('Éclaireurs thébains',0,2,lightJ,'thebes'),
+ row('Bataillon sacré',0,1,'Lancier lourd élite:10','thebes'),
+ row('Cavaliers thessaliens*',2,8,cl+':e:4|'+lightJ+'|'+cm,'thessaly',2),
+ row('Peltastes thessaliens',4,8,jav,'thessaly'),
+ row('Cavaliers légers des cités',0,2,lightJ,colonies60.join(',')),
+ row('Hoplites des cités*',8,24,ll+':e|Lancier lourd médiocre:6::16',colonies60.join(','),2),
+ row('Javeliniers et infanterie légère · remplacent les hoplites',8,24,jav,mountains60.join(',')),
+ row('Autres hoplites*',0,8,ll,mountains60.join(',')),
+ row('Artillerie',0,2,big7,mountains60.join(','))
+]
+armies[998]=[row('Compagnons*',2,4,cl+':e','',2),['Éclaireurs',0,2,lightJ],['Guerriers et peltastes',6,24,fm+':m|Javelinier:7:m'],['Hoplites macédoniens et phalanges',0,4,ll,-479],['Hoplites grecs mercenaires',0,4,ll+':m'],['Mercenaires illyriens',0,2,fm+':e'],missiles,lights]
+const greekOrigin=a=>variants[60].find(v=>v[0]===modeOf(a))?.[1]
+const poorHop=r=>r.type==='Lancier lourd médiocre'
 const fresh=(id=127)=>({id,year:id===127?1018:book[id][0],ally:0,mode:variants[id]?.[0][0]||'base',aux:'base',camp:false,forts:0,obstacles:0,gens:[0,0,0].map(rank=>({rank,nf:false,unit:0})),rows:[],seq:0})
 const main=()=>state.id
 const modeOf=a=>main()===a?state.mode:state.aux
-const command=()=>main()===84&&state.year>=-74?3:main()===141&&state.year>622?3:main()===161&&state.year>=738&&state.year<=965?4:main()===140&&state.mode!=='base'?4:book[main()][2]
+const command=()=>main()===60&&['sparta','thebes'].includes(state.mode)?4:main()===84&&state.year>=-74?3:main()===141&&state.year>622?3:main()===161&&state.year>=738&&state.year<=965?4:main()===140&&state.mode!=='base'?4:book[main()][2]
 function terrain(){
  const a=main(),y=state.year
  if(a===3&&y>=-2193&&y<=-2112)return 'Montagne, Plaine'
@@ -662,6 +701,7 @@ function terrain(){
  return book[main()][3]
 }
 function campCost(){
+ if(main()===60)return 0
  if([2,3,4,8,50,51,54,84].includes(main())||main()===47&&state.mode!=='sam')return 0
  if(main()===161)return state.camp===2?2:6
  if(main()===145)return 2
@@ -671,6 +711,8 @@ function campCost(){
  return 6
 }
 function modes(a){
+ if(a===997)return variants[60].filter(([m])=>m!==state.mode)
+ if(a===60&&main()!==60)return variants[60].filter(([m])=>m===(main()===48?'italy':'sicily'))
  if(a!==main()){
   if(a===47&&main()===49)return [['base','Herniciens']]
   if(a===47&&[51,52].includes(main()))return [['sam','Samnites']]
@@ -690,7 +732,7 @@ const possible=a=>modes(a).filter(([,n,l=-5000,h=2000])=>state.year>=l&&state.ye
 function modeSelect(a){
  const ms=possible(a)
  if(ms.length<2)return ms.length?'<small>'+ms[0][1]+'</small>':''
- return '<label>'+(a===main()?'Variante':'Variante alliée')+' <select onchange="edit(()=>state.'+(a===main()?'mode':'aux')+'=this.value,true)">'+ms.map(([v,n])=>opt(v,n,modeOf(a))).join('')+'</select></label>'
+ return '<label>'+(isGreek(a)?(a===main()?'Origine':'Origine alliée'):a===main()?'Variante':'Variante alliée')+' <select onchange="edit(()=>state.'+(a===main()?'mode':'aux')+'=this.value,true)">'+ms.map(([v,n])=>opt(v,n,modeOf(a))).join('')+'</select></label>'
 }
 const options=()=> (treaties[main()]||[]).filter(([a,l=-5000,h=2000,m])=>!(a===993&&state.gens[0].rank===3)&&state.year>=l&&state.year<=h&&(!m||(m.startsWith('!')?state.mode!==m.slice(1):m.split(',').includes(state.mode)))).map(([a,l,h,m,n])=>[a,n||titles[a]])
 const names=()=> (commanders[main()]||[]).filter(inYear).filter(([,,,m])=>!m||m===state.mode).filter(()=>main()!==88||state.mode==='west').filter(()=>main()!==138||['alep','mossoul'].includes(state.mode)).map(x=>x[0])
@@ -707,6 +749,8 @@ function periods(){
   if(a===85){add(0);add(1);add(87)}
   if(a===86){add(227);add(269)}
   if(a===87)add(350)
+  if(isGreek(a)||a===998)add(-460)
+  if(a===998){add(-412);add(-369)}
   if(a===158)add(800)
   if(a===212)add(1100)
   if(a===160)add(803)
@@ -730,6 +774,21 @@ const groups=()=>[main(),...state.ally?[state.ally]:[]].flatMap(a=>armies[a].map
  const d=a===main()||[991,992,993].includes(a)?1:2
  const key=a+'-'+i,modeNow=modeOf(a)
  const y=state.year
+ if(isGreek(a)){
+  if((i===0||i===15)&&y<-460)data=data.replace(':e',':ae')
+  if(i===11&&y<-460)data+=':a'
+  if(i===0&&modeNow==='sparta'){
+   elite=8
+   if(a===main()&&state.gens[0].rank===3&&state.leader==='Brasidas'&&y>=-431&&y<=-422)
+    data+='|Lancier moyen élite (Brasidas):9::2'
+  }
+  if(i===15)name='Hoplites · dont '+4/d+' à '+16/d+' médiocres*'
+ }
+ if(a===998){
+  if(i===0&&y>-413)data+='|Cavalerie lourde impact:10:e'
+  if(i===3&&y>-370)data+='|Phalange:11'
+  if(i===4&&y<-460)data=ll+':am'
+ }
  if(key==='6-0'&&y>-890)data+='|'+warCar+':4'
  if(key==='7-0'&&y>-890)data+='|'+warCar
  if(key==='85-8'&&y>86)data+='|'+art7+'::2|'+mid7+'::1'
@@ -763,6 +822,7 @@ const groups=()=>[main(),...state.ally?[state.ally]:[]].flatMap(a=>armies[a].map
  })
 
  const used=state.rows.filter(r=>r.key===key)
+ if(isGreek(a)&&i===15)min=Math.max(8,4+d*sum(used,r=>poorHop(r)?0:r.q))
  if(key==='88-4'&&modeNow==='east'&&y>466){
   name+=' · dont 2 à 8 Isauriens (javeliniers ou infanterie légère)'
   min=Math.max(min,sum(used,r=>isIsaurian(r)?0:r.q)+2)
@@ -802,6 +862,14 @@ function prune(){
  if(state.gens[0].rank===3&&!names().includes(state.leader))state.gens[0].rank=2
  const ok=groups().filter(g=>!g.reason)
  state.rows=state.rows.filter(r=>ok.some(g=>g.a===side(r.c)&&g.key===r.key&&g.profiles.some(p=>p.label===r.label)))
+ for(const g of ok.filter(g=>isGreek(g.a)&&g.key.endsWith('-0'))){
+  let remaining=g.elite
+  state.rows=state.rows.filter(r=>{
+   if(r.key!==g.key||!r.mods.includes('e'))return true
+   if(r.q>remaining)return false
+   remaining-=r.q;return true
+  })
+ }
  state.gens.forEach((g,c)=>{if(!rows(c).some(r=>r.id===g.unit&&!([47,994].includes(side(c))&&r.type==='Javelinier')))g.unit=0})
 }
 
@@ -830,6 +898,8 @@ function allowed(rows,gens){
 }
 function errors(){
  const problems=[]
+ const mac=state.rows.filter(r=>r.key==='998-2')
+ if(2*sum(mac,r=>r.mods.includes('m')?r.q:0)>sum(mac,r=>r.q))problems.push('Guerriers et peltastes macédoniens · maximum ½ médiocres')
  if(main()===46&&state.mode==='ind'&&sum(state.rows,r=>side(r.c)!==46?0:/indien/i.test(r.name)?r.q:-r.q)<0)problems.push('Au moins 50 % d’unités indiennes hors alliés.')
  for(const g of groups().filter(g=>g.n)){
   const num=f=>sum(state.rows,r=>r.key===g.key&&f(r)?r.q:0)
@@ -1073,6 +1143,7 @@ function render(reset=false){
  for(let i=0;i<3;i++)document.body.classList.toggle('era'+i,eraOf(main())===i)
  document.body.classList.toggle('blue',eraOf(main())===4)
  document.title='ADG · '+titles[main()]+' | BOB'
+ const info60=isGreek(side(active))?(' · '+greekOrigin(side(active))+(side(active)===60&&state.mode==='sparta'&&names().length?' · Choisir Brasidas comme stratège pour débloquer les lanciers moyens élite.':'')):''
  const cards=catalogue(list)
  $('app').innerHTML=`<div class="bar"><button class="primary" onclick="picker()">Choisir une armée ▾</button><div id="heading"><h2>${main()} · ${titles[main()]}</h2><small>${eraNames[eraOf(main())]} · ${datesLabel(...book[main()])}</small></div>
  <label>Dates <select onchange="changeDate(+this.value)">${periodOptions()}</select></label> ${modeSelect(main())}
@@ -1093,7 +1164,7 @@ function render(reset=false){
  </footer>
  <section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==main(),rr=rows(c)
- return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]:c?titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
+ return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]+(isGreek(ally)?' · '+greekOrigin(ally):''):c?main()===60?greekOrigin(60):titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
  <label class="generalName noprint">Nom du général <input type="text" maxlength="60" aria-label="Nom du général du corps ${n}" placeholder="Facultatif" value="${safeName(g.custom)}" oninput="renameGeneral(${c},this)" onblur="delete this.dataset.edited"></label><strong class="printName">${safeName(g.custom)}</strong>
  <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank,cmd-Math.min(2,g.rank)+v>command())).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'',cmd-Math.min(2,g.rank)+2>command())).join(''))}</select>
  ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
@@ -1102,7 +1173,7 @@ function render(reset=false){
  }).join('')}</section>
 
 
-<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Voir les indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
  <details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Les effectifs restent modifiables au-delà du budget avec une alerte. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
 
 `
@@ -1113,7 +1184,9 @@ function render(reset=false){
 function focusCorps(c){active=c;render(true);if(innerWidth<900)$('list').scrollIntoView()}
 function edit(fn,review=false){
  const old=structuredClone(state)
- fn();prune()
+ fn()
+ if(main()===60&&state.ally===997&&state.mode===state.aux&&old.ally===997)state.ally=0
+ prune()
  const issue=allowed(state.rows,state.gens)
  if(issue){state=old;alert(issue);render();return}
  const removed=old.rows.filter(r=>!state.rows.some(t=>t.id===r.id))
@@ -1123,12 +1196,12 @@ function edit(fn,review=false){
 function back(){if(undo.length){state=undo.pop();render(true)}}
 function resetArmy(){if(confirm('Repartir avec trois corps vides ?')){active=0;edit(()=>state=fresh(main()))}}
 function changeDate(y){edit(()=>state.year=y,true)}
-function changeAlly(a){active=2;edit(()=>{state.ally=a;state.gens[2].nf=false;state.aux='base'},true)}
+function changeAlly(a){active=2;edit(()=>{state.ally=a;state.gens[2].nf=false;state.aux=a===997?possible(a)[0][0]:'base'},true)}
 
 function rank(c,v){
  const wanted=names().includes(v)?3:+v
  if(stats().cmd-Math.min(2,state.gens[c].rank)+Math.min(2,wanted)>command()){render();return}
- edit(()=>{state.gens[c].rank=wanted;if(c===0)state.leader=wanted===3?v:''})
+ edit(()=>{state.gens[c].rank=wanted;if(c===0)state.leader=wanted===3?v:''},main()===60)
 }
 function choose(key,id=0){
  const r=state.rows.find(t=>t.id===id),c=r?r.c:active
