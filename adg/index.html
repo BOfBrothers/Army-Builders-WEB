@@ -151,8 +151,31 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
 .morale b{font-size:1.55em}
 @media(min-width:640px){main{grid-template-columns:clamp(222px,17vw,350px) minmax(0,1.08fr) minmax(0,1fr)}}
 @media print{.def{max-width:320px}.morale,.corpsTotal,#summary h2{color:black}#summary{break-inside:avoid}}
+@media screen{
+ #app{max-width:1260px;margin:0 auto;padding:10px 12px;gap:10px}
+ header{padding:9px max(12px,calc((100% - 1236px)/2));gap:7px}
+ header button{font-size:13px}
+ .printName{display:none}
+ .generalName{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0}
+ .generalName input{flex:1;min-width:0;max-width:270px;padding:4px 8px}
+ #numbers .line,#army article .line{justify-content:flex-start;gap:8px}
+ #army article .line h3{overflow-wrap:anywhere}
+ #army article .controls{gap:6px;font-size:13px}
+ #army article .controls select{padding:4px}
+ #army article .host{max-width:min(100%,180px)}
+ #army td{overflow-wrap:anywhere}
+ #army td:not(:first-child){white-space:nowrap;padding:5px}
+ #army .corpsTotal{justify-content:flex-start;gap:12px;border-top:1px solid var(--soft);font-size:13px}
+ .corpsTotal b{background:var(--ink);color:white;padding:2px 9px;border-radius:5px;font-size:15px}
+ #summary .detail{flex-wrap:wrap}
+}
+@media screen and (min-width:1080px){
+ main{grid-template-columns:240px minmax(0,1.08fr) minmax(0,1fr);gap:12px}
+}
+@media screen and (max-width:760px){header .push{margin-left:0}}
+@media print{.printName{display:block;overflow-wrap:anywhere}.corpsTotal{justify-content:flex-start;gap:12px}}
 </style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.7 · 200 PTS</small><button class="push" onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.8 · 200 PTS</small><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results"></div></dialog>
@@ -856,6 +879,89 @@ function switchArmy(a){
  state=restore(a);active=0;undo=[];render(true)
 }
 const keyStore=a=>'bob-adg-v4-'+a
+const safeName=v=>String(v||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function remember(){
+ try{localStorage.setItem(keyStore(main()),JSON.stringify(state).replaceAll('&','\\u0026').replaceAll('<','\\u003c').replaceAll('>','\\u003e'));localStorage.setItem('bob-adg-current',main())}catch{}
+}
+function renameGeneral(c,input){
+ if(!input.dataset.edited){
+  undo.push(structuredClone(state));if(undo.length>60)undo.shift()
+  input.dataset.edited='1';$('undo').disabled=false
+ }
+ state.gens[c].custom=input.value
+ input.parentElement.nextElementSibling.textContent=input.value
+ remember()
+}
+function saveJSON(){
+ const blob=new Blob([JSON.stringify({format:'BOB-ADG',version:1,army:state},null,2)],{type:'application/json'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob)
+ a.download='ADG-'+main()+'-'+titles[main()].replace(/[^\p{L}\d]+/gu,'-')+'-'+Math.abs(state.year)+(state.year<0?'av':'ap')+'-JC.json'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function readArmy(raw){
+ const previous=state
+ const check=b=>{if(!b)throw Error('Liste ADG invalide ou incompatible.')}
+ const integer=(n,max=1000000000)=>Number.isSafeInteger(n)&&n>=0&&n<=max
+ try{
+  const file=JSON.parse(raw)
+  check(file.format==='BOB-ADG'&&file.version===1)
+  const x=file.army
+  check(integer(x.id,300)&&book[x.id]&&Number.isInteger(x.year)&&x.year!==0&&x.year>=book[x.id][0]&&x.year<=book[x.id][1])
+  check(Array.isArray(x.rows)&&x.rows.length<=1000&&Array.isArray(x.gens)&&x.gens.length===3&&integer(x.ally)&&integer(x.seq))
+  state=fresh(x.id)
+  state.year=x.year
+  check(!variants[x.id]&&x.mode==='base'||possible(x.id).some(m=>m[0]===x.mode))
+  state.mode=x.mode
+  state.gens=x.gens.map((g,c)=>{
+   check(integer(g.rank,c?2:3)&&typeof g.nf==='boolean'&&integer(g.unit)&&(!g.nf||c>0)&&(!('custom' in g)||typeof g.custom==='string'&&g.custom.length<=60&&!/[\x00-\x1F]/.test(g.custom)))
+   return {rank:g.rank,nf:g.nf,unit:g.unit,custom:g.custom||''}
+  })
+  if(state.gens[0].rank===3){check(names().includes(x.leader));state.leader=x.leader}
+  if(x.ally){
+   check(armies[x.ally]&&options().some(t=>t[0]===x.ally))
+   state.ally=x.ally
+   check(!possible(x.ally).length&&x.aux==='base'||possible(x.ally).some(m=>m[0]===x.aux));state.aux=x.aux
+  }
+  check(integer(x.forts,fortMax())&&integer(x.obstacles,8)&&(!x.obstacles||x.obstacles+x.forts<=obstacleMax()))
+  state.forts=x.forts;state.obstacles=x.obstacles
+  if(x.camp===true)x.camp=campCost()
+  check([false,0,2,6].includes(x.camp))
+  state.camp=x.camp
+  check(!x.camp||campCost()===x.camp)
+  const ids=new Set(),list=groups()
+  for(const r of x.rows){
+   check(integer(r.c,2)&&integer(r.q,200)&&r.q>0&&integer(r.id,x.seq)&&r.id>0&&!ids.has(r.id))
+   ids.add(r.id)
+   const g=list.find(t=>t.key===r.key&&t.a===side(r.c))
+   const p=g?.profiles.find(t=>t.label===r.label&&t.cost===r.cost)
+   check(p&&r.q<=g.max)
+   state.rows.push({...p,id:r.id,key:g.key,c:r.c,q:r.q,name:g.name})
+  }
+  state.seq=x.seq
+  for(const [c,g] of state.gens.entries())check(!g.unit||rows(c).some(r=>r.id===g.unit&&r.name.endsWith('*')&&!([47,994].includes(side(c))&&r.type==='Javelinier')))
+  prune()
+  check(state.rows.length===x.rows.length&&!allowed(state.rows,state.gens))
+  for(const g of groups().filter(g=>g.n)){
+   check(!g.reason&&g.n<=g.max&&g.el<=g.elite)
+   for(const p of g.profiles)check(sum(state.rows,r=>r.key===g.key&&r.type===p.type?r.q:0)<=p.limit)
+  }
+  return state
+ }finally{state=previous}
+}
+async function loadJSON(input){
+ const f=input.files[0];input.value=''
+ if(!f)return
+ try{
+  if(f.size>2000000)throw Error()
+  const next=readArmy(await f.text())
+  if(!confirm('Importer '+titles[next.id]+' ? La composition mémorisée pour cette armée sera remplacée.'))return
+  const old=state
+  if(next.id!==main()){undo=[restore(next.id)];state=old}
+  else undo.push(old)
+  state=next;active=0;render(true);$('army').scrollTop=0
+ }catch{alert('Import impossible. Vérifiez que le fichier JSON provient du builder ADG et que ses données sont compatibles.')}
+}
 function restore(a){
  try{
   const raw=localStorage.getItem(keyStore(a))||(a===127?localStorage.getItem('bob-adg-127-01'):null)
@@ -982,16 +1088,17 @@ function render(reset=false){
  <div class="stat">Unités <b>${units}</b></div><div class="stat">Commandement <b>${cmd} / ${command()}</b></div>
  <div class="stat">Initiative <b>+${init}</b></div><div class="stat">Éclaireurs <b>${scouts} équiv. LH</b></div>
  ${alerts.length?'<div class="warn pad"><b>À compléter ou corriger</b><ul>'+alerts.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>':'<div class="pad"><b>Minima et budgets respectés</b></div>'}
- <div class="detail pad"><b>Répartition des points</b></div>
- ${roman.map((n,c)=>'<div class="stat detail">Corps '+n+(side(c)===main()?'':' allié')+'<b>'+subtotal(c)+' pts</b></div>').join('')}
+ <div class="detail pad"><b>Effectifs et points</b></div>
+ ${roman.map((n,c)=>'<div class="stat detail">Corps '+n+(side(c)===main()?'':' allié')+'<b>'+sum(rows(c),r=>r.q)+' u. · '+subtotal(c)+' pts</b></div>').join('')}
  </footer>
  <section id="army">${roman.map((n,c)=>{
  const g=state.gens[c],allied=side(c)!==main(),rr=rows(c)
  return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]:c?titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
+ <label class="generalName noprint">Nom du général <input type="text" maxlength="60" aria-label="Nom du général du corps ${n}" placeholder="Facultatif" value="${safeName(g.custom)}" oninput="renameGeneral(${c},this)" onblur="delete this.dataset.edited"></label><strong class="printName">${safeName(g.custom)}</strong>
  <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank,cmd-Math.min(2,g.rank)+v>command())).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'',cmd-Math.min(2,g.rank)+2>command())).join(''))}</select>
  ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
  <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>r.name.endsWith('*')&&!([47,994].includes(side(c))&&r.type==='Javelinier')).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
- ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr id="unit-${r.id}"><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}<div class="corpsTotal">Total du corps ${n}<b>${sum(rr,r=>r.q)} unité${sum(rr,r=>r.q)===1?"":"s"} · ${subtotal(c)} pts</b></div></article>`
+ ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr id="unit-${r.id}"><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}<div class="corpsTotal"><span>Total du corps ${n}</span><b>${sum(rr,r=>r.q)} unité${sum(rr,r=>r.q)===1?"":"s"}</b><span>${subtotal(c)} pts</span></div></article>`
  }).join('')}</section>
 
 
@@ -1000,7 +1107,7 @@ function render(reset=false){
 
 `
  $('summary').scrollTop=reset?0:scrollSummary;$('list').scrollTop=reset?0:pos;$('army').scrollTop=right;$('undo').disabled=!undo.length
- try{localStorage.setItem(keyStore(main()),JSON.stringify(state));localStorage.setItem('bob-adg-current',main())}catch{}
+ remember()
 }
 
 function focusCorps(c){active=c;render(true);if(innerWidth<900)$('list').scrollIntoView()}
