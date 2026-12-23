@@ -202,8 +202,20 @@ body:is(.era0,.era1,.era2){background:var(--light);color:var(--deep)}
  #list .muted small{display:inline-block;font-weight:600}
 }
 .moraleDetail{padding:0 12px 9px;background:var(--soft);font-size:13px}
+@media screen and (min-width:1080px){
+ #app{max-width:1430px}
+ header{padding-inline:max(12px,calc((100% - 1406px)/2))}
+ main{grid-template-columns:clamp(275px,23vw,324px) minmax(0,1.08fr) minmax(0,1fr)}
+ .def select{padding:5px 8px;min-width:62px}
+ #summary .def{gap:7px}
+}
+#list .conditional{background:#f5f4f0;color:#57564e}
+#list .conditional small{font-weight:600;color:var(--ink)}
+#list .conditional:hover{background:var(--soft)}
+#list .conditional input{cursor:pointer}
+@media print{.bar button[aria-haspopup]{display:inline!important;border:none}}
 </style>
-<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.11 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
+<header><a href="https://bofbrothers.github.io/Army-Builders-WEB/">← Retour aux builders</a><h1>L’Art de la Guerre</h1><small>V4 · BÊTA 0.12 · 200 PTS</small><a class="noprint" title="Signaler un problème ou proposer une amélioration" href="../retour.html?builder=adg&amp;lang=fr">Vos retours</a><button class="push" onclick="$('jsonFile').click()">Importer JSON</button><input hidden type="file" id="jsonFile" accept=".json,application/json" onchange="loadJSON(this)"><button onclick="saveJSON()">Sauvegarder JSON</button><button onclick="back()" id="undo">Annuler</button><button onclick="resetArmy()">Nouvelle armée</button><button onclick="print()">Imprimer</button></header>
 <div id="app"></div><dialog id="datesDialog"></dialog><dialog id="pick"></dialog><dialog id="browse"><div class="line"><h2>Choisir une armée</h2><button onclick="$('browse').close()">Fermer</button></div>
 <div class="controls"><select id="era" aria-label="Période historique" onchange="fillPicker()"></select><input id="lookup" type="search" placeholder="Nom ou numéro…" aria-label="Nom ou numéro" oninput="fillPicker()"></div>
 <div class="line"><label><input id="allRefs" type="checkbox" onchange="fillPicker()"> Tout le sommaire</label><small id="found"></small></div><div id="results" role="region" aria-label="Armées disponibles" tabindex="0"></div></dialog>
@@ -552,7 +564,7 @@ function moraleDetail(){
  return n+(n===1?' unité comptée':' unités comptées')+(baggageBonus()?' + 1 de cohésion ('+(campCost()===6?'bagage fortifié':'camp sacré')+')':'')
 }
 function extras(){
- const cost=campCost()
+ const cost=state.flex&&!state.camp?Math.max(...dateWindows().map(([year])=>withDraft({...state,year},campCost)),0):campCost()
  const camps=[[0,'Standard']]
  if(main()===161||cost===2)camps.push([2,'Sacré'])
  if(main()===161||cost===6)camps.push([6,'Fortifié'])
@@ -561,7 +573,7 @@ function extras(){
  return '<div>'+label+'</div><div>'+select+'</div><b>'+String(n*rate).replace('.',',')+'</b>'
  }
  const camp=cost?'<select aria-label="Type de camp" onchange="edit(()=>state.camp=+this.value)">'+camps.map(([v,t])=>opt(v,t,state.camp?cost:0)).join('')+'</select>':'Standard'
- return '<h2>Territoires et camp</h2><div class="land">'+terrain()+'</div><div class="def"><strong>Type</strong><strong>Choix</strong><strong>Pts</strong><div>'+(cost&&[130,145,161].includes(main())?campName():'Camp')+'</div><div>'+camp+'</div><b>'+(state.camp?cost:0)+'</b>'+line('Fortifications','forts',state.forts,Math.min(fortMax(),8-state.obstacles),1)+line('Obstacles','obstacles',state.obstacles,Math.max(0,obstacleMax()-state.forts),.5)+'</div>'
+ return '<h2>Territoires et camp</h2><div class="land">'+terrain()+'</div><div class="def"><strong>Type</strong><strong>Choix</strong><strong>Pts</strong><div>'+(cost&&[130,145,161].includes(main())?campName():'Camp')+'</div><div>'+camp+'</div><b>'+(state.camp?cost:0)+'</b>'+line('Fortifications','forts',state.forts,Math.min(state.flex?Math.max(0,...dateWindows().map(([year])=>withDraft({...state,year},fortMax))):fortMax(),8-state.obstacles),1)+line('Obstacles','obstacles',state.obstacles,Math.max(0,obstacleMax()-state.forts),.5)+'</div>'
 }
 const isIsaurian=r=>r.type==='Javelinier'||r.type==='Infanterie légère javelot'
 function constraints(g,p,used,count,hardOnly=false){
@@ -569,7 +581,7 @@ function constraints(g,p,used,count,hardOnly=false){
  const left=(n,f)=>Math.floor(n/d)-count(f)
  const has=f=>r=>r.mods.includes(f)
  if(isGreek(g.a)&&g.key.endsWith('-15')&&!poorHop(p))return left(20,r=>!poorHop(r))
- if(!hardOnly&&g.key==='998-2'&&has('m')(p))return count(()=>true)-2*count(has('m'))
+ if(!hardOnly&&['998-2','38-2'].includes(g.key)&&has('m')(p))return count(()=>true)-2*count(has('m'))
  if(!hardOnly&&['52-1','53-2'].includes(g.key))return triMax(g.a)-count(()=>true)
  if(['52-2','52-3'].includes(g.key)&&used.some(r=>r.type===p.type&&has('a')(r)!==has('a')(p)))return 0
  if(g.key==='53-3'&&has('l')(p))return left(4,has('l'))
@@ -716,10 +728,14 @@ armies[997]=armies[60]=[
 armies[998]=[row('Compagnons*',2,4,cl+':e','',2),['Éclaireurs',0,2,lightJ],['Guerriers et peltastes',6,24,fm+':m|Javelinier:7:m'],['Hoplites macédoniens et phalanges',0,4,ll,-479],['Hoplites grecs mercenaires',0,4,ll+':m'],['Mercenaires illyriens',0,2,fm+':e'],missiles,lights]
 const greekOrigin=a=>variants[60].find(v=>v[0]===modeOf(a))?.[1]
 const poorHop=r=>r.type==='Lancier lourd médiocre'
+book[38]=[-650,-355,3,'Plaine, Montagne']
+armies[38]=armies[998]
+treaties[38]=[[60,-424,-424,'','Spartiates'],[60,-392,-392,'','Thessaliens']]
+notes[38]='Après 413 av. J.-C., commandement +4. Au maximum la moitié des guerriers et peltastes peuvent être médiocres.'
 const fresh=(id=127)=>({id,year:id===127?1018:book[id][0],ally:0,mode:variants[id]?.[0][0]||'base',aux:'base',camp:false,forts:0,obstacles:0,gens:[0,0,0].map(rank=>({rank,nf:false,unit:0})),rows:[],seq:0})
 const main=()=>state.id
 const modeOf=a=>main()===a?state.mode:state.aux
-const command=()=>main()===60&&['sparta','thebes'].includes(state.mode)?4:main()===84&&state.year>=-74?3:main()===141&&state.year>622?3:main()===161&&state.year>=738&&state.year<=965?4:main()===140&&state.mode!=='base'?4:book[main()][2]
+const command=()=>main()===38&&state.year>-413?4:main()===60&&['sparta','thebes'].includes(state.mode)?4:main()===84&&state.year>=-74?3:main()===141&&state.year>622?3:main()===161&&state.year>=738&&state.year<=965?4:main()===140&&state.mode!=='base'?4:book[main()][2]
 function terrain(){
  const a=main(),y=state.year
  if(a===3&&y>=-2193&&y<=-2112)return 'Montagne, Plaine'
@@ -735,7 +751,7 @@ function terrain(){
  return book[main()][3]
 }
 function campCost(){
- if(main()===60)return 0
+ if([38,60].includes(main()))return 0
  if([2,3,4,8,50,51,54,84].includes(main())||main()===47&&state.mode!=='sam')return 0
  if(main()===161)return state.camp===2?2:6
  if(main()===145)return 2
@@ -745,6 +761,7 @@ function campCost(){
  return 6
 }
 function modes(a){
+ if(a===60&&main()===38)return [['sparta','Sparte',-424,-424],['thessaly','Thessalie',-392,-392]]
  if(a===997)return variants[60].filter(([m])=>m!==state.mode)
  if(a===60&&main()!==60)return variants[60].filter(([m])=>m===(main()===48?'italy':'sicily'))
  if(a!==main()){
@@ -764,7 +781,8 @@ function modes(a){
 }
 const possible=a=>modes(a).filter(([,n,l=-5000,h=2000])=>state.year>=l&&state.year<=h)
 function modeSelect(a){
- const ms=possible(a)
+ if(!a)return ''
+ const ms=state.flex?modes(a):possible(a)
  if(ms.length<2)return ms.length?'<small>'+ms[0][1]+'</small>':''
  return '<label>'+(isGreek(a)?(a===main()?'Origine':'Origine alliée'):a===main()?'Variante':'Variante alliée')+' <select onchange="edit(()=>state.'+(a===main()?'mode':'aux')+'=this.value,true)">'+ms.map(([v,n])=>opt(v,n,modeOf(a))).join('')+'</select></label>'
 }
@@ -783,8 +801,8 @@ function periods(){
   if(a===85){add(0);add(1);add(87)}
   if(a===86){add(227);add(269)}
   if(a===87)add(350)
-  if(isGreek(a)||a===998)add(-460)
-  if(a===998){add(-412);add(-369)}
+  if(isGreek(a)||a===998||a===38)add(-460)
+  if(a===998||a===38){add(-412);add(-369)}
   if(a===158)add(800)
   if(a===212)add(1100)
   if(a===160)add(803)
@@ -797,7 +815,8 @@ function periods(){
  return dates.slice(0,-1).map((lo,i)=>[lo,dates[i+1]-1]).filter(([y])=>y!==0).filter(([y])=>main()!==84||variants[84].some(([,,l,h])=>y>=l&&y<=h))
 }
 
-let state=fresh(),active=0,undo=[]
+const newArmy=id=>({...fresh(id),flex:true,slice:false})
+let state=newArmy(),active=0,undo=[]
 const sum=(list,f)=>list.reduce((v,r)=>v+f(r),0)
 const side=c=>c===2&&state.ally||main()
 const rows=c=>state.rows.filter(r=>r.c===c)
@@ -817,7 +836,7 @@ const groups=(y=state.year,preview=false)=>[main(),...state.ally?[state.ally]:[]
   }
   if(i===15)name='Hoplites · dont '+4/d+' à '+16/d+' médiocres*'
  }
- if(a===998){
+ if(a===998||a===38){
   if(i===0&&y>-413)data+='|Cavalerie lourde impact:10:e'
   if(i===3&&y>-370)data+='|Phalange:11'
   if(i===4&&y<-460)data=ll+':am'
@@ -958,7 +977,7 @@ function exceedsQuota(g){
 }
 function errors(){
  const problems=[]
- const mac=state.rows.filter(r=>r.key==='998-2')
+ const mac=state.rows.filter(r=>['998-2','38-2'].includes(r.key))
  if(2*sum(mac,r=>r.mods.includes('m')?r.q:0)>sum(mac,r=>r.q))problems.push('Guerriers et peltastes macédoniens · maximum ½ médiocres')
  if(main()===46&&state.mode==='ind'&&sum(state.rows,r=>side(r.c)!==46?0:/indien/i.test(r.name)?r.q:-r.q)<0)problems.push('Au moins 50 % d’unités indiennes hors alliés.')
  for(const g of groups().filter(g=>g.n)){
@@ -1041,7 +1060,7 @@ function readArmy(raw){
   check(integer(x.id,300)&&book[x.id]&&Number.isInteger(x.year)&&x.year!==0&&x.year>=book[x.id][0]&&x.year<=book[x.id][1])
   check(Array.isArray(x.rows)&&x.rows.length<=1000&&Array.isArray(x.gens)&&x.gens.length===3&&integer(x.ally)&&integer(x.seq))
   state=fresh(x.id)
-  state.year=x.year
+  state.year=x.year;state.flex=x.flex===true;if(x.slice!==undefined)state.slice=x.slice===true
   check(!variants[x.id]&&x.mode==='base'||possible(x.id).some(m=>m[0]===x.mode))
   state.mode=x.mode
   state.gens=x.gens.map((g,c)=>{
@@ -1096,14 +1115,15 @@ async function loadJSON(input){
 function restore(a){
  try{
   const raw=localStorage.getItem(keyStore(a))||(a===127?localStorage.getItem('bob-adg-127-01'):null)
-  if(!raw||/[<>&]/.test(raw))return fresh(a)
+  if(!raw||/[<>&]/.test(raw))return newArmy(a)
   const s=JSON.parse(raw)
-  if(a===84&&!variants[84].some(([,,l,h])=>s.year>=l&&s.year<=h))return fresh(a)
-  if(!Number.isInteger(s.year)||s.year<book[a][0]||s.year>book[a][1]||s.gens.length!==3||!Number.isSafeInteger(s.seq))return fresh(a)
-  if(!s.id&&!s.rows.length&&!s.camp&&!s.ally&&s.gens.map(g=>g.rank).join()==='2,1,1')return fresh(a)
+  if(a===84&&!variants[84].some(([,,l,h])=>s.year>=l&&s.year<=h))return newArmy(a)
+  if(!Number.isInteger(s.year)||s.year<book[a][0]||s.year>book[a][1]||s.gens.length!==3||!Number.isSafeInteger(s.seq))return newArmy(a)
+  if(!s.id&&!s.rows.length&&!s.camp&&!s.ally&&s.gens.map(g=>g.rank).join()==='2,1,1')return newArmy(a)
   state={...fresh(a),...s,id:a,aux:s.alep?'alep':s.aux||'base'}
   delete state.alep
-  if(!state.gens.every(g=>Number.isInteger(g.rank)&&g.rank>=0&&g.rank<=3))return fresh(a)
+  state.flex=s.flex===true||(!("flex" in s)&&!s.rows.length&&!s.ally&&!s.camp&&!s.forts&&!s.obstacles&&!s.gens.some(g=>g.rank))
+  if(!state.gens.every(g=>Number.isInteger(g.rank)&&g.rank>=0&&g.rank<=3))return newArmy(a)
   prune()
   const list=groups()
   state.rows=state.rows.map(r=>{
@@ -1113,7 +1133,7 @@ function restore(a){
    return {...p,id:r.id,key:g.key,c:r.c,q:r.q,name:g.name}
   })
   return state
- }catch{return fresh(a)}
+ }catch{return newArmy(a)}
 }
 
 let show=false
@@ -1128,62 +1148,201 @@ let show=false
 
 
 
+// Une année témoin pour les règles existantes. Les plages se déduisent de la composition.
+function withDraft(draft,fn){
+ const saved=state
+ try{state=draft;return fn()}finally{state=saved}
+}
+function validMode(a){
+ return modes(a).length?possible(a).some(m=>m[0]===modeOf(a)):modeOf(a)==='base'
+}
+function fitsDate(list){
+ if(!validMode(main())||state.ally&&(!validMode(state.ally)||!options().some(o=>o[0]===state.ally)))return false
+ if(state.gens[0].rank===3&&!names().includes(state.leader))return false
+ if(state.camp&&+state.camp!==campCost()&&!(state.camp===true&&campCost()))return false
+ if(state.forts>fortMax()||state.obstacles&&state.obstacles+state.forts>obstacleMax())return false
+ if(stats().cmd>command())return false
+ for(const r of state.rows){
+  const g=list.find(g=>g.key===r.key)
+  if(!g||g.reason||g.a!==side(r.c)||!g.profiles.some(p=>p.label===r.label&&p.cost===r.cost))return false
+ }
+ return !list.some(g=>g.n&&exceedsQuota(g))
+}
+function dateWindows(draft=state){
+ return withDraft(draft,()=>periods().filter(([year])=>withDraft({...draft,year},()=>fitsDate(groups()))))
+}
+function spanText(spans){
+ const merged=[]
+ for(const [lo,hi] of spans){
+  const last=merged.at(-1)
+  if(last&&(last[1]+1===lo||last[1]===-1&&lo===1))last[1]=hi
+  else merged.push([lo,hi])
+ }
+ return merged.map(r=>datesLabel(...r)).join(' ou ')
+}
+function possibleName(a){return modes(a).find(([m])=>m===modeOf(a))?.[1]}
+function reconcile(old,choice){
+ const next=dateWindows()
+ if(!next.length){
+  alert('Choix incompatible avec les troupes, le commandement ou les alliés déjà retenus. Aucun changement effectué.')
+  return false
+ }
+ const before=dateWindows(old)
+ if(choice&&(next.length<before.length||next.some(([l])=>!before.some(([y])=>l===y))&&next.length<=before.length)){
+  const ally=state.ally?'\nAllié · '+titles[state.ally]+' '+(possibleName(state.ally)||''):''
+  const leader=state.gens[0].rank===3?'\nStratège · '+state.leader:''
+  if(!confirm(choice+'\nPériode restante · '+spanText(next)+ally+leader+'\nLes prochains recrutements devront respecter ces dates. Confirmer ?'))return false
+ }
+ if(!next.some(([l,h])=>state.year>=l&&state.year<=h))state.year=next[0][0]
+ return true
+}
+function allianceConsequences(before,after){
+ const choices=spans=>new Set(spans.flatMap(([y])=>options(y).filter(([a])=>armies[a]).map(([,name])=>name)))
+ const prior=choices(before),next=choices(after)
+ const lost=[...prior].filter(n=>!next.has(n))
+ return lost.length?'Alliés qui ne seront plus disponibles · '+lost.join(', '):''
+}
+function fullPeriod(){
+ $('datesDialog').close()
+ if(!state.flex)edit(()=>{state.flex=true;state.slice=false})
+}
+function dateLabel(){
+ if(!state.flex){
+  const range=state.slice&&periods().find(([lo])=>lo===state.year)
+  return range?'Période · '+datesLabel(...range):'Année · '+bc(state.year)
+ }
+ const remaining=spanText(dateWindows())
+ return remaining===datesLabel(...book[main()])?'Période complète · '+remaining:'Dates possibles · '+(remaining||'à vérifier')
+}
+function maxCommand(){
+ return state.flex?Math.max(command(),...dateWindows().map(([year])=>withDraft({...state,year},command))):command()
+}
+function allAllies(){
+ if(!state.flex)return options()
+ const result=new Map()
+ for(const [y] of dateWindows())for(const [a,n] of options(y))result.set(a,main()===38&&a===60?'Grecs classiques · Sparte ou Thessalie':n)
+ if(state.ally&&!result.has(state.ally))result.set(state.ally,titles[state.ally])
+ return [...result]
+}
+function allLeaders(){
+ if(!state.flex)return names()
+ return [...new Set(periods().flatMap(([year])=>withDraft({...state,year},()=>names())))]
+}
+function mixedProfiles(){
+ const a=side(active),catalog=new Map(),spans=periods()
+ for(const [year,end] of spans){
+  withDraft({...state,year},()=>{
+   if(!validMode(main())||a!==main()&&(!validMode(a)||!options().some(o=>o[0]===a)))return
+   for(const g of groups(year,true)){
+    if(g.a!==a||!g.match||year<g.lo||year>g.hi)continue
+    if(!catalog.has(g.key))catalog.set(g.key,new Map())
+    const choices=catalog.get(g.key)
+    for(const p of g.profiles){
+     if(!choices.has(p.label))choices.set(p.label,{p,ranges:[]})
+     choices.get(p.label).ranges.push([year,end])
+    }
+   }
+  })
+ }
+ return catalog
+}
+function plansFor(key,label){
+ const result=[]
+ for(const [year,end] of periods()){
+  const draft={...state,year}
+  if(label.includes('Brasidas')&&draft.gens[0].rank!==3){
+   draft.gens=[{...draft.gens[0],rank:3},...draft.gens.slice(1)]
+   draft.leader='Brasidas'
+  }
+  withDraft(draft,()=>{
+   const list=groups(),g=list.find(v=>v.key===key),p=g?.profiles.find(v=>v.label===label)
+   if(!p||g.reason||!fitsDate(list))return
+   const capacity=room(g,p,active)
+   if(capacity)result.push({year,end,capacity,p,g,leader:draft.leader,rank:draft.gens[0].rank})
+  })
+ }
+ return result
+}
+let proposals=[]
+function propose(box,index){
+ const {key,p,reason}=proposals[index]
+ if(!box.checked){$('numbers')?.remove();return}
+ const plans=plansFor(key,p.label)
+ if(!plans.length){
+  box.checked=false
+  alert(p.label+' · '+reason+'\nImpossible avec les choix actuels. Vérifie les dates, les alliés, le budget et les quotas. Aucune unité retirée.')
+  return
+ }
+ const cap=Math.max(...plans.map(v=>v.capacity))
+ quantity(box,key,0,{p,cap,plans})
+}
+function acceptPlan(key,p,parts,plans){
+ const q=sum(parts,v=>v.q)
+ const plan=plans.find(t=>t.capacity>=q&&state.year>=t.year&&state.year<=t.end)||plans.find(t=>t.capacity>=q)
+ if(!plan||q<1||parts.some(v=>!Number.isInteger(v.q)||v.q<0||side(v.c)!==plan.g.a))return
+ const draft=structuredClone(state)
+ const unlock=!draft.flex&&(draft.year<plan.year||draft.year>plan.end)
+ if(unlock||draft.flex)draft.year=plan.year
+ draft.flex=draft.flex||unlock
+ const newLeader=plan.rank!==draft.gens[0].rank
+ if(newLeader){draft.gens[0].rank=plan.rank;draft.leader=plan.leader}
+ for(const v of parts)if(v.q)draft.rows.push({...p,...v,key,name:plan.g.name,id:++draft.seq})
+ const issue=allowed(draft.rows,draft.gens)
+ if(issue){alert(issue);return}
+ const spans=dateWindows(draft)
+ if(!spans.length){alert('Aucune période compatible. La composition reste inchangée.');return}
+ const before=dateWindows()
+ if(unlock||newLeader||draft.flex&&spans.length<before.length){
+  const conditions=[q+' × '+p.label,unlock?'La date choisie sera remplacée par une période automatique.':'',
+   newLeader?'Brasidas devient stratège · '+(withDraft(draft,total)-total()-q*p.cost)+' pts supplémentaires.':'',
+   draft.ally?'Allié · '+titles[draft.ally]+' '+(possibleName(draft.ally)||''):allianceConsequences(before,spans),draft.flex?'Dates possibles · '+spanText(spans):bc(draft.year),
+   'Les prochains recrutements seront limités aux choix compatibles. Confirmer ?']
+  if(!confirm(conditions.filter(Boolean).join('\n')))return
+ }
+ edit(()=>state=draft,false,'',true)
+}
+
 function datePicker(){
  const box=$('datesDialog')
  box.innerHTML='<div class="line"><h2>Date de l’armée</h2><button onclick="$(\'datesDialog\').close()">Fermer</button></div>'+
+ '<button class="range '+(state.flex?'on':'')+'" onclick="fullPeriod()">Période complète · '+datesLabel(...book[main()])+'</button><p class="sub">Les recrutements déterminent les dates possibles. Retirer une unité peut élargir la période.</p>'+
  '<form id="yearForm"><label>Année <input required type="number" min="1" max="5000" value="'+Math.abs(state.year)+'" id="yearNumber"></label><select aria-label="Ère" id="yearEra">'+
  (book[main()][0]<0?opt(-1,'av. J.-C.',Math.sign(state.year)):'')+(book[main()][1]>0?opt(1,'ap. J.-C.',Math.sign(state.year)):'')+'</select><button class="primary">Appliquer</button></form><p id="yearError" role="alert"></p><h3>Périodes de recrutement</h3>'+
- periods().map(([lo,hi])=>'<button class="range '+(state.year>=lo&&state.year<=hi?'on':'')+'" onclick="selectYear('+lo+')">'+datesLabel(lo,hi)+'</button>').join('')
+ periods().map(([lo,hi])=>'<button class="range '+(!state.flex&&state.year>=lo&&state.year<=hi?'on':'')+'" onclick="selectYear('+lo+',true)">'+datesLabel(lo,hi)+'</button>').join('')
  $('yearForm').onsubmit=e=>{e.preventDefault();selectYear(+$('yearNumber').value*+$('yearEra').value)}
  box.showModal()
 }
-function selectYear(y){
+function selectYear(y,slice=false){
  if(!Number.isInteger(y)||!y||!periods().some(([lo,hi])=>lo<=y&&y<=hi)){
   $('yearError').textContent='Choisis une année dans les périodes indiquées ci-dessous.'
   return
  }
  $('datesDialog').close()
- if(y!==state.year)changeDate(y)
+ if(state.flex||y!==state.year||!!state.slice!==slice)changeDate(y,slice)
 }
 
-// Explorer les profils datés sans modifier la composition ni les indices de recrutement.
-function datedChoices(list){
- const a=side(active), extra=new Map()
- const current=new Map(list.filter(g=>g.a===a&&g.match).map(g=>[g.key,new Set(g.profiles.map(p=>p.label))]))
- const mode=modes(a).find(m=>m[0]===modeOf(a))
- for(const [lo,hi] of periods()){
-  if(lo<(mode?.[2]??-5000)||lo>(mode?.[3]??2000))continue
-  if(a!==main()&&!options(lo).some(t=>t[0]===a))continue
-  for(const g of groups(lo,true)){
-   if(g.a!==a||g.reason)continue
-   for(const p of g.profiles){
-    if(current.get(g.key)?.has(p.label))continue
-    if(!extra.has(g.key))extra.set(g.key,new Map())
-    const choices=extra.get(g.key)
-    if(!choices.has(p.label))choices.set(p.label,{p,ranges:[]})
-    const ranges=choices.get(p.label).ranges,last=ranges.at(-1)
-    if(last&&last[1]+1===lo)last[1]=hi
-    else ranges.push([lo,hi])
-   }
-  }
- }
- return extra
-}
 function catalogue(list){
- const dated=datedChoices(list)
+ const dated=mixedProfiles(),available=dateWindows(),periodCount=periods().length
+ proposals=[]
  return list.filter(g=>g.a===side(active)).map(g=>{
  const required=missing(list).includes(g)
- const datedOnly=g.match&&(state.year<g.lo||state.year>g.hi)
- const entries=g.profiles.map((p,i)=>({p,i,reason:datedOnly?g.reason:''}))
- for(const {p,ranges} of dated.get(g.key)?.values()||[]){
-  const reason=ranges.map(([l,h])=>datesLabel(l,h)).join(' ou ')+(p.type.includes('Brasidas')?' · Brasidas stratège':'')
-  entries.push({p,i:-1,reason})
- }
- const lines=entries.map(({p,i,reason})=>{
- const max=reason?0:room(g,p,active)
+ const possibleProfiles=dated.get(g.key)
+ const entries=g.profiles.map((p,i)=>({p,i}))
+ for(const {p} of possibleProfiles?.values()||[])if(!g.profiles.some(v=>v.label===p.label))entries.push({p,i:-1})
+ const lines=entries.map(({p,i})=>{
+ const ranges=possibleProfiles?.get(p.label)?.ranges||[]
+ const needsLeader=p.type.includes('Brasidas')&&i<0
+ const conditional=ranges.length&&(ranges.length<periodCount||needsLeader||i<0||g.reason||g.a!==main()&&ranges.length!==available.length)
+ const reason=conditional?spanText(ranges)+(g.a!==main()?' · allié '+titles[g.a]:'')+(needsLeader?' · Brasidas stratège':''):''
+ const overlap=ranges.some(([lo])=>available.some(([y])=>lo===y))
+ const max=i<0?0:room(g,p,active)
+ const blocked=reason&&!overlap&&!max
+ const offer=reason&&!blocked&&(max||g.reason||i<0)
+ const index=offer?proposals.push({key:g.key,p,reason})-1:-1
  if(!max&&!show&&!required&&!reason)return ''
- const why=reason||g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
- return `<div class="variant"><label class="profile ${max?'':'muted'}"><input type="checkbox" ${max?'':'disabled'} ${max?`onchange="quantity(this,'${g.key}',${i})"`:''}><span>${p.type}${g.name.endsWith('*')&&!hostEligible({...p,key:g.key,name:g.name})?' <small>(sans général)</small>':''}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
+ const why=blocked?'Incompatible avec la composition · '+reason:offer?reason:g.reason||(g.n>=g.max?'Maximum atteint':p.mods.includes('e')&&g.el>=g.elite?'Maximum élite atteint':g.a!==main()&&!g.min&&list.some(h=>h.a===g.a&&!h.reason&&h.n<h.min)?'Compléter les minima alliés':(!profileRoom(g,p)&&['145-1','212-13'].includes(g.key))?'Recruter d’abord l’autre profil (max. ½)':!profileRoom(g,p)?'Plafond ou choix incompatible':'Budget insuffisant')
+ const action=offer?'propose(this,'+index+')':max?"quantity(this,'"+g.key+"',"+i+")":''
+ return `<div class="variant"><label class="profile ${offer?'conditional':max?'':'muted'}"><input type="checkbox" ${action?'onchange="'+action+'"':'disabled'}><span>${p.type}${g.name.endsWith('*')&&!hostEligible({...p,key:g.key,name:g.name})?' <small>(sans général)</small>':''}${p.limit<100?' <small>(max. '+p.limit+')</small>':''}${[...p.mods].map(f=>' <b class="mod">'+upgrades[f][0]+'</b>').join('')}${max&&!offer?'':'<small> · '+why+'</small>'}</span><strong>${p.cost} pts</strong></label></div>`
  }).join('')
  if(!lines)return ''
  return `<div class="family ${required?'required':''}"><div class="line"><b>${g.name}</b><small class="${required?'warn tag':''}">${g.min}–${g.max} · pris ${g.n}${required?' · manque '+(g.min-g.n):''}${g.elite<100?' · élite '+g.el+'/'+g.elite:''}</small></div>${lines}</div>`
@@ -1212,20 +1371,20 @@ function distribution(container,army,origin,initial,limit,changed){
  update(true)
  return {read,update}
 }
-function quantity(box,key,i){
+function quantity(box,key,i,plan=null){
  const old=$('numbers')
  if(old){old.parentElement.querySelector('input').checked=false;old.remove()}
  if(!box.checked)return
  const nums=document.createElement('div')
  nums.id='numbers'
- const g=groups().find(t=>t.key===key),p=g.profiles[i]
+ const g=groups().find(t=>t.key===key),p=plan?.p||g.profiles[i]
  nums.innerHTML='<div class="split"></div><div class="line"><span aria-live="polite"></span><button class="primary">Ajouter</button></div>'
  const add=nums.querySelector('button')
- const dist=distribution(nums.firstChild,g.a,active,0,()=>room(g,p,active),(count,max)=>{
+ const dist=distribution(nums.firstChild,g.a,active,0,()=>plan?.cap??room(g,p,active),(count,max)=>{
   nums.querySelector('span').textContent=count+' / '+max+' disponibles · '+count*p.cost+' pts · Catégorie '+(g.n+count)+' / '+g.max
   add.disabled=!count
  })
- add.onclick=()=>recruit(key,i,dist.read())
+ add.onclick=()=>plan?acceptPlan(key,p,dist.read(),plan.plans):recruit(key,i,dist.read())
  box.closest('.variant').append(nums)
  nums.scrollIntoView({block:'nearest'})
 }
@@ -1253,10 +1412,10 @@ function render(reset=false){
  document.body.classList.toggle('blue',eraOf(main())===4)
  document.title='ADG · '+titles[main()]+' | BOB'
  const info60=isGreek(side(active))?(' · '+greekOrigin(side(active))+(side(active)===60&&state.mode==='sparta'&&names().length?' · Choisir Brasidas comme stratège pour débloquer les lanciers moyens élite.':'')):''
- const cards=catalogue(list)
+ const cards=catalogue(list),allies=allAllies(),ceiling=maxCommand()
  $('app').innerHTML=`<div class="bar"><button class="primary" onclick="picker()">Choisir une armée ▾</button><div id="heading"><h2>${main()} · ${titles[main()]}</h2><small>${eraNames[eraOf(main())]} · ${datesLabel(...book[main()])}</small></div>
- <button aria-haspopup="dialog" onclick="datePicker()">Année · ${bc(state.year)} ▾</button> ${modeSelect(main())}
- ${options().length?'<label>Corps III <select onchange="changeAlly(+this.value)">'+opt(0,'Armée principale',ally)+options().map(([a,n])=>'<option value="'+a+'" '+(a===ally?'selected ':'')+(armies[a]?'':'disabled')+'>'+(a>=990?'':a+' · ')+n+(armies[a]?'':' · à intégrer')+'</option>').join('')+'</select></label>':''} ${modeSelect(ally)}
+ <button aria-haspopup="dialog" onclick="datePicker()">${dateLabel()} ▾</button> ${modeSelect(main())}
+ ${allies.length?'<label>Corps III <select onchange="changeAlly(+this.value)">'+opt(0,'Armée principale',ally)+allies.map(([a,n])=>'<option value="'+a+'" '+(a===ally?'selected ':'')+(armies[a]?'':'disabled')+'>'+(a>=990?'':a+' · ')+n+(armies[a]?'':' · à intégrer')+'</option>').join('')+'</select></label>':''} ${modeSelect(ally)}
 
  </div>
  <main><footer id="summary" aria-live="polite">
@@ -1265,7 +1424,7 @@ function render(reset=false){
  <div id="meter"><div style="width:${Math.max(0,Math.min(100,budget/2))}%"></div></div>
  <b>${200-budget} pts disponibles</b></div>
 
- <div class="stat">Unités <b>${units}</b></div><div class="stat">Commandement <b>${cmd} / ${command()}</b></div>
+ <div class="stat">Unités <b>${units}</b></div><div class="stat">Commandement <b>${cmd} / ${ceiling}</b></div>
  <div class="stat">Initiative <b>+${init}</b></div><div class="stat">Éclaireurs <b>${scouts} équiv. LH</b></div>
  ${alerts.length?'<div class="warn pad"><b>À compléter ou corriger</b><ul>'+alerts.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>':'<div class="pad"><b>Minima et budgets respectés</b></div>'}
  <div class="detail pad"><b>Effectifs et points</b></div>
@@ -1275,14 +1434,14 @@ function render(reset=false){
  const g=state.gens[c],allied=side(c)!==main(),rr=rows(c)
  return `<article class="${c===active?'selected':''}"><div class="tint pad"><div class="line"><h3>Corps ${n} · ${allied?options().find(a=>a[0]===ally)[1]+(isGreek(ally)?' · '+greekOrigin(ally):''):c?main()===60?greekOrigin(60):titles[main()]:main()===84&&state.year>=-74?'Spartacus · général en chef':'Général en chef'}</h3><b>${subtotal(c)} pts${allied?' / 80':''}</b><button onclick="focusCorps(${c})">${active===c?'En cours':'+ Recruter'}</button></div>
  <label class="generalName noprint">Nom du général <input type="text" maxlength="60" aria-label="Nom du général du corps ${n}" placeholder="Facultatif" value="${safeName(g.custom)}" oninput="renameGeneral(${c},this)" onblur="delete this.dataset.edited"></label><strong class="printName">${safeName(g.custom)}</strong>
- <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank,cmd-Math.min(2,g.rank)+v>command())).join('')+(c?'':names().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'',cmd-Math.min(2,g.rank)+2>command())).join(''))}</select>
+ <div class="controls"><select aria-label="Général du corps ${n}" onchange="rank(${c},this.value)">${ranks.slice(0,3).map((t,v)=>opt(v,t+' +'+v,g.rank,cmd-Math.min(2,g.rank)+v>ceiling)).join('')+(c?'':allLeaders().map(t=>opt(t,'Stratège · '+t,g.rank===3?state.leader:'',cmd-Math.min(2,g.rank)+2>ceiling)).join(''))}</select>
  ${allied?'Allié · non fiable':c?'<label><input type="checkbox" '+(g.nf?'checked':'')+' onchange="edit(()=>state.gens['+c+'].nf=this.checked)"> Non fiable</label>':''}
  <select class="host" aria-label="Inclusion du général ${n}" onchange="edit(()=>state.gens[${c}].unit=+this.value)">${opt(0,'Indépendant',g.unit)+rr.filter(r=>hostEligible(r)).map(r=>opt(r.id,'Inclus · '+r.name+' · '+r.label,g.unit)).join('')}</select><b>${genCost(c)} pts</b></div></div>
  ${rr.length?'<table><thead><tr><th>Troupe et profil</th><th>Qté</th><th>PU</th><th>Pts</th><th class="noprint"></th></tr></thead><tbody>'+rr.map(r=>`<tr id="unit-${r.id}"><td><b>${r.name}${r.id===g.unit?' · Général inclus':''}</b><br><small>${r.label}</small></td><td>${r.q}</td><td>${r.cost}</td><td><b>${r.q*r.cost}</b></td><td class="noprint"><button onclick="choose('${r.key}',${r.id})">Modifier</button></td></tr>`).join('')+'</tbody></table>':'<p class="pad sub">Aucune unité affectée à ce corps.</p>'}<div class="corpsTotal"><span>Total du corps ${n}</span><b>${sum(rr,r=>r.q)} unité${sum(rr,r=>r.q)===1?"":"s"}</b><span>${subtotal(c)} pts</span></div></article>`
  }).join('')}</section>
 
 
-<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p></div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
+<aside class="panel" id="list"><div class="sticky pad"><div class="line"><h2>Recrutement</h2><label class="sub"><input type="checkbox" ${show?'checked':''} onchange="show=this.checked;render()"> Autres indisponibles</label></div><div class="controls">${buttons()}</div><p class="sub">${side(active)===main()?titles[main()]+' · limites partagées entre les corps':options().find(a=>a[0]===ally)[1]+' · minima requis avant les options · '+subtotal(2)+' / 80 pts'} · * Général intégrable</p>${proposals.length?'<p class="sub datedHint">Cases grises cochables · confirmation avant restriction des dates.</p>':''}</div>${notes[side(active)]?'<p class="pad sub">'+notes[side(active)]+info60+'</p>':''}${cards||'<p class="pad">Aucun ajout possible. Consultez les indisponibilités ou modifiez le recrutement.</p>'}
  <details class="pad"><summary>Repères de composition</summary>Liste ${main()} · <a target="_blank" rel="noopener" href="https://www.artdelaguerre.fr/adlg/v3/upload/rules/fr/details/Errata_ADG_V4_French.pdf">Errata officiels V4</a>. Le seuil suppose toutes les unités sur table, hors sacrifiables. Camp fortifié ou sacré +1. Les dates suivent la liste principale. Les groupes en rouge indiquent les minima à compléter. Chaque général reste dans son corps et ne peut être inclus que dans une unité marquée *.  Les effectifs restent modifiables au-delà du budget avec une alerte. Les limites s’appliquent à l’ensemble des variantes d’un même groupe. Pour un allié sans tableau dédié, les bornes sont divisées par deux et arrondies à l’inférieur. Un minimum réduit à 1 devient obligatoire pour recruter une troupe à minimum zéro. Le général allié est non fiable. Le plafond de 80 points inclut son coût. Les alliés grisés attendent leur fiche. L’armée est mémorisée dans ce navigateur si le stockage est autorisé.</details></aside></main>
 
 `
@@ -1291,9 +1450,12 @@ function render(reset=false){
 }
 
 function focusCorps(c){active=c;render(true);if(innerWidth<900)$('list').scrollIntoView()}
-function edit(fn,review=false){
+function edit(fn,review=false,choice='',approved=false){
  const old=structuredClone(state)
  fn()
+ if(!approved&&state.flex&&old.flex&&state.id===old.id){
+  if(!reconcile(old,choice||(review?'Changement de variante':'Modification de la composition'))){state=old;render();return}
+ }
  if(main()===60&&state.ally===997&&state.mode===state.aux&&old.ally===997)state.ally=0
  prune()
  const issue=allowed(state.rows,state.gens)
@@ -1304,14 +1466,27 @@ function edit(fn,review=false){
  undo.push(old);if(undo.length>60)undo.shift();render(review)
 }
 function back(){if(undo.length){state=undo.pop();render(true)}}
-function resetArmy(){if(confirm('Repartir avec trois corps vides ?')){active=0;edit(()=>state=fresh(main()))}}
-function changeDate(y){edit(()=>state.year=y,true)}
-function changeAlly(a){active=2;edit(()=>{state.ally=a;state.gens[2].nf=false;state.aux=a===997?possible(a)[0][0]:'base'},true)}
+function resetArmy(){if(confirm('Repartir avec trois corps vides ?')){active=0;edit(()=>state=newArmy(main()),false,'',true)}}
+function changeDate(y,slice=false){
+ if((state.rows.length||state.ally||state.camp||state.gens[0].rank===3)&&!dateWindows().some(([lo,hi])=>lo<=y&&y<=hi)){
+  alert('Cette date est incompatible avec la composition actuelle. Retire d’abord les choix concernés.');return
+ }
+ edit(()=>{state.year=y;state.flex=false;state.slice=slice},true)
+}
+function changeAlly(a){
+ const previous=active;active=2
+ edit(()=>{
+  state.ally=a;state.gens[2].nf=false
+  const variantsForAlly=state.flex?modes(a):possible(a)
+  state.aux=variantsForAlly.find(([aux])=>dateWindows({...state,aux}).length)?.[0]||variantsForAlly[0]?.[0]||'base'
+ },true,'Changement d’alliance')
+ if(state.ally!==a){active=previous;render()}
+}
 
 function rank(c,v){
- const wanted=names().includes(v)?3:+v
- if(stats().cmd-Math.min(2,state.gens[c].rank)+Math.min(2,wanted)>command()){render();return}
- edit(()=>{state.gens[c].rank=wanted;if(c===0)state.leader=wanted===3?v:''},main()===60)
+ const wanted=allLeaders().includes(v)?3:+v
+ if(stats().cmd-Math.min(2,state.gens[c].rank)+Math.min(2,wanted)>maxCommand()){render();return}
+ edit(()=>{state.gens[c].rank=wanted;if(c===0)state.leader=wanted===3?v:''},main()===60,'Commandement')
 }
 function choose(key,id=0){
  const r=state.rows.find(t=>t.id===id),c=r?r.c:active
@@ -1362,6 +1537,6 @@ function choose(key,id=0){
 try{
  const last=+localStorage.getItem('bob-adg-current')
  state=restore(book[last]?last:127)
-}catch{state=fresh()}
+}catch{state=newArmy()}
 render()
 </script></html>
