@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daimyo | BOB — Créateur d’armées</title>
+<style>
+:root{--ink:#172e3b;--muted:#52666e;--dark:#173c50;--teal:#276e70;--paper:#f5f4ef;--line:#d5deda;--white:#fff;--red:#a43b30;--good:#217454;--gold:#ab844a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:8px 11px;font-weight:600}button:hover{border-color:var(--teal);background:#eff7f5}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #277e80;outline-offset:2px}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.danger{color:var(--red)}button.small{font-size:13px;padding:5px 8px}button[disabled]{opacity:.45;cursor:not-allowed}input,select,textarea{min-width:0;width:100%;border:1px solid #b9c9c8;border-radius:6px;padding:8px;color:var(--ink);background:#fff}textarea{resize:vertical;min-height:60px}input[type=checkbox]{width:auto}label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin:0 0 7px}label>input,label>select,label>textarea{margin-top:4px}header{background:var(--dark);color:white;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}.brand{font-family:Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.5px}.brand span{font:12px system-ui;color:#c9e2df;margin-left:10px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.toolbar button{color:white;background:#254e61;border-color:#63838e}.toolbar button:hover{background:#356e78}.toolbar .primary{background:#f9f6ec;color:var(--dark);border-color:#f9f6ec}.layout{display:grid;grid-template-columns:260px minmax(420px,1fr) 315px;height:calc(100dvh - 71px);gap:0;max-width:2000px;margin:auto}.panel{padding:18px;overflow:auto;min-width:0;scrollbar-gutter:stable}.left,.right{background:#fbfcfa}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h1,h2,h3,p{margin:0}h1{font:700 26px Georgia,serif;margin-bottom:4px}h2{font-size:17px;margin-bottom:10px}h3{font-size:14px;margin-bottom:8px}.muted{color:var(--muted);font-size:13px}.section{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:15px}.section:last-child{border-bottom:0}.row{display:flex;gap:8px;align-items:center}.row>label{flex:1}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.stack{display:grid;gap:8px}.group-tab{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;border-left:3px solid transparent}.group-tab.active{background:#e2eeeb;border-left-color:var(--teal)}.group-tab span{overflow-wrap:anywhere}.group-tab small{font-weight:500;white-space:nowrap;color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:12px;box-shadow:0 2px 6px #19313b08}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.card-head h2{margin:0}.pill{display:inline-block;font-size:12px;padding:3px 8px;border-radius:4px;background:#e8f0ed;color:#356060;font-weight:650}.total{font-family:Georgia,serif;font-size:40px;font-weight:bold;line-height:1.1}.stat-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #e6ebe8}.stat-row:last-child{border:0}.bar{height:8px;background:#e2e8e4;border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--teal)}.bar.over i{background:var(--red)}.negative,.error{color:var(--red)}.good{color:var(--good)}.notice{background:#faf0dd;border-left:3px solid #b89353;color:#705326;padding:10px 12px;font-size:13px;overflow-wrap:anywhere}.status{padding:10px 12px;border-radius:6px;background:#e7f2eb;color:var(--good);font-size:13px;margin:12px 0}.status.bad{background:#fae8e3;color:var(--red)}.empty{text-align:center;border:1px dashed #b6c8c3;background:#f9faf7;border-radius:8px;padding:23px 12px;color:var(--muted)}.empty p{margin-bottom:10px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;background:#f1f5f2}th,td{padding:8px 7px;border-bottom:1px solid #e2e8e4;vertical-align:top}td.num,th.num{text-align:right;white-space:nowrap}td input{padding:5px;min-width:58px}.qty{width:60px}.actions{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap}.name{font-weight:650;overflow-wrap:anywhere}.detail{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.fieldline{display:flex;gap:5px;align-items:center;margin-bottom:6px}.fieldline input[type=number]{width:75px}.fieldline .name{flex:1}.subhead{margin:15px 0 9px}.group-summary{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e4e9e5;font-size:13px}.group-summary span{overflow-wrap:anywhere}dialog{border:1px solid var(--line);border-radius:12px;max-width:600px;width:calc(100% - 24px);color:var(--ink);padding:24px;box-shadow:0 15px 60px #102e4650}dialog::backdrop{background:#18384999}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.dialog-content{max-height:70vh;overflow:auto}.form-error{color:var(--red);font-size:13px;margin:8px 0}.print-only{display:none}.flash{font-size:13px;white-space:normal;color:#e4eedf;max-width:280px}.footer-note{font-size:12px;color:var(--muted);margin-top:6px}.catalog-tools{display:flex;gap:8px;flex-wrap:wrap}.catalog-tools input{flex:1;min-width:130px}.summary-lines{display:grid;gap:4px}.manual-check{display:block;font-size:13px;color:var(--muted);margin-top:8px}.manual-check input{margin-right:5px}.hidden{display:none!important}.helper{margin-top:7px;font-size:12px;color:var(--muted)}.nowrap{white-space:nowrap}.catalog-name{max-width:220px}.count{font-variant-numeric:tabular-nums}.group-tab .warn{color:var(--red)}details{margin-top:8px}summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--teal)}a{color:var(--teal)}@media(max-width:1100px){.layout{grid-template-columns:220px minmax(350px,1fr) 270px}.panel{padding:12px}}@media(max-width:880px){.layout{height:auto;grid-template-columns:1fr 1fr}.left{grid-column:1/-1;border-right:none;border-bottom:1px solid var(--line)}.left .group-tabs{display:flex;flex-wrap:wrap}.left .group-tab{width:auto}.panel{overflow:visible}.right{border-left:1px solid var(--line)}.center{min-width:0}}@media(max-width:650px){.layout{display:block}.right{border-left:none}.grid3{grid-template-columns:1fr 1fr}.panel{padding:12px}.brand{font-size:23px}.brand span{display:block;margin-left:0}.toolbar{gap:4px}.toolbar button{font-size:12px}.card{padding:10px}}@media print{@page{size:A4 portrait;margin:13mm}body{background:white;color:#111;font:10pt/1.35 Arial,sans-serif}header,.layout,dialog{display:none!important}.print-only{display:block!important}.print-only h1{font-size:21pt;color:#173c50}.print-only h2{font-size:14pt;margin:12px 0 5px;color:#173c50}.print-only table{font-size:9pt}.print-only td,.print-only th{padding:5px 4px;border-bottom:1px solid #ccc}.print-only th{background:#e8eeed;print-color-adjust:exact}.print-only tr{break-inside:avoid}.print-only .printgroup{break-inside:auto;margin:10px 0}.print-only h2{break-after:avoid}.print-only .notice{font-size:9pt}.print-only p{margin:5px 0}.print-only .muted{font-size:9pt}}
+.locale{margin:0}.locale select{background:#254e61;color:white;border:1px solid #63838e;width:auto;padding:7px;cursor:pointer}.toolbar{max-width:100%}.flash{max-width:220px} @media(max-width:1100px){.layout{height:calc(100dvh - 110px)}} @media(max-width:880px){.layout{height:auto}}
+.back-home{display:inline-flex;align-items:center;color:white;text-decoration:none;border:1px solid #63838e;border-radius:7px;padding:8px 11px;font-weight:600;white-space:nowrap}.back-home:hover{background:#254e61}.back-home:focus-visible{outline:2px solid white;outline-offset:2px}</style>
+</head>
+<body>
+<header><div class="brand">Daimyo <span data-i18n="BOB · Army Builder · V0.2.0">BOB · Army Builder · V0.2.0</span></div><div class="toolbar"><a class="back-home" id="back-home" href="../?lang=fr" data-i18n="Back to builders">Back to builders</a><label class="locale" aria-label="Language / Langue"><select id="language" aria-label="Language / Langue"><option value="fr">FR</option><option value="en">EN</option></select></label><span id="flash" class="flash" role="status"></span><button data-action="new" data-i18n="New roster">New roster</button><button data-action="import" data-i18n="Import JSON">Import JSON</button><button data-action="export" data-i18n="Save JSON">Save JSON</button><button data-action="print" class="primary" data-i18n="Print roster">Print roster</button></div></header>
+<main class="layout"><aside class="panel left" id="left"></aside><section class="panel center" id="center"></section><aside class="panel right" id="right"></aside></main>
+<section class="print-only" id="printing"></section>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<dialog id="dialog"><form id="dialog-form"><h2 id="dialog-title"></h2><div class="dialog-content" id="dialog-body"></div><div class="form-error" id="dialog-error" role="alert"></div><div class="dialog-actions"><button type="button" data-action="close" data-i18n="Cancel">Cancel</button><button type="submit" class="primary" data-i18n="Save">Save</button></div></form></dialog>
+<script>
+// Independent roster-accounting utility; no game data or game-specific rules.
+"use strict";
+function evaluateRoster(roster) {
+  const issues = [], groups = [], inventory = new Map(), quantities = new Map();
+  const fail = (path, message) => { throw new TypeError(path + ": " + message); };
+  const integer = (v, path) => {
+    if (!Number.isSafeInteger(v) || v < 0) fail(path, "non-negative safe integer required");
+    return v;
+  };
+  const plus = (a,b,path) => integer(a+b,path);
+  const multiply = (a,b,path) => integer(a*b,path);
+  const string = (v,path) => { if(typeof v !== "string" || !v.trim()) fail(path,"nonempty text required"); return v; };
+  const array = (v,path) => { if(!Array.isArray(v)) fail(path,"array required"); return v; };
+  const unique = (seen,id,path) => { if(seen.has(id)) fail(path,"duplicate identifier"); seen.add(id); };
+  const warning = (code, groupId, key, actual, maximum) => issues.push({code,groupId,key,actual,maximum});
+  if (!roster || roster.version !== 1) fail("version","unsupported roster schema");
+  const totalBudget = integer(roster.totalBudget,"totalBudget");
+  const groupIds=new Set(), entryIds=new Set();
+  let allocated=0, spent=0, unitCount=0, knownFigures=0, unknownFigureUnits=0;
+  for (const [i,g] of array(roster.groups,"groups").entries()) {
+    const path="groups["+i+"]";
+    if (!g || typeof g !== "object") fail(path,"object required");
+    const id=string(g.id,path+".id"); unique(groupIds,id,path+".id"); string(g.name,path+".name");
+    const budget=integer(g.budget,path+".budget"); allocated=plus(allocated,budget,path);
+    let used=0, units=0, figures=0, unknown=0; const categories = new Map();
+    for(const [j,e] of array(g.entries,path+".entries").entries()) {
+      const ep=path+".entries["+j+"]";
+      if (!e || typeof e !== "object") fail(ep,"object required");
+      unique(entryIds,string(e.id,ep+".id"),ep+".id");
+      const key=string(e.profileKey,ep+".profileKey"), label=string(e.label,ep+".label"), cat=string(e.category,ep+".category");
+      const qty=integer(e.quantity,ep+".quantity"); if(!qty) fail(ep+".quantity","positive quantity required");
+      const cost=integer(e.cost,ep+".cost"), line=multiply(qty,cost,ep);
+      used=plus(used,line,ep); units=plus(units,qty,ep);
+      categories.set(cat,plus(categories.get(cat)||0,line,ep));
+      quantities.set(key,plus(quantities.get(key)||0,qty,ep));
+      const f=e.figuresPerUnit==null?null:integer(e.figuresPerUnit,ep+".figuresPerUnit");
+      const item=inventory.get(key)||{profileKey:key,label,units:0,knownFigures:0,unknownFigureUnits:0};
+      if(item.label!==label) fail(ep+".label","inconsistent label for profile key");
+      item.units=plus(item.units,qty,ep);
+      if(f===null) {unknown=plus(unknown,qty,ep);item.unknownFigureUnits=plus(item.unknownFigureUnits,qty,ep);}
+      else {const amount=multiply(f,qty,ep);figures=plus(figures,amount,ep);item.knownFigures=plus(item.knownFigures,amount,ep);}
+      inventory.set(key,item);
+    }
+    const seenCaps=new Set();
+    for(const [j,c] of array(g.categoryCaps??[],path+".categoryCaps").entries()){
+      if(!c||typeof c!=="object") fail(path+".categoryCaps["+j+"]","object required");
+      const key=string(c.category,path+".categoryCaps.category"); unique(seenCaps,key,path+".categoryCaps");
+      const max=integer(c.maxCost,path+".categoryCaps.maxCost"), actual=categories.get(key)||0;
+      if(actual>max)warning("CATEGORY_COST",id,key,actual,max);
+    }
+    if(used>budget)warning("GROUP_BUDGET",id,"budget",used,budget);
+    groups.push({id,budget,spent:used,remaining:budget-used,units,knownFigures:figures,unknownFigureUnits:unknown,categories:Object.fromEntries(categories)});
+    spent=plus(spent,used,path);unitCount=plus(unitCount,units,path);knownFigures=plus(knownFigures,figures,path);unknownFigureUnits=plus(unknownFigureUnits,unknown,path);
+  }
+  if(allocated>totalBudget)warning("ALLOCATION_BUDGET",null,"allocated",allocated,totalBudget);
+  if(spent>totalBudget)warning("ARMY_BUDGET",null,"spent",spent,totalBudget);
+  const seenLimits=new Set();
+  for(const [i,c] of array(roster.profileLimits??[],"profileLimits").entries()){
+    if(!c||typeof c!=="object")fail("profileLimits["+i+"]","object required");
+    const key=string(c.profileKey,"profileLimits.profileKey"); unique(seenLimits,key,"profileLimits");
+    const max=integer(c.maxQuantity,"profileLimits.maxQuantity"), actual=quantities.get(key)||0;
+    if(actual>max)warning("PROFILE_LIMIT",null,key,actual,max);
+  }
+  return {totalBudget,allocated,spent,remaining:totalBudget-spent,unallocated:totalBudget-allocated,unitCount,knownFigures,unknownFigureUnits,groups,inventory:[...inventory.values()],issues,withinEnteredLimits:issues.length===0};
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={evaluateRoster};
+
+
+</script>
+<script>
+const FR_TEXT = {
+  " is required.": " est obligatoire.",
+  " must be a whole number of at least ": " doit être un nombre entier supérieur ou égal à ",
+  "New army": "Nouvelle armée",
+  "Profile ID": "Identifiant du profil",
+  "Unit name": "Nom de l’unité",
+  "Category": "Catégorie",
+  "Cost": "Coût",
+  "Figures per unit": "Figurines par unité",
+  "Strength": "Effectif",
+  "Quantity": "Quantité",
+  "Entry ID": "Identifiant de l’entrée",
+  "Unsupported or invalid roster file.": "Fichier de liste d’armée invalide ou non pris en charge.",
+  "Catalog must be an array.": "Le catalogue doit être une liste.",
+  "Duplicate profile ID: ": "Identifiant de profil en double : ",
+  "Invalid entries in group.": "Entrées invalides dans la sonae.",
+  "Conflicting data for profile ": "Données contradictoires pour le profil ",
+  "Profile already exists.": "Ce profil existe déjà.",
+  "Unknown profile.": "Profil inconnu.",
+  "Select a group and profile.": "Sélectionnez une sonae et un profil.",
+  "Remove recruited copies before deleting this profile.": "Retirez les unités recrutées avant de supprimer ce profil.",
+  "Paste at least one row.": "Collez au moins une ligne.",
+  "Row ": "Ligne ",
+  ": expected 3–10 tab-separated fields.": ": 3 à 10 champs séparés par des tabulations sont attendus.",
+  "Saved in this browser.": "Enregistré dans ce navigateur.",
+  "Group budget": "Budget de la sonae",
+  " spending cap": " : plafond de dépense",
+  "Allocated budget": "Budget alloué",
+  "Army budget": "Budget de l’armée",
+  " quantity limit": " : limite de quantité",
+  "Army name": "Nom de l’armée",
+  "Main clan": "Clan principal",
+  "Scenario / reference": "Scénario / référence",
+  "Total budget (koku)": "Budget total (koku)",
+  "+ Add": "+ Ajouter",
+  "Clan not set": "Clan non renseigné",
+  "Choose your main clan": "Choisissez votre clan principal",
+  "Duplicate": "Dupliquer",
+  "Remove": "Retirer",
+  "Sonae name": "Nom de la sonae",
+  "Clan / allegiance": "Clan / allégeance",
+  "Budget (koku)": "Budget (koku)",
+  "Strength ": "Effectif ",
+  "Combat ": "Combat ",
+  "Morale ": "Moral ",
+  "+ Add cap": "+ Ajouter un plafond",
+  "+ Add sonae": "+ Ajouter une sonae",
+  "+ New profile": "+ Nouveau profil",
+  "Paste rows": "Coller des lignes",
+  "Import catalog": "Importer le catalogue",
+  "Save catalog": "Enregistrer le catalogue",
+  "Add": "Ajouter",
+  "Edit": "Modifier",
+  "No matching profiles.": "Aucun profil correspondant.",
+  "Your catalog is empty.": "Votre catalogue est vide.",
+  "Try another search.": "Essayez une autre recherche.",
+  "Create a profile or paste your own tab-separated rows.": "Créez un profil ou collez vos lignes séparées par des tabulations.",
+  "+ Add limit": "+ Ajouter une limite",
+  " entered limit(s) exceeded": " limite(s) saisie(s) dépassée(s)",
+  "Within entered limits": "Dans les limites saisies",
+  "No budget allocated": "Aucun budget alloué",
+  "Local storage unavailable; save JSON.": "Stockage local indisponible ; enregistrez le JSON.",
+  "Edit profile": "Modifier le profil",
+  "New profile": "Nouveau profil",
+  "Size / variant": "Taille / variante",
+  "Cost (koku)": "Coût (koku)",
+  "Figures per unit (optional)": "Figurines par unité (facultatif)",
+  "Combat strength (optional)": "Effectif de combat (facultatif)",
+  "Combat quality": "Qualité de combat",
+  "Morale quality": "Qualité de moral",
+  "Unit": "Unité",
+  "Command": "Commandement",
+  "Abilities / notes": "Capacités / notes",
+  "Source / page": "Source / page",
+  "Within entered limits.": "Dans les limites saisies.",
+  " + unknown": " + inconnues",
+  "Saved.": "Enregistré.",
+  "Start a new army? Save the current roster first if needed. Your personal catalog will be kept.": "Créer une nouvelle armée ? Enregistrez d’abord la liste actuelle si nécessaire. Votre catalogue personnel sera conservé.",
+  "New roster.": "Nouvelle liste.",
+  "Roster exported.": "Liste exportée.",
+  " copy": " (copie)",
+  "Remove this sonae and its recruited units?": "Supprimer cette sonae et ses unités recrutées ?",
+  "Delete this profile from your catalog?": "Supprimer ce profil du catalogue ?",
+  "Category spending cap": "Plafond de dépense par catégorie",
+  "Category (exact name used in catalog)": "Catégorie (nom exact dans le catalogue)",
+  "Maximum koku": "Maximum de koku",
+  "none yet": "aucune pour le moment",
+  "Cap already exists.": "Ce plafond existe déjà.",
+  "Cap": "Plafond",
+  "Profile quantity limit": "Limite de quantité par profil",
+  "Maximum units": "Nombre maximal d’unités",
+  "Limit already exists.": "Cette limite existe déjà.",
+  "Maximum": "Maximum",
+  "Paste personal profile rows": "Coller des lignes de profils personnels",
+  "Rows": "Lignes",
+  "Budget": "Budget",
+  "File is too large.": "Le fichier est trop volumineux.",
+  "Invalid catalog file.": "Fichier de catalogue invalide.",
+  "Conflicting profile ID: ": "Identifiant de profil en conflit : ",
+  "Catalog imported.": "Catalogue importé.",
+  "Replace the current roster and catalog with the imported file?": "Remplacer la liste et le catalogue actuels par le fichier importé ?",
+  "Roster imported.": "Liste importée.",
+  "Import failed: ": "Échec de l’importation : ",
+  "Army setup": "Configuration de l’armée",
+  "Unallocated": "Non alloué",
+  "Army notes": "Notes de l’armée",
+  "Manual rule check required. Budget and quantity limits are checked only against your entries. No official roster or recruitment rules are preloaded.": "Vérification manuelle de la règle nécessaire. Les budgets et quantités sont contrôlés uniquement selon votre saisie. Aucun profil ni règle officielle de recrutement n’est préchargé.",
+  "Local draft storage when supported. Save JSON to keep a portable copy.": "Brouillon enregistré localement si possible. Enregistrez le JSON pour conserver une copie transférable.",
+  "Recruited units": "Unités recrutées",
+  "Profile": "Profil",
+  "Qty": "Qté",
+  "Figures": "Figurines",
+  "No units in this sonae yet.": "Aucune unité dans cette sonae.",
+  "Add profiles in your catalog, then recruit them below.": "Créez des profils dans votre catalogue, puis recrutez-les ci-dessous.",
+  "Sonae notes": "Notes de la sonae",
+  "No sonae yet.": "Aucune sonae.",
+  "Personal profile catalog": "Catalogue personnel de profils",
+  "Enter a profile once, then recruit it in any sonae.": "Saisissez un profil une fois, puis recrutez-le dans n’importe quelle sonae.",
+  "Recruit": "Recruter",
+  "Army-wide profile limits": "Limites par profil pour l’armée",
+  "No army-wide quantity limits entered.": "Aucune limite de quantité saisie pour l’armée.",
+  "Army summary": "Résumé de l’armée",
+  "Total spent": "Total dépensé",
+  "Remaining": "Restant",
+  "Allocated": "Alloué",
+  "Combat units": "Unités de combat",
+  "Command entries": "Commandements",
+  "Known figures": "Figurines renseignées",
+  "Units with unknown figures": "Unités sans nombre de figurines",
+  "Budget by sonae": "Budget par sonae",
+  "Figures to prepare": "Figurines à préparer",
+  "Recruit units to see your inventory.": "Recrutez des unités pour afficher votre inventaire.",
+  "The army list is not certified legal by this tool. Check clan eligibility, command, scenario and special exceptions against the rulebook.": "Cet outil ne certifie pas la conformité de la liste à la règle. Vérifiez le recrutement du clan, le commandement, le scénario et les exceptions dans le livre.",
+  "Role": "Rôle",
+  "Blank figures means unknown, not zero. Editing updates all recruited copies of this profile.": "Un nombre de figurines vide signifie « inconnu », non zéro. Modifier un profil actualise toutes ses unités recrutées.",
+  "Unit / size": "Unité / taille",
+  "Combat / Morale": "Combat / moral",
+  "Units": "Unités",
+  "Units unknown": "Unités sans nombre de figurines",
+  "Manual rule check required.": "Vérification manuelle de la règle nécessaire.",
+  "One row per profile, tab-separated, no header. First three columns required; leave optional fields empty.": "Une ligne par profil, séparée par des tabulations, sans en-tête. Les trois premières colonnes sont obligatoires ; laissez les champs facultatifs vides.",
+  "Name · Category · Cost · Figures · Size · Strength · Combat · Morale · Role (command or unit) · Notes": "Nom · Catégorie · Coût · Figurines · Taille · Effectif · Combat · Moral · Rôle (command ou unit) · Notes",
+  "Source pages, army restrictions, scenario notes…": "Pages sources, restrictions, scénario…",
+  "Special orders, traits, exceptions…": "Ordres spéciaux, traits, exceptions…",
+  "Search name, category, size…": "Rechercher un nom, une catégorie, une taille…",
+  "Search catalog": "Rechercher dans le catalogue",
+  "Delete profile": "Supprimer le profil",
+  "Maximum quantity": "Quantité maximale",
+  "Quantity for ": "Quantité pour ",
+  "Cap for ": "Plafond pour ",
+  "Recruit quantity for ": "Quantité à recruter pour ",
+  "Category spending caps": "Plafonds de dépense par catégorie",
+  "Category names: ": "Noms des catégories : ",
+  " unit(s) · ": " unité(s) · ",
+  " entries · ": " entrées · ",
+  " known figures": " figurines renseignées",
+  "unsupported roster schema": "schéma de liste non pris en charge",
+  "non-negative safe integer required": "nombre entier positif ou nul requis",
+  "nonempty text required": "texte non vide requis",
+  "array required": "liste requise",
+  "duplicate identifier": "identifiant en double",
+  "object required": "objet requis",
+  "positive quantity required": "quantité strictement positive requise",
+  "inconsistent label for profile key": "nom incohérent pour cet identifiant de profil",
+  "Daimyo | BOB Army Builder": "Daimyo | BOB — Créateur d’armées",
+  "New roster": "Nouvelle liste",
+  "Back to builders": "Retour aux builders",
+  "Import JSON": "Importer JSON",
+  "Save JSON": "Enregistrer JSON",
+  "Print roster": "Imprimer la liste",
+  "Cancel": "Annuler",
+  "Save": "Enregistrer",
+  "BOB · Army Builder · V0.2.0": "BOB · Créateur d’armées · V0.2.0",
+  "Source pages, army restrictions, scenario notes.": "Pages sources, restrictions, scénario…",
+  "Remove category cap": "Retirer le plafond de catégorie",
+  "Remove profile limit": "Retirer la limite du profil",
+  "Remove group": "Supprimer la sonae",
+  "Role (command or unit)": "Rôle (command ou unit)"
+};
+if(typeof module!=='undefined'&&module.exports)module.exports=FR_TEXT;
+
+"use strict";
+const FR=typeof module!=='undefined'&&module.exports?require("./i18n.js"):FR_TEXT;
+let language="en";
+try{if(typeof document!=="undefined"){const requested=new URLSearchParams(location.search).get("lang");language=["fr","en"].includes(requested)?requested:(localStorage.getItem("bob-daimyo-language")||"fr");if(!["fr","en"].includes(language))language="fr"}}catch{if(typeof document!=="undefined")language="fr"}
+const tr=en=>language==="fr"?(FR[en]??en):en;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const uid=()=>globalThis.crypto?.randomUUID?.()||'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const txt=x=>typeof x==='string'?x:'';
+const required=(x,label)=>{if(typeof x!=='string'||!x.trim())throw Error(label+tr(" is required."));return x.trim()};
+const int=(x,label,min=0)=>{if(x===''||x==null||!Number.isSafeInteger(Number(x))||Number(x)<min)throw Error(label+tr(" must be a whole number of at least ")+min+'.');return Number(x)};
+const optionalInt=(x,label)=>x===''||x==null?null:int(x,label);
+const fresh=(catalog=[])=>({version:1,title:tr("New army"),clan:'',scenario:'',notes:'',totalBudget:0,groups:[{id:uid(),name:'Sonae 1',clan:'',budget:0,categoryCaps:[],notes:'',entries:[]}],profileLimits:[],catalog:clone(catalog)});
+function profile(p){return {profileKey:required(p.profileKey,tr("Profile ID")),label:required(p.label,tr("Unit name")),category:required(p.category,tr("Category")),size:txt(p.size),cost:int(p.cost,tr("Cost")),figuresPerUnit:optionalInt(p.figuresPerUnit,tr("Figures per unit")),strength:optionalInt(p.strength,tr("Strength")),combat:txt(p.combat),morale:txt(p.morale),role:p.role==='command'?'command':'unit',notes:txt(p.notes),source:txt(p.source)}}
+function entryFrom(p,quantity=1,id=uid()){return {...p,id,quantity:int(quantity,tr("Quantity"),1)}}
+function normalize(input){
+ if(!input||input.version!==1||!Array.isArray(input.groups))throw Error(tr("Unsupported or invalid roster file."));
+ const r=clone(input), catalog=new Map();
+ if(r.catalog!=null&&!Array.isArray(r.catalog))throw Error(tr("Catalog must be an array."));
+ for(const raw of r.catalog||[]){const p=profile(raw);if(catalog.has(p.profileKey))throw Error(tr("Duplicate profile ID: ")+p.profileKey);catalog.set(p.profileKey,p)}
+ for(const g of r.groups){if(!g||!Array.isArray(g.entries))throw Error(tr("Invalid entries in group."));for(let i=0;i<g.entries.length;i++){const e=g.entries[i];const p=profile(e);if(!catalog.has(p.profileKey))catalog.set(p.profileKey,p);const c=catalog.get(p.profileKey);
+ if(c.label!==p.label||c.category!==p.category||c.cost!==p.cost||c.figuresPerUnit!==p.figuresPerUnit)throw Error(tr("Conflicting data for profile ")+p.label+'.');
+ g.entries[i]=entryFrom(c,e.quantity,required(e.id,tr("Entry ID")));}
+ g.clan=txt(g.clan);g.notes=txt(g.notes);g.categoryCaps=g.categoryCaps??[];}
+ r.catalog=[...catalog.values()];r.profileLimits=r.profileLimits??[];r.title=txt(r.title)||tr("New army");r.clan=txt(r.clan);r.scenario=txt(r.scenario);r.notes=txt(r.notes);evaluateRoster(r);return r;
+}
+function addProfile(r,p){p=profile(p);if(r.catalog.some(x=>x.profileKey===p.profileKey))throw Error(tr("Profile already exists."));r.catalog.push(p)}
+function updateProfile(r,p){p=profile(p);const i=r.catalog.findIndex(x=>x.profileKey===p.profileKey);if(i<0)throw Error(tr("Unknown profile."));r.catalog[i]=p;for(const g of r.groups)g.entries=g.entries.map(e=>e.profileKey===p.profileKey?entryFrom(p,e.quantity,e.id):e)}
+function recruit(r,gid,key,qty){const g=r.groups.find(g=>g.id===gid),p=r.catalog.find(p=>p.profileKey===key);if(!g||!p)throw Error(tr("Select a group and profile."));qty=int(qty,tr("Quantity"),1);const e=g.entries.find(e=>e.profileKey===key);if(e)e.quantity=int(e.quantity+qty,tr("Quantity"),1);else g.entries.push(entryFrom(p,qty))}
+function removeProfile(r,key){if(r.groups.some(g=>g.entries.some(e=>e.profileKey===key)))throw Error(tr("Remove recruited copies before deleting this profile."));r.catalog=r.catalog.filter(p=>p.profileKey!==key);r.profileLimits=r.profileLimits.filter(p=>p.profileKey!==key)}
+function parseBulk(tsv){const lines=tsv.trim().split(/\r?\n/).filter(x=>x.trim());if(!lines.length)throw Error(tr("Paste at least one row."));return lines.map((line,i)=>{const a=line.split('\t');if(a.length<3||a.length>10)throw Error(tr("Row ")+(i+1)+tr(": expected 3–10 tab-separated fields."));const [label,category,cost,figuresPerUnit='',size='',strength='',combat='',morale='',role='',notes='']=a;return profile({profileKey:uid(),label,category,cost,figuresPerUnit,size,strength,combat,morale,role,notes})})}
+if(typeof module!=='undefined'&&module.exports)module.exports={fresh,profile,entryFrom,normalize,addProfile,updateProfile,recruit,removeProfile,parseBulk};
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>e(v);
+const money=v=>'<span class="'+(v<0?'negative':'')+'">'+n(v)+'</span>';
+const key='bob-daimyo-en-0.1.0'; // Same local draft key as the EN test.
+let state=fresh(),active=state.groups[0].id,filter='',dialogSave=null,pointerButton=false,pendingRender=false;
+document.addEventListener('pointerdown',ev=>{pointerButton=!!ev.target.closest('button')},true);
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{pointerButton=false;setTimeout(()=>{if(pendingRender)render()},0)},true);
+try{const saved=localStorage.getItem(key);if(saved){const a=JSON.parse(saved);state=normalize(a.state);active=a.active}}catch(err){console.warn(err)}
+function errorMessage(err){const m=String(err?.message||err);if(language!=='fr')return m;const sep=m.lastIndexOf(': ');if(sep>=0&&FR[m.slice(sep+2)])return m.slice(0,sep+2)+FR[m.slice(sep+2)];if(err instanceof SyntaxError)return 'Le fichier JSON est mal formé.';return m}
+function toast(x){$('flash').textContent=x}
+function persist(){try{localStorage.setItem(key,JSON.stringify({state,active}));return true}catch{return false}}
+function commit(fn,msg){try{const next=clone(state);fn(next);evaluateRoster(next);state=next;if(pointerButton){pendingRender=true;persist()}else render();toast(msg||tr("Saved in this browser."));return true}catch(err){toast(errorMessage(err));if(!pointerButton)render();return false}}
+function group(s=state,id=active){return s.groups.find(g=>g.id===id)}
+function formVal(id){return $(id).value}
+function option(v,label,selected=false){return '<option value="'+e(v)+'"'+(selected?' selected':'')+'>'+e(label)+'</option>'}
+function control(label,id,value,type='text',extra=''){return '<label>'+e(label)+'<input id="'+id+'" type="'+type+'" value="'+e(value??'')+'" '+extra+'></label>'}
+function field(label,name,value,type='text',extra=''){return '<label>'+e(label)+'<input data-field="'+name+'" type="'+type+'" value="'+e(value??'')+'" '+extra+'></label>'}
+function area(label,id,value){return '<label>'+e(label)+'<textarea id="'+id+'">'+e(value)+'</textarea></label>'}
+function action(label,act,id='',cls='small',extra=''){return '<button type="button" class="'+cls+'" data-action="'+act+'" data-id="'+e(id)+'" '+extra+'>'+e(label)+'</button>'}
+function issueText(i){const g=state.groups.find(g=>g.id===i.groupId), p=state.catalog.find(p=>p.profileKey===i.key);const prefix=g?g.name+' · ':'';return prefix+({GROUP_BUDGET:tr("Group budget"),CATEGORY_COST:i.key+tr(" spending cap"),ALLOCATION_BUDGET:tr("Allocated budget"),ARMY_BUDGET:tr("Army budget"),PROFILE_LIMIT:(p?.label||i.key)+tr(" quantity limit")}[i.code]||i.code)+': '+i.actual+' / '+i.maximum}
+function render(){
+ document.documentElement.lang=language; document.title=tr('Daimyo | BOB Army Builder');
+ document.querySelectorAll('[data-i18n]').forEach(x=>{x.textContent=tr(x.dataset.i18n)});
+ $('language').value=language;
+ $('back-home').href='../?lang='+language;
+ pendingRender=false;
+ if(!group())active=state.groups[0]?.id||'';
+ const oldScroll=[...document.querySelectorAll('.panel')].map(x=>x.scrollTop);
+ const openDetails=new Set([...document.querySelectorAll('details[open]')].map(x=>x.dataset.detail));
+ const result=evaluateRoster(state),g=group(),gr=result.groups.find(x=>x.id===active);
+ $('left').innerHTML='<div class="section"><h2>'+tr("Army setup")+'</h2>'+field(tr("Army name"),'title',state.title)+field(tr("Main clan"),'clan',state.clan)+field(tr("Scenario / reference"),'scenario',state.scenario)+field(tr("Total budget (koku)"),'totalBudget',state.totalBudget,'number','min="0" step="1"')+'<div class="stat-row"><span>'+tr("Unallocated")+'</span><strong>'+money(result.unallocated)+'</strong></div></div><div class="section"><div class="row between"><h2>Sonae</h2>'+action(tr("+ Add"),'add-group')+'</div><div class="stack group-tabs">'+state.groups.map(x=>{const v=result.groups.find(y=>y.id===x.id);return '<button class="group-tab '+(x.id===active?'active':'')+'" data-action="select-group" data-id="'+e(x.id)+'"><span>'+e(x.name)+'<br><small>'+e(x.clan||tr("Clan not set"))+'</small></span><small class="'+(v.remaining<0?'warn':'')+'">'+v.spent+' / '+v.budget+'</small></button>'}).join('')+'</div></div><div class="section"><h2>'+tr("Army notes")+'</h2><textarea data-field="notes" placeholder="'+tr("Source pages, army restrictions, scenario notes…")+'">'+e(state.notes)+'</textarea></div><div class="notice">'+tr("Manual rule check required. Budget and quantity limits are checked only against your entries. No official roster or recruitment rules are preloaded.")+'</div><div class="footer-note">'+tr("Local draft storage when supported. Save JSON to keep a portable copy.")+'</div>';
+ const cats=[...new Set(state.catalog.map(p=>p.category).concat(g?.categoryCaps.map(c=>c.category)||[]))].sort();
+ const list=(g?.entries||[]).slice().sort((a,b)=>(a.role==='command'?0:1)-(b.role==='command'?0:1));
+ const selected=state.catalog.filter(p=>[p.label,p.category,p.size].join(' ').toLowerCase().includes(filter.toLowerCase()));
+ $('center').innerHTML='<div class="card-head"><div><h1>'+e(state.title)+'</h1><p class="muted">'+e(state.clan||tr("Choose your main clan"))+(state.scenario?' · '+e(state.scenario):'')+'</p></div><span class="pill">'+language.toUpperCase()+' · V0.2.0</span></div>'+
+ (g?'<div class="card"><div class="card-head"><h2>'+e(g.name)+'</h2><div class="row">'+action(tr("Duplicate"),'duplicate-group',g.id)+action(tr("Remove group"),'remove-group',g.id,'small danger')+'</div></div><div class="grid3">'+field(tr("Sonae name"),'g-name',g.name)+field(tr("Clan / allegiance"),'g-clan',g.clan)+field(tr("Budget (koku)"),'g-budget',g.budget,'number','min="0" step="1"')+'</div><div class="row between"><h3>'+tr("Recruited units")+'</h3><span class="pill">'+gr.spent+' / '+gr.budget+' koku</span></div>'+
+ (list.length?'<div class="tablewrap"><table><thead><tr><th>'+tr("Profile")+'</th><th class="num">'+tr("Qty")+'</th><th class="num">'+tr("Cost")+'</th><th class="num">Total</th><th class="num">'+tr("Figures")+'</th><th></th></tr></thead><tbody>'+list.map(x=>'<tr><td><div class="name">'+e(x.label)+'</div><div class="detail">'+e([x.role==='command'?tr("Command"):x.category,x.size].filter(Boolean).join(' · '))+'</div><div class="detail">'+e([x.strength!=null?tr("Strength ")+x.strength:'',x.combat?tr("Combat ")+x.combat:'',x.morale?tr("Morale ")+x.morale:''].filter(Boolean).join(' · '))+'</div></td><td><input aria-label="'+tr("Quantity for ")+''+e(x.label)+'" class="qty" data-entry="'+e(x.id)+'" type="number" min="1" step="1" value="'+x.quantity+'"></td><td class="num">'+x.cost+'</td><td class="num">'+x.quantity*x.cost+'</td><td class="num">'+(x.figuresPerUnit==null?'?':x.quantity*x.figuresPerUnit)+'</td><td>'+action(tr("Remove"),'remove-entry',x.id,'small danger')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><p>'+tr("No units in this sonae yet.")+'</p><span class="muted">'+tr("Add profiles in your catalog, then recruit them below.")+'</span></div>')+
+ '<details data-detail="caps"><summary>'+tr("Category spending caps")+''+(g.categoryCaps.length?' ('+g.categoryCaps.length+')':'')+'</summary><div class="stack">'+g.categoryCaps.map(c=>'<div class="fieldline"><span class="name">'+e(c.category)+'</span><span class="muted">'+(Object.hasOwn(gr.categories,c.category)?gr.categories[c.category]:0)+' /</span><input aria-label="'+tr("Cap for ")+''+e(c.category)+'" data-cap="'+e(c.category)+'" type="number" min="0" step="1" value="'+c.maxCost+'">'+action('×','remove-cap',c.category,'small','aria-label="'+e(tr('Remove category cap'))+'"')+'</div>').join('')+action(tr("+ Add cap"),'add-cap')+'</div></details><details data-detail="notes"><summary>'+tr("Sonae notes")+'</summary><textarea data-field="g-notes" placeholder="'+tr("Special orders, traits, exceptions…")+'">'+e(g.notes)+'</textarea></details></div>':'<div class="empty"><p>'+tr("No sonae yet.")+'</p>'+action(tr("+ Add sonae"),'add-group','','primary')+'</div>')+
+ '<div class="card"><div class="card-head"><div><h2>'+tr("Personal profile catalog")+'</h2><div class="muted">'+tr("Enter a profile once, then recruit it in any sonae.")+'</div></div>'+action(tr("+ New profile"),'add-profile','','primary')+'</div><div class="catalog-tools"><input id="catalog-search" aria-label="'+tr("Search catalog")+'" placeholder="'+tr("Search name, category, size…")+'" value="'+e(filter)+'">'+action(tr("Paste rows"),'bulk')+action(tr("Import catalog"),'import-catalog')+action(tr("Save catalog"),'export-catalog')+'</div>'+
+ (selected.length?'<div class="tablewrap"><table><thead><tr><th>'+tr("Profile")+'</th><th class="num">'+tr("Cost")+'</th><th class="num">'+tr("Figures")+'</th><th>'+tr("Recruit")+'</th><th></th></tr></thead><tbody>'+selected.map(p=>'<tr><td class="catalog-name"><div class="name">'+e(p.label)+'</div><div class="detail">'+e([p.category,p.size,p.role==='command'&&!['Command','Commandement'].includes(p.category)?tr("Command"):''].filter(Boolean).join(' · '))+'</div><div class="detail">'+e(p.notes)+'</div></td><td class="num">'+p.cost+'</td><td class="num">'+(p.figuresPerUnit??'?')+'</td><td><div class="row"><input aria-label="'+tr("Recruit quantity for ")+''+e(p.label)+'" class="qty" id="q-'+e(p.profileKey)+'" type="number" min="1" step="1" value="1">'+action(tr("Add"),'recruit',p.profileKey,'small primary',g?'':'disabled')+'</div></td><td><div class="actions">'+action(tr("Edit"),'edit-profile',p.profileKey)+action('×','delete-profile',p.profileKey,'small danger','aria-label="'+tr("Delete profile")+'"')+'</div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><p>'+ (state.catalog.length?tr("No matching profiles."):tr("Your catalog is empty."))+'</p><span class="muted">'+(state.catalog.length?tr("Try another search."):tr("Create a profile or paste your own tab-separated rows."))+'</span></div>')+'</div>'+
+ '<div class="card"><div class="card-head"><h2>'+tr("Army-wide profile limits")+'</h2>'+action(tr("+ Add limit"),'add-limit','','small',state.catalog.length?'':'disabled')+'</div>'+ (state.profileLimits.length?state.profileLimits.map(p=>'<div class="fieldline"><span class="name">'+e(state.catalog.find(x=>x.profileKey===p.profileKey)?.label||p.profileKey)+'</span><input aria-label="'+tr("Maximum quantity")+'" data-limit="'+e(p.profileKey)+'" type="number" min="0" step="1" value="'+p.maxQuantity+'">'+action('×','remove-limit',p.profileKey,'small','aria-label="'+e(tr('Remove profile limit'))+'"')+'</div>').join(''):'<p class="muted">'+tr("No army-wide quantity limits entered.")+'</p>')+'</div>';
+ const all=state.groups.flatMap(g=>g.entries), commanders=all.filter(p=>p.role==='command').reduce((a,p)=>a+p.quantity,0),inv=result.inventory;
+ $('right').innerHTML='<h2>'+tr("Army summary")+'</h2><div class="card"><div class="muted">'+tr("Total spent")+'</div><div class="total count">'+result.spent+' <span style="font:15px system-ui;color:var(--muted)">/ '+result.totalBudget+' koku</span></div><div class="bar '+(result.remaining<0?'over':'')+'"><i style="width:'+Math.min(100,result.totalBudget?result.spent/result.totalBudget*100:result.spent?100:0)+'%"></i></div><div class="stat-row"><span>'+tr("Remaining")+'</span><strong>'+money(result.remaining)+'</strong></div><div class="stat-row"><span>'+tr("Allocated")+'</span><strong>'+result.allocated+'</strong></div><div class="stat-row"><span>Sonae</span><strong>'+state.groups.length+'</strong></div><div class="stat-row"><span>'+tr("Combat units")+'</span><strong>'+ (result.unitCount-commanders)+'</strong></div><div class="stat-row"><span>'+tr("Command entries")+'</span><strong>'+commanders+'</strong></div><div class="stat-row"><span>'+tr("Known figures")+'</span><strong>'+result.knownFigures+'</strong></div><div class="stat-row"><span>'+tr("Units with unknown figures")+'</span><strong>'+result.unknownFigureUnits+'</strong></div><div class="status '+(result.issues.length?'bad':'')+'">'+(result.issues.length?result.issues.length+tr(" entered limit(s) exceeded"):result.spent||result.allocated?tr("Within entered limits"):tr("No budget allocated"))+'</div>'+result.issues.map(i=>'<div class="error detail">• '+e(issueText(i))+'</div>').join('')+'</div><div class="card"><h2>'+tr("Budget by sonae")+'</h2>'+result.groups.map(x=>'<div class="group-summary"><span>'+e(state.groups.find(g=>g.id===x.id).name)+'</span><strong>'+x.spent+' / '+x.budget+'</strong></div>').join('')+'</div><div class="card"><h2>'+tr("Figures to prepare")+'</h2>'+
+ (inv.length?inv.map(x=>'<div class="group-summary"><span>'+e(x.label)+'<br><small class="muted">'+x.units+tr(" unit(s) · ")+e(state.catalog.find(p=>p.profileKey===x.profileKey)?.size||'')+'</small></span><strong class="nowrap">'+x.knownFigures+(x.unknownFigureUnits?' + ?':'')+'</strong></div>').join(''):'<p class="muted">'+tr("Recruit units to see your inventory.")+'</p>')+'</div><div class="notice">'+tr("The army list is not certified legal by this tool. Check clan eligibility, command, scenario and special exceptions against the rulebook.")+'</div>';
+ document.querySelectorAll('details[data-detail]').forEach(x=>{x.open=openDetails.has(x.dataset.detail)});
+ [...document.querySelectorAll('.panel')].forEach((x,i)=>x.scrollTop=oldScroll[i]||0);
+ if(!persist())$('flash').textContent=tr("Local storage unavailable; save JSON.");
+}
+function openDialog(title,body,save){$('dialog-title').textContent=title;$('dialog-body').innerHTML=body;$('dialog-error').textContent='';dialogSave=save;$('dialog').showModal()}
+function editProfile(p){const curr=p||{profileKey:uid(),label:'',category:'',size:'',cost:0,figuresPerUnit:null,strength:null,combat:'',morale:'',role:'unit',notes:'',source:''};openDialog(p?tr("Edit profile"):tr("New profile"),
+ control(tr("Unit name"),'p-label',curr.label,'text','required')+'<div class="grid2">'+control(tr("Category"),'p-cat',curr.category,'text','required')+control(tr("Size / variant"),'p-size',curr.size)+'</div><div class="grid3">'+control(tr("Cost (koku)"),'p-cost',curr.cost,'number','min="0" step="1" required')+control(tr("Figures per unit (optional)"),'p-fig',curr.figuresPerUnit,'number','min="0" step="1"')+control(tr("Combat strength (optional)"),'p-str',curr.strength,'number','min="0" step="1"')+'</div><div class="grid3">'+control(tr("Combat quality"),'p-combat',curr.combat)+control(tr("Morale quality"),'p-morale',curr.morale)+'<label>'+tr("Role")+'<select id="p-role">'+option('unit',tr("Unit"),curr.role==='unit')+option('command',tr("Command"),curr.role==='command')+'</select></label></div>'+area(tr("Abilities / notes"),'p-notes',curr.notes)+control(tr("Source / page"),'p-source',curr.source)+'<p class="helper">'+tr("Blank figures means unknown, not zero. Editing updates all recruited copies of this profile.")+'</p>',r=>{const q={profileKey:curr.profileKey,label:formVal('p-label'),category:formVal('p-cat'),size:formVal('p-size'),cost:formVal('p-cost'),figuresPerUnit:formVal('p-fig'),strength:formVal('p-str'),combat:formVal('p-combat'),morale:formVal('p-morale'),role:formVal('p-role'),notes:formVal('p-notes'),source:formVal('p-source')};p?updateProfile(r,q):addProfile(r,q)})}
+function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function filename(){return state.title.replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'')||'Daimyo'}
+let importMode='roster';
+function printRoster(){
+ const r=evaluateRoster(state);
+ $('printing').innerHTML='<h1>'+e(state.title)+'</h1><p>'+e([state.clan,state.scenario].filter(Boolean).join(' · '))+'</p><p><strong>'+r.spent+' / '+r.totalBudget+' koku · '+state.groups.length+' sonae · '+r.unitCount+tr(" entries · ")+r.knownFigures+tr(" known figures")+(r.unknownFigureUnits?tr(" + unknown"):'')+'</strong></p><p class="muted">'+e(state.notes)+'</p>'+state.groups.map(g=>{const x=r.groups.find(y=>y.id===g.id);return '<div class="printgroup"><h2>'+e(g.name)+' · '+e(g.clan)+' · '+x.spent+' / '+g.budget+' koku</h2><table><thead><tr><th>'+tr("Unit / size")+'</th><th>'+tr("Qty")+'</th><th>'+tr("Cost")+'</th><th>'+tr("Strength")+'</th><th>'+tr("Combat / Morale")+'</th><th>'+tr("Figures")+'</th><th>'+tr("Abilities / notes")+'</th></tr></thead><tbody>'+g.entries.map(a=>'<tr><td><strong>'+e(a.label)+'</strong><br>'+e([a.category,a.size,a.role==='command'&&!['Command','Commandement'].includes(a.category)?tr("Command"):''].filter(Boolean).join(' · '))+'</td><td>'+a.quantity+'</td><td>'+a.cost*a.quantity+'</td><td>'+e(a.strength??'—')+'</td><td>'+e([a.combat,a.morale].filter(Boolean).join(' / ')||'—')+'</td><td>'+(a.figuresPerUnit==null?'?':a.figuresPerUnit*a.quantity)+'</td><td>'+e(a.notes)+(a.source?'<br><small>'+e(a.source)+'</small>':'')+'</td></tr>').join('')+'</tbody></table><p>'+e(g.notes)+'</p></div>'}).join('')+'<h2>'+tr("Figures to prepare")+'</h2><table><thead><tr><th>'+tr("Profile")+'</th><th>'+tr("Units")+'</th><th>'+tr("Known figures")+'</th><th>'+tr("Units unknown")+'</th></tr></thead><tbody>'+r.inventory.map(x=>'<tr><td>'+e(x.label)+(state.catalog.find(p=>p.profileKey===x.profileKey)?.size?' · '+e(state.catalog.find(p=>p.profileKey===x.profileKey).size):'')+'</td><td>'+x.units+'</td><td>'+x.knownFigures+'</td><td>'+x.unknownFigureUnits+'</td></tr>').join('')+'</tbody></table><p class="notice">'+(r.issues.length?r.issues.map(i=>e(issueText(i))).join('<br>'):tr("Within entered limits."))+'<br>'+tr("Manual rule check required.")+'</p>';
+}
+$('dialog-form').addEventListener('submit',ev=>{ev.preventDefault();try{const next=clone(state);dialogSave(next);evaluateRoster(next);state=next;$('dialog').close();render();toast(tr("Saved."))}catch(err){$('dialog-error').textContent=errorMessage(err)}});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
+ if(a==='select-group'){active=id;render();return}
+ if(a==='close'){$('dialog').close();return}
+ if(a==='new'){if(!confirm(tr("Start a new army? Save the current roster first if needed. Your personal catalog will be kept.")))return;state=fresh(state.catalog);active=state.groups[0].id;filter='';render();toast(tr("New roster."));return}
+ if(a==='export'){download(filename()+'_roster.json',state);toast(tr("Roster exported."));return}
+ if(a==='export-catalog'){download('Daimyo_personal_catalog.json',{version:1,catalog:state.catalog});return}
+ if(a==='import'||a==='import-catalog'){importMode=a==='import'?'roster':'catalog';$('import-file').value='';$('import-file').click();return}
+ if(a==='print'){printRoster();window.print();return}
+ if(a==='add-group'){commit(r=>{const x={id:uid(),name:'Sonae '+(r.groups.length+1),clan:r.clan,budget:0,categoryCaps:[],entries:[],notes:''};r.groups.push(x);active=x.id});return}
+ if(a==='duplicate-group'){commit(r=>{const x=clone(group(r,id));x.id=uid();x.name+=tr(" copy");x.entries=x.entries.map(p=>({...p,id:uid()}));r.groups.push(x);active=x.id});return}
+ if(a==='remove-group'){if(confirm(tr("Remove this sonae and its recruited units?")))commit(r=>{r.groups=r.groups.filter(g=>g.id!==id)});return}
+ if(a==='add-profile'||a==='edit-profile'){editProfile(a==='edit-profile'?state.catalog.find(p=>p.profileKey===id):null);return}
+ if(a==='delete-profile'){if(confirm(tr("Delete this profile from your catalog?")))commit(r=>removeProfile(r,id));return}
+ if(a==='recruit'){commit(r=>recruit(r,active,id,formVal('q-'+id)));return}
+ if(a==='remove-entry'){commit(r=>{group(r).entries=group(r).entries.filter(x=>x.id!==id)});return}
+ if(a==='add-cap'){openDialog(tr("Category spending cap"),control(tr("Category (exact name used in catalog)"),'cap-cat','','text','required')+control(tr("Maximum koku"),'cap-max',0,'number','min="0" step="1" required')+'<p class="helper">'+tr("Category names: ")+''+e([...new Set(state.catalog.map(p=>p.category))].join(', ')||tr("none yet"))+'</p>',r=>{const cat=required(formVal('cap-cat'),tr("Category"));if(group(r).categoryCaps.some(c=>c.category===cat))throw Error(tr("Cap already exists."));group(r).categoryCaps.push({category:cat,maxCost:int(formVal('cap-max'),tr("Cap"))})});return}
+ if(a==='remove-cap'){commit(r=>{group(r).categoryCaps=group(r).categoryCaps.filter(c=>c.category!==id)});return}
+ if(a==='add-limit'){openDialog(tr("Profile quantity limit"),'<label>'+tr("Profile")+'<select id="limit-key">'+state.catalog.map(p=>option(p.profileKey,p.label+(p.size?' · '+p.size:''))).join('')+'</select></label>'+control(tr("Maximum units"),'limit-max',1,'number','min="0" step="1" required'),r=>{const k=formVal('limit-key');if(r.profileLimits.some(x=>x.profileKey===k))throw Error(tr("Limit already exists."));r.profileLimits.push({profileKey:k,maxQuantity:int(formVal('limit-max'),tr("Maximum"))})});return}
+ if(a==='remove-limit'){commit(r=>{r.profileLimits=r.profileLimits.filter(p=>p.profileKey!==id)});return}
+ if(a==='bulk'){openDialog(tr("Paste personal profile rows"),'<p class="muted">'+tr("One row per profile, tab-separated, no header. First three columns required; leave optional fields empty.")+'</p><p class="helper">'+tr("Name · Category · Cost · Figures · Size · Strength · Combat · Morale · Role (command or unit) · Notes")+'</p>'+area(tr("Rows"),'bulk-rows',''),r=>{for(const p of parseBulk(formVal('bulk-rows')))addProfile(r,p)});return}
+});
+document.addEventListener('change',ev=>{const x=ev.target;if(x.id==='language'){language=x.value;try{localStorage.setItem('bob-daimyo-language',language)}catch{};render();toast('');return}const f=x.dataset.field; if(f){commit(r=>{if(f.startsWith('g-')){const g=group(r);g[f.slice(2)]=f==='g-budget'?int(x.value,tr("Budget")):f==='g-name'?required(x.value,tr("Sonae name")):x.value}else r[f]=f==='totalBudget'?int(x.value,tr("Budget")):f==='title'?required(x.value,tr("Army name")):x.value});return}
+ if(x.dataset.entry){commit(r=>{group(r).entries.find(p=>p.id===x.dataset.entry).quantity=int(x.value,tr("Quantity"),1)});return}
+ if(x.dataset.cap){commit(r=>{group(r).categoryCaps.find(p=>p.category===x.dataset.cap).maxCost=int(x.value,tr("Cap"))});return}
+ if(x.dataset.limit){commit(r=>{r.profileLimits.find(p=>p.profileKey===x.dataset.limit).maxQuantity=int(x.value,tr("Maximum"))});return}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='catalog-search'){filter=ev.target.value;const pos=ev.target.selectionStart;render();$('catalog-search').focus();$('catalog-search').setSelectionRange(pos,pos)}});
+$('import-file').addEventListener('change',async ev=>{try{const file=ev.target.files[0];if(!file)return;if(file.size>5e6)throw Error(tr("File is too large."));const input=JSON.parse(await file.text());if(importMode==='catalog'){if(input.version!==1||!Array.isArray(input.catalog))throw Error(tr("Invalid catalog file."));commit(r=>{for(const p of input.catalog){const existing=r.catalog.find(q=>q.profileKey===p.profileKey);if(existing){if(JSON.stringify(existing)!==JSON.stringify(profile(p)))throw Error(tr("Conflicting profile ID: ")+p.label)}else addProfile(r,p)}},tr("Catalog imported."))}else{const next=normalize(input);if(!confirm(tr("Replace the current roster and catalog with the imported file?")))return;state=next;active=state.groups[0]?.id||'';filter='';render();toast(tr("Roster imported."))}}catch(err){toast(tr("Import failed: ")+errorMessage(err))}});
+window.addEventListener('beforeprint',printRoster);
+render();
+}
+
+</script>
+</body></html>
