@@ -107,11 +107,11 @@
 
 #config-dialog{width:min(920px,94vw);max-width:94vw;max-height:90vh;padding:20px;overflow:auto}#config-dialog .config-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}#config-dialog .config-mode{background:#edf4f1;border-radius:10px;padding:14px}#config-dialog .config-mode p{margin:6px 0 10px}#config-dialog .config-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#config-scroll{display:grid;gap:12px;max-height:none;overflow:visible;padding:2px}#config-scroll>label{max-width:560px}#config-scroll details{padding:10px;border:1px solid var(--line);border-radius:8px}.config-launch{width:100%;margin-top:5px}.grid3:has(>[data-field]){grid-template-columns:repeat(2,minmax(0,1fr))}#center .card>.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}#config-stash[hidden]{display:none!important}#config-dialog input[readonly]{background:#f5f6f5}#left .section .helper{margin:5px 0}#left .clan-visual{margin:8px 0 16px}#left .clan-visual img{width:100%;height:auto}.compact-empty{padding:10px!important}.compact-empty p{margin:3px 0}#center .card-head:has(>.row:empty)>.row{display:none}.catalog-advanced-cell{display:none!important}
 
-.historical-preview{display:grid;gap:8px}.historical-preview .stat-row{padding:5px 0}.historical-meta{padding:10px;border:1px solid var(--line);border-radius:8px;background:#edf4f1}.historical-meta p{margin:4px 0}.historical-launch{width:100%;margin-top:7px}.historical-summary{margin:8px 0}.historical-summary .notice{margin:5px 0}
+#dialog:has(.historical-overview){max-width:940px;width:calc(100% - 24px);max-height:92dvh}.historical-dialog-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start;margin-top:8px}.historical-dialog-grid .historical-overview{margin:0}.historical-dialog-grid .battle-sides{grid-template-columns:1fr}.historical-dialog-grid .battle-side{padding:6px 8px}.historical-dialog-grid .battle-side .clan-mon{width:36px;height:36px;flex-basis:36px}@media(max-width:750px){.historical-dialog-grid{grid-template-columns:1fr}}.historical-overview{margin:12px 0;padding:12px;background:#f8faf8;border:1px solid var(--line);border-radius:8px}.historical-overview-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.historical-overview-head h3{margin:0}.historical-overview-head span{font-size:12px;color:var(--muted)}.battle-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}.battle-side{background:#fff;border:1px solid var(--line);border-radius:7px;display:flex;gap:8px;padding:8px;align-items:center;min-width:0}.battle-side .clan-mon{width:44px;height:44px;flex-basis:44px}.battle-side-text{min-width:0;overflow-wrap:anywhere}.historical-overview .helper{margin-top:7px}@media(max-width:600px){.battle-sides{grid-template-columns:1fr}#dialog:has(.historical-overview){padding:12px}}.historical-preview{display:grid;gap:8px}.historical-preview .stat-row{padding:5px 0}.historical-meta{padding:10px;border:1px solid var(--line);border-radius:8px;background:#edf4f1}.historical-meta p{margin:4px 0}.historical-launch{width:100%;margin-top:7px}.historical-summary{margin:8px 0}.historical-summary .notice{margin:5px 0}
 </style>
 </head>
 <body>
-<header><div class="brand">Daimyo <span data-i18n="BOB · Army Builder · V0.18.2">BOB · Army Builder · V0.18.2</span></div><div class="toolbar"><a class="back-home" id="back-home" href="https://bofbrothers.github.io/Army-Builders-WEB/?lang=fr" data-i18n="Back to builders">Back to builders</a><label class="locale" aria-label="Language / Langue"><select id="language" aria-label="Language / Langue"><option value="fr">FR</option><option value="en">EN</option></select></label><span id="flash" class="flash" role="status"></span><button id="library-button" data-action="library" data-i18n="My armies">My armies</button><button data-action="new" data-i18n="New roster">New roster</button><button data-action="import" data-i18n="Import JSON">Import JSON</button><button data-action="export" data-i18n="Save JSON">Save JSON</button><button data-action="developer-tools" class="small developer-tools" data-i18n="Developer tools">Developer tools</button><button data-action="print" class="primary" data-i18n="Print roster">Print roster</button></div></header>
+<header><div class="brand">Daimyo <span data-i18n="BOB · Army Builder · V0.19.0">BOB · Army Builder · V0.19.0</span></div><div class="toolbar"><a class="back-home" id="back-home" href="https://bofbrothers.github.io/Army-Builders-WEB/?lang=fr" data-i18n="Back to builders">Back to builders</a><label class="locale" aria-label="Language / Langue"><select id="language" aria-label="Language / Langue"><option value="fr">FR</option><option value="en">EN</option></select></label><span id="flash" class="flash" role="status"></span><button id="library-button" data-action="library" data-i18n="My armies">My armies</button><button data-action="new" data-i18n="New roster">New roster</button><button data-action="import" data-i18n="Import JSON">Import JSON</button><button data-action="export" data-i18n="Save JSON">Save JSON</button><button data-action="developer-tools" class="small developer-tools" data-i18n="Developer tools">Developer tools</button><button data-action="print" class="primary" data-i18n="Print roster">Print roster</button></div></header>
 <main class="layout"><aside class="panel left" id="left"></aside><section class="panel center" id="center"></section><aside class="panel right" id="right"></aside></main>
 <section class="print-only" id="printing"></section>
 <datalist id="clan-names"><option value="Chosokabe"></option><option value="Date"></option><option value="Hojo"></option><option value="Ikko-Ikki"></option><option value="Mori"></option><option value="Oda"></option><option value="Otomo"></option><option value="Shimazu"></option><option value="Takeda"></option><option value="Tokugawa"></option><option value="Toyotomi"></option><option value="Uesugi"></option><option value="Minor Clans"></option></datalist><input type="file" id="clan-art-file" accept="image/jpeg,image/png,image/webp" hidden><input type="file" id="import-file" accept=".json,application/json" hidden>
@@ -259,7 +259,18 @@ function makeHistoricalRoster(base,scenarioId,sideId,budget,makeId,translate=x=>
  if(p.side.cannon)copy.catalog.push({...HISTORICAL_CANNON});
  return copy;
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={CANNON_KEY,HISTORICAL_CANNON,HISTORICAL_SCENARIOS,historicalPlanFor,historicalLabel,historicalProfileAllowed,historicalProfileLimit,historicalIssues,makeHistoricalRoster};
+// Preparation workspace uses existing independent army-library snapshots, not a game simulation.
+function historicalPreparationRows(scenarioId,preferredBudget,scale,records,draft,scaleFor){
+ const sc=HISTORICAL_SCENARIOS.find(x=>x.id===scenarioId);
+ if(!sc)throw Error('Unknown historical scenario or side.');
+ return sc.sides.map(side=>{
+  const options=side.budgetOptions||[side.clans.length*20],budget=options.includes(preferredBudget)&&side.budgetOptions?preferredBudget:options[0];
+  const matches=r=>r?.battlePlan?.mode==='historical'&&r.battlePlan.scenarioId===sc.id&&r.battlePlan.sideId===side.id&&historicalPlanFor(r).budget===budget&&scaleFor(r)===scale;
+  const archives=records.filter(rec=>matches(rec.roster)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)||a.id.localeCompare(b.id));
+  return {scenario:sc,side,budget,archive:archives[0]||null,archiveCount:archives.length,draft:matches(draft)?draft:null};
+ });
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={CANNON_KEY,HISTORICAL_CANNON,HISTORICAL_SCENARIOS,historicalPlanFor,historicalLabel,historicalProfileAllowed,historicalProfileLimit,historicalIssues,makeHistoricalRoster,historicalPreparationRows};
 
 // Independent roster-accounting utility; no game data or game-specific rules.
 "use strict";
@@ -939,7 +950,7 @@ const FR_TEXT = {
   "Heraldic sources":"Sources héraldiques",
   "Retraced artwork":"Dessin retracé",
   "Ikko-Ikki: Honganji emblem; Minor Clans: no single emblem.":"Ikkō-ikki : emblème du Honganji ; clans mineurs : pas de mon unique.",
-  "BOB · Army Builder · V0.18.2": "BOB · Créateur d’armées · V0.18.2",
+  "BOB · Army Builder · V0.19.0": "BOB · Créateur d’armées · V0.19.0",
   "Source pages, army restrictions, scenario notes.": "Pages sources, restrictions, scénario…",
   "Remove category cap": "Retirer le plafond de catégorie",
   "Remove profile limit": "Retirer la limite du profil",
@@ -1229,6 +1240,22 @@ const FR_TEXT = {
   "Choose an official battle format before returning to standard.": "Choisissez un format de bataille officiel avant de revenir au standard.",
   "Remove or replace recruited personal profiles before returning to standard.": "Retirez ou remplacez les profils personnels recrutés avant de revenir au standard.",
   "Recruit units": "Recruter les unités",
+  "Prepare the whole battle": "Préparer toute la bataille",
+  "contingents": "contingents",
+  "Neutral contingent": "Contingent neutre",
+  "Saved in My armies": "Enregistré dans Mes armées",
+  "Current draft": "Brouillon actuel",
+  "Not prepared": "À préparer",
+  "saved versions": "versions enregistrées",
+  "checks to review": "contrôles à vérifier",
+  "Recruitment incomplete": "Recrutement à compléter",
+  "Save missing contingents": "Enregistrer les contingents manquants",
+  "Open battle archives": "Voir les armées de la bataille",
+  "Existing saved armies are never replaced. Matching current draft is saved as-is. Other contingents start empty. The scale and budget variant are kept separate.": "Les armées enregistrées ne sont jamais remplacées. Le brouillon correspondant est conservé tel quel ; les autres contingents sont créés vides. Les échelles et variantes de budget restent distinctes.",
+  "No personal catalog loaded. The public builder prepares the army structures; import your catalog to recruit.": "Aucun catalogue personnel chargé. Le builder public prépare les structures ; importez votre catalogue pour recruter.",
+  "Save the missing contingents as separate armies without changing the current draft?": "Enregistrer les contingents manquants comme armées distinctes sans modifier le brouillon actuel ?",
+  "contingents saved to My armies.": "contingents enregistrés dans Mes armées.",
+  "Save the current army first. The selected side opens as a new draft and retains your scale and basing convention.": "Enregistrez d'abord l'armée actuelle. Le camp sélectionné s'ouvre dans un nouveau brouillon en conservant votre échelle et votre convention de soclage.",
   "Historical scenarios": "Scénarios historiques",
   "Choose another historical scenario": "Choisir un autre scénario historique",
   "Battle": "Bataille",
@@ -1264,7 +1291,7 @@ const FR_TEXT = {
   "Heraldic sources":"Sources héraldiques",
   "Retraced artwork":"Dessin retracé",
   "Ikko-Ikki: Honganji emblem; Minor Clans: no single emblem.":"Ikkō-ikki : emblème du Honganji ; clans mineurs : pas de mon unique.",
-  "BOB · Army Builder · V0.18.2": "BOB · Constructeur d’armée · V0.18.2",
+  "BOB · Army Builder · V0.19.0": "BOB · Constructeur d’armée · V0.19.0",
   "Siege scenario": "Scénario de siège",
   "Siege": "Siège",
   "Choose another siege": "Choisir un autre siège",
@@ -1846,18 +1873,20 @@ function historicalSelection(){
  const id=formVal('historical-id'),sideId=formVal('historical-side'),budget=$('historical-budget')?.value;
  return historicalPlanFor({battlePlan:{mode:'historical',scenarioId:id,sideId,budget:budget?Number(budget):undefined}});
 }
+let historicalOtomoBudget=80;
 function refreshHistoricalSides(){
- const sc=HISTORICAL_SCENARIOS.find(x=>x.id===formVal('historical-id'));if(!sc)return;
+ const sc=HISTORICAL_SCENARIOS.find(x=>x.id===formVal('historical-id'));if(!sc)return;historicalOtomoBudget=80;
  $('historical-side').innerHTML=sc.sides.map(x=>option(x.id,tr(x.name))).join('');refreshHistoricalPreview(true);
 }
 function refreshHistoricalPreview(resetBudget=false){
  const sc=HISTORICAL_SCENARIOS.find(x=>x.id===formVal('historical-id')),side=sc?.sides.find(x=>x.id===formVal('historical-side'));if(!side)return;
  const opts=side.budgetOptions||[side.clans.length*20],sel=$('historical-budget'),before=Number(sel.value);
- if(resetBudget){sel.innerHTML=opts.map(v=>option(v,v+' koku ('+v/side.clans.length+' / '+tr('Sonae')+')',v===opts[0])).join('');}
+ if(resetBudget){sel.innerHTML=opts.map(v=>option(v,v+' koku ('+v/side.clans.length+' / '+tr('Sonae')+')',(side.budgetOptions?v===historicalOtomoBudget:v===opts[0]))).join('');}
  else if(opts.includes(before))sel.value=String(before);
  $('historical-budget-row').hidden=opts.length===1;
- const p=historicalSelection();
+ const p=historicalSelection();if(p.side.budgetOptions)historicalOtomoBudget=p.budget;
  $('historical-preview').innerHTML='<div class="historical-meta"><strong>'+e(historicalLabel(p,tr))+'</strong><p>'+side.clans.length+' '+tr('Sonae')+' / '+p.budget+' koku · '+sc.turns+' '+tr('Turns')+'</p><p class="detail">'+e(sc.source)+'</p></div><div class="historical-preview">'+side.clans.map((clan,i)=>'<div class="stat-row"><span>'+e(side.neutral?tr(side.name):(i===0?'Hatamoto-sonae': 'Sonae '+(i+1))+' - '+tr(clan))+'</span><strong>'+p.budgets[i]+' koku</strong></div>').join('')+'</div>'+(side.command?'<p class="helper">'+tr(side.command)+' · '+e(sc.source)+'</p>':'')+(side.cannon?'<div class="notice">'+tr('One cannon required (6 koku, included in the sonae budget).')+'<br>'+tr('Mimigawa: the scenario specifies four sonae but not a total budget. Default 80 koku (4 × 20); 60 koku (4 × 15) is an alternative interpretation of the Otomo trait. Agree with your opponent.')+'</div>':'')+(side.neutral?'<div class="notice">'+tr('Neutral contingent - prepare separately; see scenario rules for allegiance.')+'</div>':'')+'<p class="helper">'+tr('Army structures only. Recruit the units yourself; consult the cited pages for deployment, objectives and special rules.')+'</p>';
+ refreshHistoricalOverview();
 }
 function siegeSummary(){
  const p=siegePlanFor(state);if(!p)return '';
@@ -1911,17 +1940,50 @@ function openCastle(){
  c.enclosures.forEach(add);$('castle-add').onclick=()=>{if($('castle-enclosures').children.length<12){add();refresh()}};for(const id of ['castle-enclosures','castle-moat','castle-towers','castle-pavises'])$(id).addEventListener('input',refresh);refresh();
 }
 
+function createHistoricalDraft(r,p){
+ const base=fresh(REFERENCE_PACK?REFERENCE_PACK.catalog.map(profile):r.catalog.filter(x=>!(typeof siegeOnly==='function'&&siegeOnly(x))&&x.profileKey!==CANNON_KEY),REFERENCE_PACK?[]:r.clanTemplates,r.clanArt);
+ base.figureMode=figureModeFor(r);base.representation=migrateRepresentation(r);
+ if(!REFERENCE_PACK){base.profileLimits=clone(r.profileLimits||[]);base.familyLimits=clone(r.familyLimits||[]);if(r.referenceCatalog){base.referenceCatalog=true;base.officialCaps=clone(r.officialCaps||[])}}
+ const next=makeHistoricalRoster(base,p.scenario.id,p.side.id,p.budget,uid,tr);
+ next.catalog=next.catalog.map(profile);
+ if(REFERENCE_PACK)installReference(next,REFERENCE_PACK,profile,normalizeTemplates,clanKey,clone);
+ else for(const g of next.groups){const t=next.clanTemplates.find(t=>clanKey(t.clan)===clanKey(g.clan));if(t){g.categoryCaps=clone(t.categoryCaps);g.capSource=t.source}}
+ next.configurationMode=configurationModeFor(next,REFERENCE_PACK);
+ return next;
+}
+function historicalOverviewRows(){
+ const p=historicalSelection(),preferred=p.scenario.id==='mimigawa'?historicalOtomoBudget:undefined;
+ return historicalPreparationRows(p.scenario.id,preferred,figureModeFor(state),armyLibrary,state,figureModeFor);
+}
+function refreshHistoricalOverview(){
+ const panel=$('historical-overview');if(!panel)return;
+ const rows=historicalOverviewRows(),missing=rows.filter(x=>!x.archive).length;
+ panel.innerHTML='<div class="historical-overview-head"><h3>'+tr('Prepare the whole battle')+'</h3><span>'+rows.length+' '+tr('contingents')+'</span></div><div class="battle-sides">'+rows.map(row=>{
+  const roster=row.archive?.roster||row.draft,stats=roster?evaluateRoster(roster):null,units=roster?roster.groups.flatMap(g=>g.entries).filter(e=>e.role!=='command').reduce((n,e)=>n+e.quantity,0):0;
+  const src=MON_PACK[galleryClanKey(row.side.clans[0])],key=galleryClanKey(row.side.clans[0]);
+  return '<article class="battle-side">'+(src?'<img alt="" class="clan-mon'+(['hojo','mori','otomo','tokugawa'].includes(key)?' mon-invert':'')+'" src="'+e(src)+'">':'')+'<div class="battle-side-text"><strong>'+e(tr(row.side.name))+'</strong><div class="detail">'+row.side.clans.length+' sonae · '+row.budget+' koku'+(row.side.neutral?' · '+tr('Neutral contingent'):'')+'</div><div class="detail">'+(row.archive?tr('Saved in My armies'):row.draft?tr('Current draft'):tr('Not prepared'))+(stats?' · '+stats.spent+' / '+row.budget+' koku · '+units+' '+tr('combat units'):'')+(row.archiveCount>1?' · '+row.archiveCount+' '+tr('saved versions'):'')+'</div>'+(stats?'<div class="detail '+(stats.issues.length?'warn':'')+'">'+(stats.issues.length?stats.issues.length+' '+tr('checks to review'):units?tr('Within entered limits'):tr('Recruitment incomplete'))+'</div>':'')+'</div></article>'
+ }).join('')+'</div><div class="row wrap">'+action(tr('Save missing contingents'),'historical-battle-create','','primary',missing?'':'disabled')+action(tr('Open battle archives'),'historical-battle-archives','','small',rows.some(x=>x.archive)?'':'disabled')+'</div><p class="helper">'+tr('Existing saved armies are never replaced. Matching current draft is saved as-is. Other contingents start empty. The scale and budget variant are kept separate.')+'</p>'+(!REFERENCE_PACK&&!state.catalog.length?'<p class="notice">'+tr('No personal catalog loaded. The public builder prepares the army structures; import your catalog to recruit.')+'</p>':'');
+}
+function saveHistoricalBattle(){
+ try{
+  readLibrary();if(libraryFault)throw Error(libraryFault);
+  const rows=historicalOverviewRows().filter(x=>!x.archive);if(!rows.length){refreshHistoricalOverview();return}
+  if(!confirm(tr('Save the missing contingents as separate armies without changing the current draft?')))return;
+  const now=new Date().toISOString(),next=rows.map(row=>{
+   const roster=row.draft?clone(row.draft):createHistoricalDraft(state,{scenario:row.scenario,side:row.side,budget:row.budget});
+   return makeLibraryRecord(uid(),historicalLabel({scenario:row.scenario,side:row.side},tr)+' · '+row.budget+' koku · '+(figureModeFor(roster)==='manual'?tr('Manual'):figureModeFor(roster)+' mm'),roster,now,normalize);
+  });
+  writeLibrary([...armyLibrary,...next]);updateLibraryIndicator();refreshHistoricalOverview();$('dialog-error').textContent='';toast(next.length+' '+tr('contingents saved to My armies.'));
+ }catch(err){$('dialog-error').textContent=errorMessage(err)}
+}
 function openHistoricalLibrary(){
- if(!REFERENCE_PACK)return;
- openDialog(tr('Historical scenarios'),'<p class="helper">'+tr('Select a battle and a side. The scenario fixes the number of sonae and their clans.')+'</p><label>'+tr('Battle')+'<select id="historical-id">'+HISTORICAL_SCENARIOS.map(x=>option(x.id,x.name+' ('+x.year+')')).join('')+'</select></label><label>'+tr('Side')+'<select id="historical-side"></select></label><div id="historical-budget-row"><label>'+tr('Budget interpretation')+'<select id="historical-budget"></select></label></div><div id="historical-preview" aria-live="polite"></div><p class="helper">'+tr('Save the current army first. This opens a new scenario draft with the reference profiles and retains your scale and basing convention.')+'</p>',r=>{
+ readLibrary();
+ openDialog(tr('Historical scenarios'),'<p class="helper">'+tr('Select a battle and a side. The scenario fixes the number of sonae and their clans.')+'</p><label>'+tr('Battle')+'<select id="historical-id">'+HISTORICAL_SCENARIOS.map(x=>option(x.id,x.name+' ('+x.year+')')).join('')+'</select></label><label>'+tr('Side')+'<select id="historical-side"></select></label><div id="historical-budget-row"><label>'+tr('Budget interpretation')+'<select id="historical-budget"></select></label></div><div class="historical-dialog-grid"><div id="historical-preview" aria-live="polite"></div><section id="historical-overview" class="historical-overview"></section></div><p class="helper">'+tr('Save the current army first. The selected side opens as a new draft and retains your scale and basing convention.')+'</p>',r=>{
   const p=historicalSelection();if(!confirm(tr('Replace the current draft with this historical scenario? Save the current army first if needed.')))throw Error(tr('Loading cancelled.'));
-  const base=fresh(REFERENCE_PACK.catalog.map(profile),[],r.clanArt);base.figureMode=figureModeFor(r);base.representation=migrateRepresentation(r);
-  const next=makeHistoricalRoster(base,p.scenario.id,p.side.id,p.budget,uid,tr);
-  next.catalog=next.catalog.map(profile);installReference(next,REFERENCE_PACK,profile,normalizeTemplates,clanKey,clone);
-  next.configurationMode=configurationModeFor(next,REFERENCE_PACK);
+  const next=createHistoricalDraft(r,p);
   for(const k of Object.keys(r))delete r[k];Object.assign(r,next);linkedId='';active=r.groups[0].id;filter='';categoryFilter='';availableOnly=false;eligibleOnly=true;
  });
- $('dialog-form').querySelector('button[type=submit]').textContent=tr('Load scenario');refreshHistoricalSides();
+ $('dialog-form').querySelector('button[type=submit]').textContent=tr('Load scenario');if(state.battlePlan?.mode==='historical')$('historical-id').value=state.battlePlan.scenarioId;refreshHistoricalSides();if(state.battlePlan?.mode==='historical'){$('historical-side').value=state.battlePlan.sideId;refreshHistoricalPreview(true);$('historical-budget').value=String(historicalPlanFor(state).budget);refreshHistoricalPreview()}
 }
 function openClanPicker(){
  if(historicalPlanFor(state))return;
@@ -2038,7 +2100,7 @@ function render(){
  const oldScroll=[...document.querySelectorAll('.panel')].map(x=>x.scrollTop);
  const openDetails=new Set([...document.querySelectorAll('details[open]')].map(x=>x.dataset.detail));
  const result=evaluateRoster(state),g=group(),gr=result.groups.find(x=>x.id===active);
- $('left').innerHTML='<div class="section scale-setup"><h2>'+tr('1. Scale and basing')+'</h2>'+figureSettings()+action(tr(isCustom()?'Custom setup':'Setup and customization'),'open-config','','small config-launch')+'</div><div class="section clan-section"><h2>'+tr('2. Choose the clan')+'</h2><div class="clan-current">'+field(tr("Main clan"),'clan',state.clan,'text','readonly placeholder="'+e(tr('No clan selected'))+'"')+action(tr(state.clan?'Change clan':'Choose a clan'),'choose-clan','','primary clan-choice-button',historicalPlanFor(state)?'disabled':'')+'</div>'+clanPicture()+(privateClan()?'<details open class="clan-traits"><summary>'+tr('Clan traits')+'</summary><p class="private-details">'+e(privateClan())+'</p></details>':'')+'</div><div class="section" id="army-setup"><h2>'+tr('3. Prepare the army')+'</h2>'+(REFERENCE_PACK&&!historicalPlanFor(state)?action(tr('Historical scenarios'),'historical-library','','small historical-launch')+action(tr('Siege scenario'),'siege-library','','small historical-launch'):'')+(STARTER_PACK&&!historicalPlanFor(state)?'<div class="starter-choice">'+action(tr('Load a starter composition'),'starter-library','','primary','style="width:100%"')+'<p class="helper">'+tr('Or build your own army below.')+'</p></div>':'')+field(tr("Army name"),'title',state.title)+field(tr("Total budget (koku)"),'totalBudget',state.totalBudget,'number','min="0" step="1" '+(lockedPlan(state)?'readonly':''))+budgetSetup()+'<div class="stat-row"><span>'+tr("Unallocated")+'</span><strong>'+money(result.unallocated)+'</strong></div></div><div class="section" id="sonae-setup"><div class="row between"><h2>'+tr('4. Sonae')+'</h2>'+action(tr("+ Add"),'add-group','','small',lockedPlan(state)?'disabled':'')+'</div><div class="stack group-tabs">'+state.groups.map(x=>{const v=result.groups.find(y=>y.id===x.id);return '<button class="group-tab '+(x.id===active?'active':'')+'" data-action="select-group" data-id="'+e(x.id)+'"><span>'+e(x.name)+'<br><small>'+e(effectiveClan(x,state)||tr("Clan not set"))+'</small></span><small class="'+(v.remaining<0?'warn':'')+'">'+v.spent+' / '+v.budget+'</small></button>'}).join('')+'</div></div><details class="section" data-detail="army-scenario"><summary>'+tr("Scenario / reference")+'</summary>'+field(tr("Scenario / reference"),'scenario',state.scenario)+'</details>'+compositionSetup()+'<details class="section" data-detail="army-notes"><summary>'+tr("Army notes")+'</summary><textarea data-field="notes" placeholder="'+tr("Source pages, army restrictions, scenario notes…")+'">'+e(state.notes)+'</textarea></details><div class="notice">'+tr(state.referenceCatalog?'Reference catalog loaded. Check clan and scenario exceptions in your rulebook.':'Manual rule check required. Budget and quantity limits are checked only against your entries. No official roster or recruitment rules are preloaded.')+'</div><div class="footer-note">'+tr("Local draft storage when supported. Save JSON to keep a portable copy.")+'</div>';
+ $('left').innerHTML='<div class="section scale-setup"><h2>'+tr('1. Scale and basing')+'</h2>'+figureSettings()+action(tr(isCustom()?'Custom setup':'Setup and customization'),'open-config','','small config-launch')+'</div><div class="section clan-section"><h2>'+tr('2. Choose the clan')+'</h2><div class="clan-current">'+field(tr("Main clan"),'clan',state.clan,'text','readonly placeholder="'+e(tr('No clan selected'))+'"')+action(tr(state.clan?'Change clan':'Choose a clan'),'choose-clan','','primary clan-choice-button',historicalPlanFor(state)?'disabled':'')+'</div>'+clanPicture()+(privateClan()?'<details open class="clan-traits"><summary>'+tr('Clan traits')+'</summary><p class="private-details">'+e(privateClan())+'</p></details>':'')+'</div><div class="section" id="army-setup"><h2>'+tr('3. Prepare the army')+'</h2>'+(!historicalPlanFor(state)?action(tr('Historical scenarios'),'historical-library','','small historical-launch')+(REFERENCE_PACK?action(tr('Siege scenario'),'siege-library','','small historical-launch'):''):'')+(STARTER_PACK&&!historicalPlanFor(state)?'<div class="starter-choice">'+action(tr('Load a starter composition'),'starter-library','','primary','style="width:100%"')+'<p class="helper">'+tr('Or build your own army below.')+'</p></div>':'')+field(tr("Army name"),'title',state.title)+field(tr("Total budget (koku)"),'totalBudget',state.totalBudget,'number','min="0" step="1" '+(lockedPlan(state)?'readonly':''))+budgetSetup()+'<div class="stat-row"><span>'+tr("Unallocated")+'</span><strong>'+money(result.unallocated)+'</strong></div></div><div class="section" id="sonae-setup"><div class="row between"><h2>'+tr('4. Sonae')+'</h2>'+action(tr("+ Add"),'add-group','','small',lockedPlan(state)?'disabled':'')+'</div><div class="stack group-tabs">'+state.groups.map(x=>{const v=result.groups.find(y=>y.id===x.id);return '<button class="group-tab '+(x.id===active?'active':'')+'" data-action="select-group" data-id="'+e(x.id)+'"><span>'+e(x.name)+'<br><small>'+e(effectiveClan(x,state)||tr("Clan not set"))+'</small></span><small class="'+(v.remaining<0?'warn':'')+'">'+v.spent+' / '+v.budget+'</small></button>'}).join('')+'</div></div><details class="section" data-detail="army-scenario"><summary>'+tr("Scenario / reference")+'</summary>'+field(tr("Scenario / reference"),'scenario',state.scenario)+'</details>'+compositionSetup()+'<details class="section" data-detail="army-notes"><summary>'+tr("Army notes")+'</summary><textarea data-field="notes" placeholder="'+tr("Source pages, army restrictions, scenario notes…")+'">'+e(state.notes)+'</textarea></details><div class="notice">'+tr(state.referenceCatalog?'Reference catalog loaded. Check clan and scenario exceptions in your rulebook.':'Manual rule check required. Budget and quantity limits are checked only against your entries. No official roster or recruitment rules are preloaded.')+'</div><div class="footer-note">'+tr("Local draft storage when supported. Save JSON to keep a portable copy.")+'</div>';
  const setup=$('army-setup'),starter=setup.querySelector('.starter-choice');if(starter){const format=setup.querySelector('#battle-format')?.closest('label');if(format){format.after(starter);const hist=setup.querySelector('[data-action=historical-library]');if(hist)starter.after(hist)}}
  const picture=$('left').querySelector('.clan-visual');if(picture)$('army-setup').after(picture);
  $('army-setup').insertAdjacentHTML('beforeend','<div class="library-indicator" id="library-current"></div>');updateLibraryIndicator();
@@ -2087,7 +2149,7 @@ $('print-cancel').addEventListener('click',()=>$('print-dialog').close());
 $('dialog-form').addEventListener('submit',ev=>{ev.preventDefault();try{const next=clone(state);dialogSave(next);evaluateRoster(next);state=next;$('dialog').close();render();toast(tr("Saved."))}catch(err){$('dialog-error').textContent=errorMessage(err)}});
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
- if(a==='siege-library'){openSiegeLibrary();return}if(a==='siege-castle'){openCastle();return}if(a==='siege-gear'){openGear(id);return}if(a==='siege-pavises'){openPavises();return}if(a==='historical-library'){openHistoricalLibrary();return}
+ if(a==='siege-library'){openSiegeLibrary();return}if(a==='siege-castle'){openCastle();return}if(a==='siege-gear'){openGear(id);return}if(a==='siege-pavises'){openPavises();return}if(a==='historical-library'){openHistoricalLibrary();return}if(a==='historical-battle-create'){saveHistoricalBattle();return}if(a==='historical-battle-archives'){const battle=historicalSelection().scenario.name;$('dialog').close();libraryQuery=battle;libraryClan='';openLibraryDialog();return}
  if(a==='open-config'){openConfig();return}
  if(a==='config-close'){$('config-dialog').close();return}
  if(a==='config-tab'){configTab=id;render();return}
