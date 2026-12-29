@@ -492,7 +492,9 @@ for(const c of categories){
  const a=document.createElement('a');a.className='cinema-tile';a.dataset.period=c[0];
  const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
  img.addEventListener('error',()=>{const still=window.bobFilmThumbnails?.[c[0]];const fallback=resolveImage(c[6]);if(still&&img.getAttribute('src')!==still&&img.getAttribute('src')!==fallback){img.src=still;return}if(img.getAttribute('src')!==fallback)img.src=fallback});
- img.src=resolveImage(c[5]);
+ const primary=resolveImage(c[5]), cached=window.bobFilmThumbnails?.[c[0]];
+ img.src=cached||primary;
+ if(cached&&primary!==cached){const full=new Image();full.referrerPolicy='no-referrer';full.onload=()=>{img.src=primary};full.src=primary;}
  const label=document.createElement('span');label.className='cinema-label';a.append(img,label);cinema.append(a);
 }
 const isHome=period==='home', all=period==='all';
